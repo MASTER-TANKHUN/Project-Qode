@@ -1,0 +1,50 @@
+# PQode hardware declaration  (master plan §P.0.1)
+# Detected 2026-08-08. Every budget rule in the plan is a function of these numbers.
+
+track: A   # research (§P.0.2). NOT an attempt to beat Qwen2.5-Coder-0.5B.
+
+gpu:
+  model: NVIDIA GeForce RTX 4070
+  count: 1
+  vram_gb: 11.99
+  compute_capability: "8.9"        # Ada Lovelace
+  driver: "596.36"
+  interconnect: n/a                # single device
+  # Vendor spec, dense (non-sparse) bf16/fp16 tensor with FP32 accumulate:
+  peak_bf16_tflops_dense: 29.1
+  memory_bandwidth_gb_s: 504
+
+host:
+  cpu: AMD Ryzen 7 7700X (8C/16T)
+  ram_gb: 31.2
+  scratch_disk: "<SCRATCH_DISK_PATH>"
+
+software:
+  os: Windows 10 Pro 19045
+  python: "3.12.3"
+  torch: "2.6.0+cu124"
+  cuda_build: "12.4"
+  bf16_supported: true
+  triton: MISSING          # blocks the GDN-2 / KDA branch entirely
+  flash_attn: MISSING      # not required: torch SDPA has a flash backend on Ada
+  fla: MISSING             # depends on triton
+
+availability:
+  hours_per_week: TODO     # <-- ONLY REMAINING BLANK. Fill this in.
+  dedicated: TODO          # is this a dedicated trainer or your daily desktop?
+  deadline: TODO
+
+# ---------------------------------------------------------------------------
+# CONSEQUENCE, recorded here because it invalidates the plan's compute tables:
+#
+# §2.1 prices wall-clock in three columns: 35 / 60 / 200 TF/s effective.
+# This card's DENSE THEORETICAL PEAK is 29.1 TF/s.
+#
+# All three columns are unreachable. The most pessimistic column in the
+# document is above hardware peak, so no row of that table applies here.
+# Realistic effective throughput for 40M-500M models at 2-8K context on a
+# single consumer card is a fraction of peak; the actual figure comes from
+# profiling/bench_mixers.py, not from this comment.
+#
+# Do not budget anything from §2.1 until measured numbers replace it.
+# ---------------------------------------------------------------------------

@@ -1,0 +1,3 @@
+mixer,d_model,layers,seq_len,batch,mode,status,tokens_per_sec,step_ms,decode_ms_per_token,peak_vram_gb,params_total,params_non_emb,achieved_tflops,note
+gqa,640,16,4096,1,train,ok,26782.24372234393,152.93714904785156,,5.1544880867004395,87839360,66867840,10.74522472840019,
+gqa,640,16,4096,1,decode,ok,79.72699683593822,,12.542802810668945,0.8917794227600098,87839360,66867840,,
