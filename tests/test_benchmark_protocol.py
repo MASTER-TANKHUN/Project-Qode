@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from eval import benchmarks
+from scripts.run_code_benchmarks import eos_ids, strip_terminal_stop
 from scripts.run_benchmarks import model_config_payload, resolve_checkpoint
 
 
@@ -114,3 +115,39 @@ def test_lambada_uses_default_english_config_once(monkeypatch: pytest.MonkeyPatc
     monkeypatch.setattr(benchmarks, "_parquet_rows", fake_rows)
     assert benchmarks.load_lambada() == [("the final", " word")]
     assert seen == ["EleutherAI__lambada_openai/default/test/*.parquet"]
+
+
+def test_eos_ids_supports_native_qtok_and_huggingface_spellings() -> None:
+    class Tokenizer:
+        eos_id = 2
+
+    class Config:
+        eos_token_id = [2, 12]
+
+    class Model:
+        config = Config()
+
+    class Adapter:
+        tokenizer = Tokenizer()
+        model = Model()
+
+    assert eos_ids(Adapter()) == {2, 12}
+
+
+def test_eos_ids_ignores_missing_and_boolean_values() -> None:
+    class Tokenizer:
+        eos_id = True
+
+    class Model:
+        config = object()
+
+    class Adapter:
+        tokenizer = Tokenizer()
+        model = Model()
+
+    assert eos_ids(Adapter()) == set()
+
+
+def test_terminal_eos_is_not_decoded_as_python_source() -> None:
+    assert strip_terminal_stop([41, 42, 2], {2}) == [41, 42]
+    assert strip_terminal_stop([41, 42], {2}) == [41, 42]

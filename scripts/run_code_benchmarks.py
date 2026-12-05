@@ -67,14 +67,18 @@ def decode(adapter: Any, ids: list[int]) -> str:
 
 
 def eos_ids(adapter: Any) -> set[int]:
-    values = []
+    """EOS ids from the tokenizer and model config; QTok spells it eos_id, HF eos_token_id."""
+    values: list[Any] = []
     for owner in (adapter.tokenizer, getattr(adapter.model, "config", None)):
-        value = getattr(owner, "eos_token_id", None)
-        if isinstance(value, int):
-            values.append(value)
-        elif isinstance(value, (list, tuple)):
-            values.extend(x for x in value if isinstance(x, int))
-    return set(values)
+        for name in ("eos_id", "eos_token_id"):
+            value = getattr(owner, name, None)
+            values.extend(value if isinstance(value, (list, tuple)) else [value])
+    return {x for x in values if isinstance(x, int) and not isinstance(x, bool)}
+
+
+def strip_terminal_stop(ids: list[int], stops: set[int]) -> list[int]:
+    """Drop the final EOS so it is never decoded into the answer text."""
+    return ids[:-1] if ids and ids[-1] in stops else ids
 
 
 @torch.inference_mode()
@@ -123,7 +127,7 @@ def greedy(adapter: Any, prompt: str, max_new_tokens: int, device: str) -> tuple
                 torch.tensor([[nxt]], dtype=torch.long, device=device), cache
             )
             next_logits = next_logits[0, -1]
-    return decode(adapter, generated), {
+    return decode(adapter, strip_terminal_stop(generated, stops)), {
         "prompt_tokens_original": len(all_prompt_ids),
         "prompt_tokens_used": len(kept),
         "prompt_left_truncated": len(kept) != len(all_prompt_ids),
