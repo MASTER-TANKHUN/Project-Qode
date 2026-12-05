@@ -157,6 +157,8 @@ SOURCES_SFT3 = {
     # 2026-12-04 prep_sft3_gemini.py (checked by hand). PROVISIONAL repeats, user has not set them.
     "gemini_v2": {"repeat": 2},
     "voice_v1": {"repeat": 3},
+    # 2026-12-05 prep_sft3_t1.py: DeepSeek stdio problems, fast==brute in Docker, clean thinking. PROVISIONAL repeat.
+    "t1_deepseek": {"repeat": 2},
 }
 SFT3_PARTS = WORK / "sft3_parts"
 #: rows written for PQode (no third-party identity claims, PQode voice): skip the other_model / ครับ filters
@@ -467,7 +469,7 @@ def source_rows(name: str):
     if name in ("gemini", "gemini_b"):  # category B (identity) gets fewer copies, so it is its own source
         return (r for r in jsonl(SFT2_PARTS / "gemini_v1.jsonl") if (r["category"] == "B") == (name == "gemini_b"))
     if name in ("ocr", "st2_think", "st2_chat", "st2_reason_nothink", "nemotron_chat", "own_ui", "hand_code",
-                "gemini_v2", "voice_v1") \
+                "gemini_v2", "voice_v1", "t1_deepseek") \
             or name.startswith(("j46_", "th_")):
         return jsonl(SFT3_PARTS / f"{name}.jsonl")
     if name in ("rollouts_r1", "pqr_code_v5", "kibo7th", "hand_v1", "arith"):
