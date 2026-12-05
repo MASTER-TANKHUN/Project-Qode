@@ -1,0 +1,43 @@
+{
+  "spec_version": "AgentProtocolConsistencyV1",
+  "description": "The two checks that sit on top of AgentProtocolV1 schema validation. Kept in a separate file from the schema because they have different provenance and different severity, and conflating them would let a PQode-invented rule masquerade as a plan requirement.",
+
+  "hint_action_consistency": {
+    "severity": "ERROR",
+    "error_code": "TOOL_SCHEMA_ERROR",
+    "provenance": "master_plan_R2_sec_7.1",
+    "rule": "The next_action_hint on the reasoning sidecar immediately preceding a decision must match the action actually emitted.",
+    "mapping": {
+      "internal": {"emits_action": false},
+      "final": {"emits_action": true, "action_type": "final"},
+      "ask": {"emits_action": true, "action_type": "ask"},
+      "tool:web_search": {"emits_action": true, "action_type": "tool", "tool_name": "web_search"},
+      "tool:web_open": {"emits_action": true, "action_type": "tool", "tool_name": "web_open"},
+      "tool:calculator": {"emits_action": true, "action_type": "tool", "tool_name": "calculator"},
+      "tool:python": {"emits_action": true, "action_type": "tool", "tool_name": "python"}
+    }
+  },
+
+  "intent_action_compatibility": {
+    "severity": "WARN",
+    "metric": "DECLARED_INTENT_MISMATCH_RATE",
+    "provenance": "PQODE_EXTRAPOLATED",
+    "authoritative": false,
+    "rule": "Advisory only. The master plan fixes the declared_intent enum but never states which intents may accompany which actions. This table is a PQode reading of the sec 7.1 examples, recorded so intent drift is measurable, NOT so it can block a run. Promoting any row to ERROR requires a registered spec revision, not a config edit.",
+    "permitted_intents": {
+      "tool:web_search": ["retrieve_current_info", "resolve_conflict"],
+      "tool:web_open": ["inspect_source", "resolve_conflict", "retrieve_current_info"],
+      "tool:calculator": ["verify_number"],
+      "tool:python": ["execute_code", "verify_number"],
+      "ask": ["clarify_user_requirement"],
+      "final": ["finalize", "use_verified_result"],
+      "internal": ["continue_reasoning", "resolve_conflict", "use_verified_result"]
+    }
+  },
+
+  "forbidden_recovery": {
+    "severity": "ERROR",
+    "provenance": "master_plan_R2_sec_7.1",
+    "rule": "On invalid schema the runtime raises TOOL_SCHEMA_ERROR and returns it to the agent loop as an observation. The runtime MUST NOT regex the prose to guess an intent and then execute it, and MUST NOT repair the action object on the model's behalf."
+  }
+}

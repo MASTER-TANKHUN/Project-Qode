@@ -1,0 +1,16 @@
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+
+# The frozen source is 20 commits after the signed 3.4.0 release tag.  Source
+# files remain supplied by the audited archive; this overlay provides only the
+# distribution metadata required by bokeh/__init__.py.
+# COPY applies one mode to both files and directories; directories need execute
+# permission for the unprivileged sandbox user to traverse the immutable tree.
+COPY --chmod=0555 overlays/bokeh/ /opt/repo_overlay/
+COPY --chmod=0555 strict_phase_runner.py /opt/pqode_strict_phase_runner.py
+
+LABEL org.pqode.bokeh.source.commit="ca55dcb3d7e7c84de42363c860225d40cd864ec3" \
+      org.pqode.bokeh.source.describe="3.4.0-20-gca55dcb3d7" \
+      org.pqode.bokeh.metadata.version="3.4.0+20.gca55dcb3d7"
+
+ENTRYPOINT ["python", "/opt/pqode_strict_phase_runner.py"]

@@ -1,0 +1,50 @@
+{
+  "allocation_id": "knowledge_pmc_oa",
+  "inventory": {
+    "creationTimestamp": "1786150800000",
+    "sourceBucket": "pmc-oa-opendata"
+  },
+  "locator": "https://pmc-oa-opendata.s3.amazonaws.com/inventory-reports/pmc-oa-opendata/metadata/2026-08-08T01-00Z/manifest.json",
+  "manifest_kind": "http_object_manifest",
+  "metadata_only": true,
+  "object_count": 5,
+  "objects": [
+    {
+      "key": "inventory-reports/pmc-oa-opendata/metadata/data/1f66fe26-99e0-4dd2-903f-155d7fc00f89.csv.gz",
+      "md5": "c2c7e4c61647af8d4cafffc7d4c1f0fc",
+      "size": 79917254,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/inventory-reports/pmc-oa-opendata/metadata/data/1f66fe26-99e0-4dd2-903f-155d7fc00f89.csv.gz"
+    },
+    {
+      "key": "inventory-reports/pmc-oa-opendata/metadata/data/b6438fdc-59f4-4a7f-a646-8505dfa45a3d.csv.gz",
+      "md5": "dc28a2ea82f2368319cb101755388303",
+      "size": 26644773,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/inventory-reports/pmc-oa-opendata/metadata/data/b6438fdc-59f4-4a7f-a646-8505dfa45a3d.csv.gz"
+    },
+    {
+      "key": "inventory-reports/pmc-oa-opendata/metadata/data/db9693ab-a5bf-47c9-9a39-20cc661680b4.csv.gz",
+      "md5": "45c11cbefc058054d91f6ad718823330",
+      "size": 79220801,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/inventory-reports/pmc-oa-opendata/metadata/data/db9693ab-a5bf-47c9-9a39-20cc661680b4.csv.gz"
+    },
+    {
+      "key": "inventory-reports/pmc-oa-opendata/metadata/data/0e380e13-39a8-4f33-83be-55d5e7116597.csv.gz",
+      "md5": "2e655a2e3ad24d2a558b80cf5c56305c",
+      "size": 26593000,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/inventory-reports/pmc-oa-opendata/metadata/data/0e380e13-39a8-4f33-83be-55d5e7116597.csv.gz"
+    },
+    {
+      "key": "inventory-reports/pmc-oa-opendata/metadata/data/1944d4e7-0d10-482e-8ad2-15f80d1020fc.csv.gz",
+      "md5": "641073ecfda382d6aede7411db657a78",
+      "size": 32405903,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/inventory-reports/pmc-oa-opendata/metadata/data/1944d4e7-0d10-482e-8ad2-15f80d1020fc.csv.gz"
+    }
+  ],
+  "schema_version": "1.0",
+  "selection": {
+    "rank_rule": "sha256(key)",
+    "target_raw_bytes": 200000000
+  },
+  "source_dataset": "pmc_oa_cc0_ccby_residual",
+  "source_revision": "pmc-oa-inventory-2026-08-08T01-00Z"
+}

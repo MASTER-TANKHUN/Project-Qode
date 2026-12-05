@@ -1,0 +1,9 @@
+{
+  "protocol": "zero-shot direct completion; greedy; temperature=0; one sample/task; pass@1",
+  "sandbox": "Docker; network=none",
+  "benchmarks": {
+    "HumanEval+": {"tasks": 164, "scores_percent": {"C-QTok": 0.0, "L-Mod": 0.0, "SmolLM2-135M": 0.0, "Pythia-160M": 0.6097560976, "Pythia-70M": 0.0, "TinyStories-33M": 0.0}},
+    "MBPP+": {"tasks": 378, "scores_percent": {"C-QTok": 0.0, "L-Mod": 0.0, "SmolLM2-135M": 2.6455026455, "Pythia-160M": 0.0, "Pythia-70M": 0.0, "TinyStories-33M": 0.0}},
+    "LiveCodeBench v6": {"tasks": 175, "scores_percent": {"C-QTok": 0.0, "L-Mod": 0.0, "SmolLM2-135M": 0.0, "Pythia-160M": 0.0, "Pythia-70M": 0.0, "TinyStories-33M": 0.0}}
+  }
+}

@@ -1,0 +1,8 @@
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+
+COPY --chmod=0555 strict_phase_runner.py /opt/pqode_strict_phase_runner.py
+
+LABEL org.pqode.mutation.schema="v2"
+
+ENTRYPOINT ["python", "/opt/pqode_strict_phase_runner.py"]

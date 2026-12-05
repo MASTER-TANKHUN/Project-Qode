@@ -1,0 +1,711 @@
+{
+  "cases": [
+    {
+      "case": "text_html_comment_closed",
+      "samples": [
+        {
+          "input_bytes": 262144,
+          "mib_per_second": 41.99492752167869,
+          "requested_bytes": 262144,
+          "seconds": 0.005953099927864969
+        },
+        {
+          "input_bytes": 1048576,
+          "mib_per_second": 42.57783223552075,
+          "requested_bytes": 1048576,
+          "seconds": 0.02348640002310276
+        },
+        {
+          "input_bytes": 4194304,
+          "mib_per_second": 41.55451276235336,
+          "requested_bytes": 4194304,
+          "seconds": 0.09625910001341254
+        }
+      ],
+      "time_ratios": [
+        3.9452386668614126,
+        4.098503811513292
+      ]
+    },
+    {
+      "case": "text_html_comment_unterminated",
+      "samples": [
+        {
+          "input_bytes": 262144,
+          "mib_per_second": 10.358314844705925,
+          "requested_bytes": 262144,
+          "seconds": 0.02413519995752722
+        },
+        {
+          "input_bytes": 1048576,
+          "mib_per_second": 10.198129246387474,
+          "requested_bytes": 1048576,
+          "seconds": 0.09805720008444041
+        },
+        {
+          "input_bytes": 4194304,
+          "mib_per_second": 10.186878281371795,
+          "requested_bytes": 4194304,
+          "seconds": 0.3926620000274852
+        }
+      ],
+      "time_ratios": [
+        4.062829405059833,
+        4.004417826425295
+      ]
+    },
+    {
+      "case": "text_html_tag_closed",
+      "samples": [
+        {
+          "input_bytes": 262140,
+          "mib_per_second": 11.876698303006364,
+          "requested_bytes": 262144,
+          "seconds": 0.02104929997585714
+        },
+        {
+          "input_bytes": 1048575,
+          "mib_per_second": 11.547106416257888,
+          "requested_bytes": 1048576,
+          "seconds": 0.08660170005168766
+        },
+        {
+          "input_bytes": 4194300,
+          "mib_per_second": 11.252035383661912,
+          "requested_bytes": 4194304,
+          "seconds": 0.35549089999403805
+        }
+      ],
+      "time_ratios": [
+        4.114231834361094,
+        4.10489516697554
+      ]
+    },
+    {
+      "case": "text_html_tag_unterminated",
+      "samples": [
+        {
+          "input_bytes": 262144,
+          "mib_per_second": 131.3301072664783,
+          "requested_bytes": 262144,
+          "seconds": 0.0019036000594496727
+        },
+        {
+          "input_bytes": 1048576,
+          "mib_per_second": 136.40517899631988,
+          "requested_bytes": 1048576,
+          "seconds": 0.007331099943257868
+        },
+        {
+          "input_bytes": 4194304,
+          "mib_per_second": 132.3517248138008,
+          "requested_bytes": 4194304,
+          "seconds": 0.030222499975934625
+        }
+      ],
+      "time_ratios": [
+        3.8511765677173155,
+        4.122505518933636
+      ]
+    },
+    {
+      "case": "text_entities",
+      "samples": [
+        {
+          "input_bytes": 262140,
+          "mib_per_second": 21.375416643523952,
+          "requested_bytes": 262144,
+          "seconds": 0.011695499997586012
+        },
+        {
+          "input_bytes": 1048575,
+          "mib_per_second": 21.533928841898717,
+          "requested_bytes": 1048576,
+          "seconds": 0.046438299934379756
+        },
+        {
+          "input_bytes": 4194300,
+          "mib_per_second": 20.897693591080316,
+          "requested_bytes": 4194304,
+          "seconds": 0.19140850007534027
+        }
+      ],
+      "time_ratios": [
+        3.970612623997672,
+        4.121780951193574
+      ]
+    },
+    {
+      "case": "text_unicode_combining",
+      "samples": [
+        {
+          "input_bytes": 393216,
+          "mib_per_second": 67.37575903279193,
+          "requested_bytes": 262144,
+          "seconds": 0.005565800005570054
+        },
+        {
+          "input_bytes": 1572864,
+          "mib_per_second": 102.27109996251063,
+          "requested_bytes": 1048576,
+          "seconds": 0.014666900038719177
+        },
+        {
+          "input_bytes": 6291456,
+          "mib_per_second": 101.89819364107923,
+          "requested_bytes": 4194304,
+          "seconds": 0.058882299927063286
+        }
+      ],
+      "time_ratios": [
+        2.635182727378107,
+        4.014638387908814
+      ]
+    },
+    {
+      "case": "text_line_endings_and_bom",
+      "samples": [
+        {
+          "input_bytes": 349520,
+          "mib_per_second": 26.354225664933935,
+          "requested_bytes": 262144,
+          "seconds": 0.012648000032640994
+        },
+        {
+          "input_bytes": 1398096,
+          "mib_per_second": 24.487653561685395,
+          "requested_bytes": 1048576,
+          "seconds": 0.05444899993017316
+        },
+        {
+          "input_bytes": 5592400,
+          "mib_per_second": 24.030116887427457,
+          "requested_bytes": 4194304,
+          "seconds": 0.22194349998608232
+        }
+      ],
+      "time_ratios": [
+        4.3049493824838185,
+        4.076172202808289
+      ]
+    },
+    {
+      "case": "text_boilerplate_lines",
+      "samples": [
+        {
+          "input_bytes": 262140,
+          "mib_per_second": 85.53311330407496,
+          "requested_bytes": 262144,
+          "seconds": 0.002922800020314753
+        },
+        {
+          "input_bytes": 1048560,
+          "mib_per_second": 82.95668322052512,
+          "requested_bytes": 1048576,
+          "seconds": 0.01205429993569851
+        },
+        {
+          "input_bytes": 4194300,
+          "mib_per_second": 81.23304131956178,
+          "requested_bytes": 4194304,
+          "seconds": 0.04924099997151643
+        }
+      ],
+      "time_ratios": [
+        4.124230139563362,
+        4.084932367220301
+      ]
+    },
+    {
+      "case": "text_repeated_delimiters",
+      "samples": [
+        {
+          "input_bytes": 262140,
+          "mib_per_second": 11.49233383059128,
+          "requested_bytes": 262144,
+          "seconds": 0.021753299981355667
+        },
+        {
+          "input_bytes": 1048572,
+          "mib_per_second": 11.165980539867888,
+          "requested_bytes": 1048576,
+          "seconds": 0.08955739997327328
+        },
+        {
+          "input_bytes": 4194300,
+          "mib_per_second": 10.784195596562286,
+          "requested_bytes": 4194304,
+          "seconds": 0.37091280007734895
+        }
+      ],
+      "time_ratios": [
+        4.116956969748553,
+        4.141620906681535
+      ]
+    },
+    {
+      "case": "math_horizontal_whitespace",
+      "samples": [
+        {
+          "input_bytes": 262140,
+          "mib_per_second": 16.485837497206077,
+          "requested_bytes": 262144,
+          "seconds": 0.01516429998446256
+        },
+        {
+          "input_bytes": 1048570,
+          "mib_per_second": 14.360718594196298,
+          "requested_bytes": 1048576,
+          "seconds": 0.06963399995584041
+        },
+        {
+          "input_bytes": 4194300,
+          "mib_per_second": 16.085831601815585,
+          "requested_bytes": 4194304,
+          "seconds": 0.24866580008529127
+        }
+      ],
+      "time_ratios": [
+        4.591969298100661,
+        3.5710400126803994
+      ]
+    },
+    {
+      "case": "math_blank_runs",
+      "samples": [
+        {
+          "input_bytes": 262140,
+          "mib_per_second": 7.590224401501977,
+          "requested_bytes": 262144,
+          "seconds": 0.03293660003691912
+        },
+        {
+          "input_bytes": 1048575,
+          "mib_per_second": 7.123728204896393,
+          "requested_bytes": 1048576,
+          "seconds": 0.14037580008152872
+        },
+        {
+          "input_bytes": 4194300,
+          "mib_per_second": 6.941902099456612,
+          "requested_bytes": 4194304,
+          "seconds": 0.5762103999732062
+        }
+      ],
+      "time_ratios": [
+        4.262000325600682,
+        4.104770192857669
+      ]
+    },
+    {
+      "case": "math_general_whitespace",
+      "samples": [
+        {
+          "input_bytes": 262140,
+          "mib_per_second": 9.98961804906768,
+          "requested_bytes": 262144,
+          "seconds": 0.02502559998538345
+        },
+        {
+          "input_bytes": 1048575,
+          "mib_per_second": 9.789717136965422,
+          "requested_bytes": 1048576,
+          "seconds": 0.10214789991732687
+        },
+        {
+          "input_bytes": 4194300,
+          "mib_per_second": 9.599356518887776,
+          "requested_bytes": 4194304,
+          "seconds": 0.41669420001562685
+        }
+      ],
+      "time_ratios": [
+        4.081736301107177,
+        4.079322241111929
+      ]
+    },
+    {
+      "case": "math_unicode_line_endings",
+      "samples": [
+        {
+          "input_bytes": 327680,
+          "mib_per_second": 16.540342580915834,
+          "requested_bytes": 262144,
+          "seconds": 0.01889319997280836
+        },
+        {
+          "input_bytes": 1310720,
+          "mib_per_second": 15.972869131033779,
+          "requested_bytes": 1048576,
+          "seconds": 0.07825769996270537
+        },
+        {
+          "input_bytes": 5242880,
+          "mib_per_second": 15.526595348707927,
+          "requested_bytes": 4194304,
+          "seconds": 0.3220281000249088
+        }
+      ],
+      "time_ratios": [
+        4.1421093343285476,
+        4.114970158570659
+      ]
+    },
+    {
+      "case": "code_line_comments",
+      "samples": [
+        {
+          "input_bytes": 262141,
+          "mib_per_second": 27.02058360967728,
+          "requested_bytes": 262144,
+          "seconds": 0.009252099902369082
+        },
+        {
+          "input_bytes": 1048575,
+          "mib_per_second": 27.114132857176042,
+          "requested_bytes": 1048576,
+          "seconds": 0.036881100037135184
+        },
+        {
+          "input_bytes": 4194300,
+          "mib_per_second": 26.388471568113253,
+          "requested_bytes": 4194304,
+          "seconds": 0.1515811999561265
+        }
+      ],
+      "time_ratios": [
+        3.9862410075891477,
+        4.109996713858888
+      ]
+    },
+    {
+      "case": "code_hash_comments",
+      "samples": [
+        {
+          "input_bytes": 262140,
+          "mib_per_second": 25.966345661283516,
+          "requested_bytes": 262144,
+          "seconds": 0.009627699968405068
+        },
+        {
+          "input_bytes": 1048570,
+          "mib_per_second": 25.671355437402323,
+          "requested_bytes": 1048576,
+          "seconds": 0.038953699986450374
+        },
+        {
+          "input_bytes": 4194300,
+          "mib_per_second": 25.244421043700754,
+          "requested_bytes": 4194304,
+          "seconds": 0.15845069999340922
+        }
+      ],
+      "time_ratios": [
+        4.04600269163804,
+        4.067667514216225
+      ]
+    },
+    {
+      "case": "code_block_comments_closed",
+      "samples": [
+        {
+          "input_bytes": 262141,
+          "mib_per_second": 28.410703054933126,
+          "requested_bytes": 262144,
+          "seconds": 0.008799399947747588
+        },
+        {
+          "input_bytes": 1048575,
+          "mib_per_second": 27.48450679637844,
+          "requested_bytes": 1048576,
+          "seconds": 0.0363841000944376
+        },
+        {
+          "input_bytes": 4194300,
+          "mib_per_second": 27.25771570504563,
+          "requested_bytes": 4194304,
+          "seconds": 0.14674730005208403
+        }
+      ],
+      "time_ratios": [
+        4.134838774290622,
+        4.033281012068201
+      ]
+    },
+    {
+      "case": "code_block_comments_unterminated",
+      "samples": [
+        {
+          "input_bytes": 262144,
+          "mib_per_second": 12.550452827584786,
+          "requested_bytes": 262144,
+          "seconds": 0.019919599988497794
+        },
+        {
+          "input_bytes": 1048576,
+          "mib_per_second": 11.804438233225758,
+          "requested_bytes": 1048576,
+          "seconds": 0.08471389999613166
+        },
+        {
+          "input_bytes": 4194304,
+          "mib_per_second": 11.655585604618272,
+          "requested_bytes": 4194304,
+          "seconds": 0.3431830999907106
+        }
+      ],
+      "time_ratios": [
+        4.2527912229687415,
+        4.051083706527283
+      ]
+    },
+    {
+      "case": "code_block_openers_no_closer",
+      "samples": [
+        {
+          "input_bytes": 262143,
+          "mib_per_second": 27.081672890436213,
+          "requested_bytes": 262144,
+          "seconds": 0.009231299976818264
+        },
+        {
+          "input_bytes": 1048575,
+          "mib_per_second": 29.671889373847854,
+          "requested_bytes": 1048576,
+          "seconds": 0.03370189992710948
+        },
+        {
+          "input_bytes": 4194303,
+          "mib_per_second": 29.24097749852603,
+          "requested_bytes": 4194304,
+          "seconds": 0.1367942999349907
+        }
+      ],
+      "time_ratios": [
+        3.650829245257119,
+        4.058949205559616
+      ]
+    },
+    {
+      "case": "code_escaped_string",
+      "samples": [
+        {
+          "input_bytes": 262146,
+          "mib_per_second": 50.61177156493316,
+          "requested_bytes": 262144,
+          "seconds": 0.004939600010402501
+        },
+        {
+          "input_bytes": 1048578,
+          "mib_per_second": 50.41424859173097,
+          "requested_bytes": 1048576,
+          "seconds": 0.01983569993171841
+        },
+        {
+          "input_bytes": 4194306,
+          "mib_per_second": 49.995649215432216,
+          "requested_bytes": 4194304,
+          "seconds": 0.08000700001139194
+        }
+      ],
+      "time_ratios": [
+        4.015649018128111,
+        4.033485094390655
+      ]
+    },
+    {
+      "case": "code_unterminated_escaped_string",
+      "samples": [
+        {
+          "input_bytes": 262145,
+          "mib_per_second": 21.865271438140113,
+          "requested_bytes": 262144,
+          "seconds": 0.011433699983172119
+        },
+        {
+          "input_bytes": 1048577,
+          "mib_per_second": 22.417122950366483,
+          "requested_bytes": 1048576,
+          "seconds": 0.044608799973502755
+        },
+        {
+          "input_bytes": 4194305,
+          "mib_per_second": 22.32728982250838,
+          "requested_bytes": 4194304,
+          "seconds": 0.17915300000458956
+        }
+      ],
+      "time_ratios": [
+        3.9015191966867295,
+        4.016090997987054
+      ]
+    },
+    {
+      "case": "code_repeated_delimiters",
+      "samples": [
+        {
+          "input_bytes": 262143,
+          "mib_per_second": 5.268439534455098,
+          "requested_bytes": 262144,
+          "seconds": 0.047452199971303344
+        },
+        {
+          "input_bytes": 1048575,
+          "mib_per_second": 4.997658824046342,
+          "requested_bytes": 1048576,
+          "seconds": 0.2000935000833124
+        },
+        {
+          "input_bytes": 4194303,
+          "mib_per_second": 5.0392222239083315,
+          "requested_bytes": 4194304,
+          "seconds": 0.7937731000129133
+        }
+      ],
+      "time_ratios": [
+        4.216738111285013,
+        3.967010920806584
+      ]
+    },
+    {
+      "case": "code_numeric_literals",
+      "samples": [
+        {
+          "input_bytes": 262140,
+          "mib_per_second": 19.775675992038973,
+          "requested_bytes": 262144,
+          "seconds": 0.012641599983908236
+        },
+        {
+          "input_bytes": 1048560,
+          "mib_per_second": 18.154507045692863,
+          "requested_bytes": 1048576,
+          "seconds": 0.05508189997635782
+        },
+        {
+          "input_bytes": 4194291,
+          "mib_per_second": 17.74388312116538,
+          "requested_bytes": 4194304,
+          "seconds": 0.22542909998446703
+        }
+      ],
+      "time_ratios": [
+        4.3571937133331815,
+        4.092616632346114
+      ]
+    },
+    {
+      "case": "code_whitespace",
+      "samples": [
+        {
+          "input_bytes": 262144,
+          "mib_per_second": 45.27017314355145,
+          "requested_bytes": 262144,
+          "seconds": 0.0055223999079316854
+        },
+        {
+          "input_bytes": 1048576,
+          "mib_per_second": 45.00875414882747,
+          "requested_bytes": 1048576,
+          "seconds": 0.022217900026589632
+        },
+        {
+          "input_bytes": 4194304,
+          "mib_per_second": 47.01755867130597,
+          "requested_bytes": 4194304,
+          "seconds": 0.08507460006512702
+        }
+      ],
+      "time_ratios": [
+        4.023232724359317,
+        3.829101758641123
+      ]
+    },
+    {
+      "case": "code_line_endings_and_bom",
+      "samples": [
+        {
+          "input_bytes": 349520,
+          "mib_per_second": 29.880974641868328,
+          "requested_bytes": 262144,
+          "seconds": 0.011155199958011508
+        },
+        {
+          "input_bytes": 1398096,
+          "mib_per_second": 28.169105005213467,
+          "requested_bytes": 1048576,
+          "seconds": 0.04733299999497831
+        },
+        {
+          "input_bytes": 5592400,
+          "mib_per_second": 27.53043619910337,
+          "requested_bytes": 4194304,
+          "seconds": 0.19372480001766235
+        }
+      ],
+      "time_ratios": [
+        4.243133262795922,
+        4.092806288175589
+      ]
+    },
+    {
+      "case": "legacy_hash_whitespace",
+      "samples": [
+        {
+          "input_bytes": 262144,
+          "mib_per_second": 32.83770295498761,
+          "requested_bytes": 262144,
+          "seconds": 0.007613199995830655
+        },
+        {
+          "input_bytes": 1048576,
+          "mib_per_second": 26.36352132249809,
+          "requested_bytes": 1048576,
+          "seconds": 0.037931200000457466
+        },
+        {
+          "input_bytes": 4194304,
+          "mib_per_second": 26.14589278195708,
+          "requested_bytes": 4194304,
+          "seconds": 0.15298769995570183
+        }
+      ],
+      "time_ratios": [
+        4.982293913364994,
+        4.033294489862086
+      ]
+    },
+    {
+      "case": "code_multimegabyte_mixed",
+      "samples": [
+        {
+          "input_bytes": 241580,
+          "mib_per_second": 15.674509341374554,
+          "requested_bytes": 262144,
+          "seconds": 0.014698300044983625
+        },
+        {
+          "input_bytes": 966320,
+          "mib_per_second": 15.62065441473771,
+          "requested_bytes": 1048576,
+          "seconds": 0.05899589997716248
+        },
+        {
+          "input_bytes": 3865327,
+          "mib_per_second": 14.85456614492187,
+          "requested_bytes": 4194304,
+          "seconds": 0.2481568999355659
+        }
+      ],
+      "time_ratios": [
+        4.013790696652513,
+        4.206341458162827
+      ]
+    }
+  ],
+  "sizes": [
+    262144,
+    1048576,
+    4194304
+  ]
+}

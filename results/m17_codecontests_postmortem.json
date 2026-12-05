@@ -1,0 +1,43 @@
+{
+  "architecture": {
+    "checkpoint_resume": "shard-atomic feature extraction; reducer phase restart from immutable features",
+    "parallel_feature_extraction": false,
+    "single_process_reducer": true,
+    "source_units": 130
+  },
+  "complexity_regressions": {
+    "cases": 26,
+    "input_sizes_bytes": [262144, 1048576, 4194304],
+    "maximum_4mb_seconds": 0.7937731000129133,
+    "maximum_time_ratio_for_4x_input": 4.98229391336499,
+    "guard_ratio": 8.0
+  },
+  "counts": {
+    "exact_hashes": 14771982,
+    "known_positive_false_negatives": 0,
+    "known_positive_queries": 43545638,
+    "normalized_hashes": 28773656,
+    "records": 13610
+  },
+  "fresh_final_build": {
+    "feature_checkpoint_bytes": 1208072718,
+    "phase_seconds": {
+      "bloom_population": 456.85004859999754,
+      "feature_extraction": 1038.40549429995,
+      "inventory": 1.9210388000356033,
+      "known_positive_verification": 464.7778347999556,
+      "negative_verification": 1.3580216000555083,
+      "serialization": 2.1850410000188276,
+      "total": 1965.5600897000404
+    },
+    "sidecar_bytes": 313041207,
+    "sidecar_sha256": "303cf8fee72c717f61b054dcbcc6eb4758cb3ba1746cfcadbfaff4c1f15440fa"
+  },
+  "incident": {
+    "pathological_record_bytes": 2178528,
+    "pathological_record_materialized_json_bytes": 2372429,
+    "pathological_record_final_seconds": 0.1034692000830546,
+    "stalled_for_more_than_seconds": 3600
+  },
+  "schema_version": "1.0"
+}

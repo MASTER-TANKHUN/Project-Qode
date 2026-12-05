@@ -1,0 +1,157 @@
+{
+  "allocation_id": "thai_wangchanlion_curated",
+  "data_scope": {
+    "basis": "Confines selection to the data directory; the repository also holds a README.",
+    "declared": "2026-08-14",
+    "include_prefixes": [
+      "data/"
+    ],
+    "include_suffixes": [
+      ".parquet"
+    ]
+  },
+  "file_count": 21,
+  "files": [
+    {
+      "blob_id": "1ef325f1b111266a6b26e0196871bd78baa8c2f3",
+      "path": ".gitattributes",
+      "sha256": null,
+      "size": 2461
+    },
+    {
+      "blob_id": "fc73d2d3ee83a50060d950b03fc3117198a12967",
+      "path": "README.md",
+      "sha256": null,
+      "size": 12740
+    },
+    {
+      "blob_id": "31cd478a69e633df9feb99130b5dc5bdc73918e4",
+      "path": "data/train-00000-of-00018.parquet",
+      "sha256": "b959e229e09a7bbf66c1994fa6788281b0887321bc5595f22ff2b9a105f85bd3",
+      "size": 156095351
+    },
+    {
+      "blob_id": "4e839a1a0342fa6eb7172a678e7830a533aa3e3f",
+      "path": "data/train-00001-of-00018.parquet",
+      "sha256": "6822a256d537619e7009b48429dee9ec5416c59751600f18e32a7190c0b5afbd",
+      "size": 160700643
+    },
+    {
+      "blob_id": "67a26411a209c33a0348796a0b89514173030949",
+      "path": "data/train-00002-of-00018.parquet",
+      "sha256": "6332dd9d2158d553973ace0743a57b49c622c2868e6234702015645e815ae0e2",
+      "size": 106311521
+    },
+    {
+      "blob_id": "1e2b95a6cc5d5258a25dc7aee5b521e51de99a92",
+      "path": "data/train-00003-of-00018.parquet",
+      "sha256": "64f4bdb66a4eba4a21ce26ca0a40f75425316fe0363acf34b2dea5aac67ce9d4",
+      "size": 679334634
+    },
+    {
+      "blob_id": "0f849efd5a714a8da2b92ce2b7c0eeeb72e1bcb4",
+      "path": "data/train-00004-of-00018.parquet",
+      "sha256": "c9f0ba0ca2a23e18a1fff79eb2b98d553c38f9fc2206d7eb6db5004b8b40d35c",
+      "size": 103054520
+    },
+    {
+      "blob_id": "fe28b67e9ad1c3810c6a409055a54ff7f7307eac",
+      "path": "data/train-00005-of-00018.parquet",
+      "sha256": "cf4e41eb8fe1c414b27bf9d2bad0f078f7fe8c16ea7ef7dc57afb35a5d38dd3c",
+      "size": 132075724
+    },
+    {
+      "blob_id": "20bb434b4d65a623ca0cb001d17f62ebdc9c7b86",
+      "path": "data/train-00006-of-00018.parquet",
+      "sha256": "ce34d89cba67dcd333b89f6891a847b78740752aefcef98a70b3b969c7a4ad81",
+      "size": 204515745
+    },
+    {
+      "blob_id": "9841adda8d70d34e0fab7d50f7aa62049db4cca6",
+      "path": "data/train-00007-of-00018.parquet",
+      "sha256": "a917662c5f3537a9e522e339c550627db519ace9af68d7198f61be416a3f3626",
+      "size": 205777863
+    },
+    {
+      "blob_id": "38f4652ee2611e6cd1c1bb5241ff68fc4cf77219",
+      "path": "data/train-00008-of-00018.parquet",
+      "sha256": "73f5c2d1a2835ea9140c12870329f1a4b01715f84c7fdf41da0f706981649ad7",
+      "size": 204378918
+    },
+    {
+      "blob_id": "2be5e7704ca32eb6651804982609e24f83d9e37f",
+      "path": "data/train-00009-of-00018.parquet",
+      "sha256": "191dba24cc7ea42444f9c5ee7f79fe7960a9553acb74e05a874c8ded51166490",
+      "size": 164076764
+    },
+    {
+      "blob_id": "485239d66b053bf2421f162aeeaec217daad24c4",
+      "path": "data/train-00010-of-00018.parquet",
+      "sha256": "ea20bac8d86f5de2d7d0f08fe918134c3e40dc6a8ecb98576b5c1438dff69ad0",
+      "size": 41874269
+    },
+    {
+      "blob_id": "3113acf595de934b405ea28b3bbfc1656b992e4f",
+      "path": "data/train-00011-of-00018.parquet",
+      "sha256": "dfc7612329c1de73b246e4afbdbd85901a3b1d3fd79cab9fff5163e2a46bd86d",
+      "size": 41350359
+    },
+    {
+      "blob_id": "24c0296bf5b08b14dd77f3278099717a5866e21e",
+      "path": "data/train-00012-of-00018.parquet",
+      "sha256": "7409db2578b34924f3ca3995b6a25aa27c775c527497d8414ae3681a8454cf13",
+      "size": 41822812
+    },
+    {
+      "blob_id": "c702f60e80956990d88f996d09fa1ac5754fd521",
+      "path": "data/train-00013-of-00018.parquet",
+      "sha256": "27c874c94e7b39d08623a0b26a821e3362f2f159677d0a69f23cddeaf671018f",
+      "size": 41450879
+    },
+    {
+      "blob_id": "2e947f4c7e5a44f60abd3af7de550a11a5b0d397",
+      "path": "data/train-00014-of-00018.parquet",
+      "sha256": "d3f3c0cd56cdb9334140239ddc29b499c2f9f8f823d0cb4ad1294f248dc3f74f",
+      "size": 41781514
+    },
+    {
+      "blob_id": "f5bdda9cd359a67d7adb3a5d3667cbb73fc311f4",
+      "path": "data/train-00015-of-00018.parquet",
+      "sha256": "b9bdfd51639f7e1e446d5d4aea7ff6a956faa315ec544cef58bf1b150e9445b7",
+      "size": 42098035
+    },
+    {
+      "blob_id": "8cbd7e13dd40bd334feb3a707f4abb699f2f6fcc",
+      "path": "data/train-00016-of-00018.parquet",
+      "sha256": "3234e273902db057764ea6982244fc4b003dbf37224317fde4f5f9309c55acc8",
+      "size": 42141449
+    },
+    {
+      "blob_id": "f357a63d37da414ccb4bc378b7611cf7f45969db",
+      "path": "data/train-00017-of-00018.parquet",
+      "sha256": "35fa8b31f08d3fb831b2008cd6354381edb259e46bbe7fb51ae5e1e2dc41bd7b",
+      "size": 204348399
+    },
+    {
+      "blob_id": "6c2befc30daff798b3fa263e5b8a6102cd28a6b1",
+      "path": "data/validation-00000-of-00001.parquet",
+      "sha256": "0e9d98dc6d4ac77627f8038b34622517911aa62d707396b9f66d525b46996838",
+      "size": 25853895
+    }
+  ],
+  "locator": "https://huggingface.co/datasets/aisingapore/WangchanLION-Curated/tree/276e70700fa713c5ea124a826c7b4ccb22876208",
+  "manifest_kind": "hf_dataset_tree",
+  "metadata_only": true,
+  "repo_id": "aisingapore/WangchanLION-Curated",
+  "revision": "276e70700fa713c5ea124a826c7b4ccb22876208",
+  "schema_version": "1.0",
+  "selection": {
+    "rank_rule": "sha256(allocation_id\\0source_revision\\0path)",
+    "sampling_unit": "record",
+    "selection_unit": null,
+    "target_raw_bytes": 500000000
+  },
+  "source_dataset": "wangchanlion_curated_commercial",
+  "source_revision": "276e70700fa713c5ea124a826c7b4ccb22876208",
+  "total_size": 2639058495
+}

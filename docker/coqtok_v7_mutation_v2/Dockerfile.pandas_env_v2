@@ -1,0 +1,41 @@
+# syntax=docker/dockerfile:1.7
+ARG BASE_IMAGE
+
+FROM ${BASE_IMAGE} AS pandas_builder
+USER root
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends build-essential pkg-config \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=pandas_src . /src
+RUN sed -i 's/\r$//' /src/generate_version.py \
+    && chmod 0555 /src/generate_version.py \
+    # The frozen tar intentionally has no .git directory.  These values were
+    # derived from the pinned commit against upstream's signed/tagged history:
+    # v2.2.0-44-gab8541ce -> Versioneer 2.2.0+44.gab8541ce.
+    && printf '%s\n' \
+       '__version__="2.2.0+44.gab8541ce"' \
+       '__git_version__="ab8541ce51b70a8be728e8a15d78f7a5f82b62de"' \
+       > /src/_version_meson.py \
+    && python -m pip wheel --no-cache-dir --disable-pip-version-check \
+    --no-deps --config-settings=compile-args=-j10 --wheel-dir /wheel /src
+
+FROM ${BASE_IMAGE}
+USER root
+# The frozen snapshot requires NumPy <2.  Compile/install its wheel only to
+# obtain matching native extensions; Python source during every phase still
+# comes from the audited mounted archive.
+RUN python -m pip install --no-cache-dir --disable-pip-version-check \
+    --force-reinstall numpy==1.26.4
+COPY --from=pandas_builder /wheel/ /opt/pandas-wheel/
+RUN python -m pip install --no-cache-dir --disable-pip-version-check \
+    --no-deps /opt/pandas-wheel/*.whl \
+    && python -c "import pathlib,shutil,pandas; src=pathlib.Path(pandas.__file__).parent; dst=pathlib.Path('/opt/repo_overlay/pandas'); [(lambda q: (q.parent.mkdir(parents=True,exist_ok=True),shutil.copy2(p,q)))(dst/p.relative_to(src)) for p in src.rglob('*') if p.is_file() and (p.suffix not in {'.py','.pyc'} or p.name == '_version_meson.py')]"
+
+COPY --chmod=0555 strict_phase_runner.py /opt/pqode_strict_phase_runner.py
+
+LABEL org.pqode.pandas.source.commit="ab8541ce51b70a8be728e8a15d78f7a5f82b62de" \
+      org.pqode.pandas.source.describe="v2.2.0-44-gab8541ce" \
+      org.pqode.pandas.version="2.2.0+44.gab8541ce" \
+      org.pqode.environment.closure="pandas-frozen-native-extensions-v2"
+
+ENTRYPOINT ["python", "/opt/pqode_strict_phase_runner.py"]

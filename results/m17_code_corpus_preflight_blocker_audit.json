@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "audited_at_utc": "2026-08-12T05:00:00Z",
+  "allocation_id": "code_stack_v2_source",
+  "allocation_status": "RETIRED_NOT_ACQUIRED",
+  "replacement_allocation_id": "code_project_codenet_source_manifest",
+  "replacement_manifest_summary_sha256": "daca4ecfba1579f84899358e38cd49da15a2818237a6af7671253922b2b41e2b",
+  "target_raw_bytes": 2700000000,
+  "plan_path": "CODE_CORPUS_ACQUISITION_FINAL_CORRECTED.md",
+  "plan_sha256": "5468d3ca5072a4d42d9f982ef24e4e45bd381cea4fb0fee44beb72201eebc289",
+  "source_manifest_path": "configs/code_corpus_sources.yaml",
+  "source_manifest_sha256": "76e3697c36c6daf7aae4db2227b895444b872476035d6cc6681ac4847e370bb0",
+  "source_lock_path": "locks/code_corpus_source_lock.json",
+  "source_lock_sha256": "bdb15b07d74f1613c570de8ec95dbde6e62333186696b0995dcbeed8078ec670",
+  "physical_source_count": 23,
+  "locked_source_count": 0,
+  "unresolved_source_ids": [
+    "S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08",
+    "S09", "S10", "S11", "S12", "S13", "S14", "S15", "S16",
+    "S17", "S18", "S19", "S20", "S24", "S25", "S26"
+  ],
+  "fixed_git_sources_with_declared_refs_but_no_resolved_commit_lock": [
+    "S01", "S03", "S05", "S06", "S08", "S11", "S12", "S13",
+    "S14", "S16", "S18", "S19", "S24", "S25", "S26"
+  ],
+  "registry_sources_without_an_exact_reproducible_package_ranking_and_version_snapshot": [
+    "S02", "S04", "S07", "S09", "S10", "S15", "S17"
+  ],
+  "conditional_source_without_required_protected_eval_denylist": ["S20"],
+  "missing_authoritative_inputs": [
+    "name/version/checksum locks for every admitted registry artifact",
+    "an exact snapshot and deterministic tie-breaking contract for each top-package ranking",
+    "resolved commit per repository/tag and immutable license evidence",
+    "anchor-shadow denylist derived from the final resolved anchor locks",
+    "dynamic protected-eval denylist digest",
+    "Aider-polyglot Exercism slug denylist or the pre-approved S20 drop/reallocation record"
+  ],
+  "execution_architecture_findings": {
+    "real_runner_status": "INACTIVE",
+    "allow_download_behavior": "scripts/run_m17_pilot.py exits before acquisition",
+    "source_specific_acquisition_adapters_registered": 0,
+    "generic_mapping_adapters_present": true,
+    "generic_adapters_download_implicitly": false,
+    "full_acquisition_validator_behavior": "intentionally fails until pilot_pass is recorded"
+  },
+  "network_payload_bytes_fetched_by_this_audit": 0,
+  "semantic_disposition": "DO_NOT_INVENT_RANKINGS_OR_REPLACE_THE_2.7GB_ALLOCATION",
+  "status": "RETIRED_STALE_ALLOCATION",
+  "resolution_required": "No Stack-v2 lock or adapter is required; the current pilot allocation is the manifest-backed Project CodeNet source slice recorded in configs/m17_pilot_16gb.yaml."
+}

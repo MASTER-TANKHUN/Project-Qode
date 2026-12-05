@@ -1,0 +1,56 @@
+{
+  "schema": "CoQTokV7MutationGoldPlanV2",
+  "status": "IMPLEMENTATION_AND_EXECUTION_AUTHORIZED",
+  "artifact_root": "D:\\PQode\\M2Data\\mutation_gold_v2",
+  "archives_root": "D:\\PQode\\M2Data\\work\\CODE_CORPUS_CANDIDATE_V1\\pinned_archives",
+  "v1_candidate_manifest": "results/m2_2arm_40m/mutation_candidate_jobs.jsonl",
+  "v1_supply_audit": "results/m2_2arm_40m/mutation_supply_audit.json",
+  "supply": {
+    "per_module_cap": 50,
+    "expected_deterministic_candidates": 64956,
+    "semantic_noops_excluded_before_selection": 715,
+    "minimum_valid_candidates": 60000,
+    "seed": 20260822,
+    "dynamic_coverage_required": true
+  },
+  "gold_gates": {
+    "baseline_preflight_repetitions": 3,
+    "strict_phase_order": [
+      "original_before",
+      "mutant_first",
+      "mutant_repeat",
+      "original_after"
+    ],
+    "fresh_container_per_phase": true,
+    "stable_failure_fingerprint": true,
+    "dynamic_line_causality": true,
+    "full_logs": true,
+    "network": "none",
+    "gold_before_split_minimum": 15000,
+    "held_out_fraction_minimum": 0.1,
+    "training_admitted_unique_jobs_minimum": 12825
+  },
+  "resources": {
+    "gpu_required": false,
+    "pilot_worker_counts": [4, 8, 12],
+    "default_workers": 4,
+    "cpus_per_phase": 1.0,
+    "memory_mb_per_phase": 2048,
+    "work_tmpfs_mb": 2048,
+    "pids_limit": 256,
+    "phase_timeout_seconds": 120,
+    "phase_output_limit_bytes": 4194304
+  },
+  "repositories": [
+    "facebookresearch_hydra",
+    "pydantic_pydantic",
+    "conan-io_conan",
+    "dask_dask",
+    "bokeh_bokeh",
+    "iterative_dvc",
+    "getmoto_moto",
+    "modin-project_modin",
+    "Project-MONAI_MONAI",
+    "pandas-dev_pandas"
+  ]
+}

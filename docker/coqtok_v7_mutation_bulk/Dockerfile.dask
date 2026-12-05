@@ -1,0 +1,42 @@
+FROM python@sha256:afc139a0a640942491ec481ad8dda10f2c5b753f5c969393b12480155fe15a63
+
+RUN python -m pip install --no-cache-dir --disable-pip-version-check \
+    bokeh==3.4.1 \
+    click==8.1.7 \
+    cloudpickle==3.0.0 \
+    crick==0.0.7 \
+    dask-expr==1.1.0 \
+    distributed==2024.5.0 \
+    fastparquet==2024.5.0 \
+    fsspec==2024.5.0 \
+    ipython==8.24.0 \
+    numpy==1.26.4 \
+    packaging==24.0 \
+    pandas==2.2.2 \
+    partd==1.4.2 \
+    psutil==5.9.8 \
+    pyarrow==16.1.0 \
+    pytest==8.2.1 \
+    pytest-cov==5.0.0 \
+    pytest-rerunfailures==14.0 \
+    pytest-timeout==2.3.1 \
+    pytest-xdist==3.6.1 \
+    pyyaml==6.0.1 \
+    s3fs==2024.5.0 \
+    scikit-image==0.23.2 \
+    scipy==1.13.1 \
+    sparse==0.15.4 \
+    tables==3.9.2 \
+    toolz==0.12.1 \
+    zarr==2.18.2
+
+COPY --chmod=0555 phase_runner.py /opt/pqode_phase_runner.py
+
+ENV PQODE_PYTEST_PLUGINS="pytest_cov.plugin,pytest_timeout,pytest_rerunfailures"
+
+LABEL org.pqode.purpose="CoQTok-v7 Dask mutation hard sandbox" \
+      org.pqode.repo="dask_dask" \
+      org.pqode.environment="dask-2024.5-pinned-complete-tests" \
+      org.pqode.base.digest="sha256:afc139a0a640942491ec481ad8dda10f2c5b753f5c969393b12480155fe15a63"
+
+ENTRYPOINT ["python", "/opt/pqode_phase_runner.py"]

@@ -1,0 +1,21 @@
+FROM python@sha256:afc139a0a640942491ec481ad8dda10f2c5b753f5c969393b12480155fe15a63
+
+RUN python -m pip install --no-cache-dir --disable-pip-version-check \
+    coverage==7.6.12 \
+    iniconfig==2.0.0 \
+    packaging==24.2 \
+    pluggy==1.5.0 \
+    pytest==8.3.5 \
+    pytest-cov==6.0.0
+
+COPY --chmod=0555 strict_phase_runner.py /opt/pqode_strict_phase_runner.py
+
+ENV PQODE_PYTEST_PLUGINS="pytest_cov.plugin"
+
+LABEL org.pqode.purpose="CoQTok Full-v7 Mutation V2 synthetic integration" \
+      org.pqode.repo="synthetic_repo" \
+      org.pqode.mutation.schema="v2" \
+      org.pqode.environment="synthetic-py312-pinned" \
+      org.pqode.base.digest="sha256:afc139a0a640942491ec481ad8dda10f2c5b753f5c969393b12480155fe15a63"
+
+ENTRYPOINT ["python", "/opt/pqode_strict_phase_runner.py"]

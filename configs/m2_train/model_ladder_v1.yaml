@@ -1,0 +1,292 @@
+# PQode M2 architecture ladder
+#
+# Sources reconciled here:
+#   - PQode_0.5B_Master_Plan_v0.5.1.md  §7 (ladder), §9A (hyperparameters), §5 (R0)
+#   - md for extra m2/PQode_M2_Agentic_Assistant_Master_Plan_R2.md  §2 (M2 ladder)
+#
+# ---------------------------------------------------------------------------
+# LADDER RECONCILIATION -- read this before editing any shape below.
+#
+# The two documents name different rungs:
+#
+#     master plan §7   40M -> 120M -> 500M
+#     M2 plan §2       40M -> 100M -> 360M -> 676M
+#
+# They are not in conflict about architecture, only about naming and count.
+# §7's parameter figures are computed with FULL attention (4*d^2 per layer).
+# Reproducing that accounting exactly:
+#
+#     d=384  L=12 ffn=1024   ->  33.83M total / 21.24M non-emb
+#                                §7.1 states "~34M total / ~21M non-embedding"  MATCH
+#     d=640  L=16 ffn=1728   -> 100.29M total / 79.32M non-emb
+#                                §7.2 states "~101M total / ~80M non-embedding" MATCH
+#
+# So the M2 "100M" rung IS the master plan's "120M" rung -- §7.2 labels it by a
+# rounded envelope, M2 labels it by its actual parameter count. Same model.
+# The 360M and 676M rungs are derived here with the same formula and the same
+# conventions (see derivation_note on each rung); they are NOT copied from §7.3,
+# whose 500M envelope M2 supersedes.
+#
+# CONSEQUENCE: the counts below are targets that model/config.py recomputes and
+# tests assert against. If a shape is edited, the test fails rather than the
+# ladder silently drifting from its own documentation.
+# ---------------------------------------------------------------------------
+
+spec_version: ModelLadderV1
+vocab_size: 32768          # master plan §6.1, tied embedding
+tie_word_embeddings: true
+head_dim: 64               # constant across rungs; kernel-friendly on Ada (sm_89)
+norm: rmsnorm              # §9A.4
+ffn_activation: swiglu     # §5
+attention: gqa             # §5 -- periodic global/sliding GQA
+
+# §9A.5 -- positional encoding, decided once at 40M and never retrofitted.
+positional_encoding:
+  scheme: rope
+  applied_to: gqa_layers_only
+  # The linear/recurrent mixer layers carry position implicitly and take no
+  # RoPE (§9A.5). Recording it here because §9A.5 names undocumented RoPE
+  # placement as a common source of silent 4K->8K degradation.
+  extension_method: native_long_context
+  extension_method_status: PROVISIONAL_DECISION
+  extension_method_note: >
+    §9A.5 requires choosing ONE extension method now and keeping it: native
+    long-context training, or NTK/YaRN-style extension at the 4K->8K boundary.
+    Native training is chosen. Under that choice §9A.5's own rule sets theta
+    from the NATIVE context of each rung (10,000 for 2-4K, 100,000+ for 8K+),
+    so per-rung theta is the rule being followed, not a retrofit. Switching to
+    NTK/YaRN later is a registered architecture decision, not a config edit.
+
+# §9A.1 -- fixed across all rungs.
+optimizer:
+  name: adamw
+  betas: [0.9, 0.95]
+  eps: 1.0e-8
+  weight_decay: 0.1        # 2D weights only; 0 on norms, biases, embeddings
+  grad_clip: 1.0
+  schedule: cosine
+  warmup_fraction: 0.01
+  warmup_min_steps: 200
+  final_lr_fraction: 0.10
+
+# §9A.3 -- fixed across all rungs.
+precision:
+  compute_dtype: bfloat16
+  master_weights: float32
+  optimizer_state: float32
+  norm_softmax_accumulation: float32
+  loss_dtype: float32
+  z_loss_coeff: 1.0e-4
+  # bf16 not fp16: §9A.3 -- fp16 dynamic range is a known failure source for
+  # the recurrent state accumulation in §10.
+
+# §9A.4
+initialization:
+  linear_std: 0.02
+  embedding_std: 0.02
+  # Output projections scaled by 1/sqrt(2*n_layers).
+  output_projection_depth_scaling: true
+  norm_weight: 1.0
+
+rungs:
+
+  "40M":
+    d_model: 384
+    n_layers: 12
+    ffn_hidden: 1024
+    n_heads: 6
+    n_kv_heads: 2
+    native_context: 2048
+    profile_context: 8192          # §7.1 -- 8K profile point required for §8
+    rope_theta: 10000
+    global_batch_tokens: 393216    # ~0.4M, within §9A.2's 0.25-0.5M band
+    # PARAMETER COUNTS -- two conventions, and they are NOT interchangeable.
+    #
+    # The rung NAME comes from the MHA-equivalent convention §7 quotes its
+    # ladder under. The model actually built is GQA, so its real parameter
+    # count is smaller. Everything arithmetic -- checkpoint storage, FLOPs,
+    # tokens/parameter, Chinchilla-style budgets, compute accounting,
+    # parameter-efficiency comparisons, model metadata -- MUST use
+    # actual_total_parameters. Writing `target_tokens = 20 * 676e6` for this
+    # rung would over-budget it by ~14%.
+    rung_name: "40M"
+    parameter_count_convention: actual
+    actual_total_parameters: 31466880
+    actual_non_embedding_parameters: 18883968
+    nominal_mha_equivalent_parameters: 33826176
+    expected_params_mha:
+      total: 33826176
+      non_embedding: 21243264
+    purpose:
+      - catch tensor/layout bugs
+      - verify generation
+      - compare full attention vs efficient mixer
+      - establish throughput
+      - test FIM transforms
+      - validate checkpoint/resume determinism
+    derivation_note: §7.1 verbatim.
+
+  "100M":
+    d_model: 640
+    n_layers: 16
+    ffn_hidden: 1728
+    n_heads: 10
+    n_kv_heads: 2
+    native_context: 4096           # §7.2 "4K -> 8K"
+    profile_context: 8192
+    rope_theta: 10000              # native 4K -> §9A.5 low band
+    global_batch_tokens: 786432    # ~0.75M, within §9A.2's 0.5-1M band
+    # PARAMETER COUNTS -- two conventions, and they are NOT interchangeable.
+    #
+    # The rung NAME comes from the MHA-equivalent convention §7 quotes its
+    # ladder under. The model actually built is GQA, so its real parameter
+    # count is smaller. Everything arithmetic -- checkpoint storage, FLOPs,
+    # tokens/parameter, Chinchilla-style budgets, compute accounting,
+    # parameter-efficiency comparisons, model metadata -- MUST use
+    # actual_total_parameters. Writing `target_tokens = 20 * 676e6` for this
+    # rung would over-budget it by ~14%.
+    rung_name: "100M"
+    parameter_count_convention: actual
+    actual_total_parameters: 89805440
+    actual_non_embedding_parameters: 68833920
+    nominal_mha_equivalent_parameters: 100291200
+    expected_params_mha:
+      total: 100291200
+      non_embedding: 79319680
+    derivation_note: >
+      §7.2 verbatim. Labelled "120M" in §7.2 and "100M" in M2 §2. 100,291,200 is
+      the NOMINAL MHA-equivalent count under §7's convention, not the actual
+      allocation: this shape is GQA, and the model built here has
+      89,805,440 actual total / 68,833,920 actual non-embedding at vocab 32,768,
+      or 79,319,680 actual total at vocab 16,384. An earlier revision of this
+      note called 100.29M "the actual count", which is exactly the confusion the
+      dual-metadata fields on every rung exist to prevent. Neither name is
+      "accurate" — both are labels, and only the actual_* fields may be used for
+      token budgets, storage, FLOPs, or Chinchilla planning.
+
+  "360M":
+    d_model: 1024
+    n_layers: 24
+    ffn_hidden: 3072
+    n_heads: 16
+    n_kv_heads: 4
+    native_context: 8192
+    profile_context: 8192
+    rope_theta: 100000             # native 8K -> §9A.5 high band
+    global_batch_tokens: 1048576   # 1M, low end of §9A.2's 1-2M band
+    # PARAMETER COUNTS -- two conventions, and they are NOT interchangeable.
+    #
+    # The rung NAME comes from the MHA-equivalent convention §7 quotes its
+    # ladder under. The model actually built is GQA, so its real parameter
+    # count is smaller. Everything arithmetic -- checkpoint storage, FLOPs,
+    # tokens/parameter, Chinchilla-style budgets, compute accounting,
+    # parameter-efficiency comparisons, model metadata -- MUST use
+    # actual_total_parameters. Writing `target_tokens = 20 * 676e6` for this
+    # rung would over-budget it by ~14%.
+    rung_name: "360M"
+    parameter_count_convention: actual
+    actual_total_parameters: 323011584
+    actual_non_embedding_parameters: 289457152
+    nominal_mha_equivalent_parameters: 360760320
+    expected_params_mha:
+      total: 360760320
+      non_embedding: 327205888
+    derivation_note: >
+      PQODE_DERIVED, not from §7. d=1024/L=24/ffn=3072 lands at 360.76M under
+      the same MHA accounting that reproduces §7.1 and §7.2 exactly. ffn=3*d
+      rather than the (8/3)*d SwiGLU convention (which gives 2816 and 342M)
+      because 360M is the M2 target and 3072 hits it.
+
+  "676M":
+    d_model: 1280
+    n_layers: 32
+    ffn_hidden: 3456
+    n_heads: 20
+    n_kv_heads: 4
+    native_context: 8192
+    profile_context: 8192
+    rope_theta: 100000
+    global_batch_tokens: 2097152   # 2M, high end of §9A.2's 1-2M band
+    # PARAMETER COUNTS -- two conventions, and they are NOT interchangeable.
+    #
+    # The rung NAME comes from the MHA-equivalent convention §7 quotes its
+    # ladder under. The model actually built is GQA, so its real parameter
+    # count is smaller. Everything arithmetic -- checkpoint storage, FLOPs,
+    # tokens/parameter, Chinchilla-style budgets, compute accounting,
+    # parameter-efficiency comparisons, model metadata -- MUST use
+    # actual_total_parameters. Writing `target_tokens = 20 * 676e6` for this
+    # rung would over-budget it by ~14%.
+    rung_name: "676M"
+    parameter_count_convention: actual
+    actual_total_parameters: 592528640
+    actual_non_embedding_parameters: 550585600
+    nominal_mha_equivalent_parameters: 676414720
+    expected_params_mha:
+      total: 676414720
+      non_embedding: 634471680
+    derivation_note: >
+      PQODE_DERIVED, not from §7. d=1280/L=32/ffn=3456 lands at 676.41M under
+      the same accounting. ffn/d = 2.70, consistent with the SwiGLU convention
+      §7.2 and §7.3 both follow.
+
+  "p138m":
+    d_model: 768
+    n_layers: 20
+    ffn_hidden: 2048
+    n_heads: 12
+    n_kv_heads: 4
+    native_context: 2048
+    profile_context: 2048
+    rope_theta: 10000
+    qk_norm: true
+    global_batch_tokens: 524288    # 0.5M = 256 rows of 2,048
+    rung_name: "p138m"
+    parameter_count_convention: actual
+    # At this file's 32,768 default vocab. Built on QTok-16k (vocab 16,384)
+    # the same shape is 138,446,080, measured -- the figure the corpus uses.
+    actual_total_parameters: 151028992
+    actual_non_embedding_parameters: 125863168
+    nominal_mha_equivalent_parameters: 166755072
+    expected_params_mha:
+      total: 166755072
+      non_embedding: 141589248
+    derivation_note: >
+      PQODE_DERIVED 2026-09-26 for Colab A100 training after GIBC was dropped.
+      Depth over width (MobileLLM) but kept at 20 layers so d=768 matmuls fill
+      an A100; dense causal GQA so SDPA's flash kernel serves every layer; no
+      MTP; QK-norm. Corpus profile p138m in corpus_mix_v2.yaml is 50 tokens
+      per actual parameter.
+
+# ---------------------------------------------------------------------------
+# LEARNING RATE -- deliberately absent.
+#
+# §9A.1: "peak LR  set by §8.1.1 sweep, not assumed", and "Do not carry a 40M LR
+# to 120M unscaled". There is therefore no defensible peak_lr to write here yet,
+# and writing a plausible one would convert an open experimental parameter into
+# an assumption nobody remembers making.
+#
+# train/optim.py refuses to build a production run without an explicit peak_lr,
+# and records lr_provenance alongside it in the run manifest.
+# ---------------------------------------------------------------------------
+learning_rate:
+  status: REQUIRES_SWEEP
+  peak_lr: null
+  sweep_ref: master_plan_§8.1.1
+  mu_p_adopted: false
+  mu_p_note: >
+    §9A.1 allows muP as the alternative to re-sweeping per rung, but requires it
+    be adopted before M2 rather than midway. It is not adopted; each rung
+    therefore owes its own sweep.
+
+# ---------------------------------------------------------------------------
+# TOKENIZER -- vocab_size above is the master plan §6.1 default and is what the
+# ladder's parameter accounting assumes. The FINAL tokenizer is the frozen
+# Gate-D outcome of the PQ2.6 track (M2 agent plan, Dependencies). Gate D is
+# still open, so any measurement taken with the current vocab must be labelled
+# PRE-GATE-D / NON-AUTHORITATIVE. If Gate D selects a different vocab size the
+# embedding row of every count above moves; the non-embedding column does not.
+# ---------------------------------------------------------------------------
+tokenizer:
+  vocab_size_source: master_plan_§6.1_default
+  gate_d_status: OPEN
+  authoritative: false

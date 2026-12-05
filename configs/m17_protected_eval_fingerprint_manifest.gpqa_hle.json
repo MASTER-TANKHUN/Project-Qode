@@ -1,0 +1,55 @@
+{
+  "artifact_bytes": 278367224,
+  "artifacts": [
+    {
+      "bytes": 4091077,
+      "family": "GPQA",
+      "name": "gpqa_extended.csv",
+      "repository": "Idavidrein/gpqa",
+      "revision": "633f5ee89ab8ad4522a9f850766b73f62147ffdd",
+      "sha256": "0926ee24949d02ed6748eb75a2611546c34479e30ddc42efd01d6f1681aaa48a"
+    },
+    {
+      "bytes": 274276147,
+      "family": "HLE",
+      "name": "data/test-00000-of-00001.parquet",
+      "repository": "cais/hle",
+      "revision": "5a81a4c7271a2a2a312b9a690f0c2fde837e4c29",
+      "sha256": "6d0ee0602e8aea6b159509577e884f48ecac7b8e3f6822a35f51335a446c726a"
+    }
+  ],
+  "families": {
+    "GPQA": {
+      "exact_hashes": 4630,
+      "normalized_hashes": 22048,
+      "problem_identities": 546,
+      "records": 546
+    },
+    "HLE": {
+      "exact_hashes": 11327,
+      "normalized_hashes": 59900,
+      "problem_identities": 2500,
+      "records": 2500
+    }
+  },
+  "family_count": 2,
+  "freeze_name": "M17_GPQA_HLE_PROTECTED_FINGERPRINT_SUPPLEMENT",
+  "generation_policy": "frozen_gated_small_artifacts_hash_only",
+  "generator": "scripts/build_m17_gpqa_hle_fingerprint_supplement.py",
+  "generator_sha256": "5975c50fe33005344cf524286f1f809026a6b736f978e16c3cfd82a538d24531",
+  "identity_sha256": {
+    "GPQA": "7e04c96c330b710a8e4169b1fa76643015acb0f022679379930bc6c678df0f26",
+    "HLE": "24bd6fc004b6a698bc200a6ee8790b2a954037f1cba45664add8bfd26d445ccd"
+  },
+  "payload_text_committed": false,
+  "schema_version": "1.0",
+  "sidecar_format": "protected-eval-bloom-v1",
+  "sidecar_path": "configs/m17_protected_eval_fingerprints.gpqa_hle.bloom.json",
+  "sidecar_sha256": "e0f0767dbadf4becf88e17a19781d04adb0b87a955ac74d3fb875cc2fa6d3d14",
+  "verification": {
+    "independent_negative_queries": 1000000,
+    "known_positive_false_negatives": 0,
+    "known_positive_queries": 97905,
+    "observed_false_positives": 0
+  }
+}

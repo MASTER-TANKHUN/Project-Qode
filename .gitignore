@@ -93,3 +93,60 @@ Desktop.ini
 *.swp
 *.swo
 *~
+
+# --- M1 data pipeline (Phase 2) ---
+# Machine-local corpus paths. Template is committed; the real one is not.
+configs/corpus_paths.yaml
+
+# Local exclusion lists for private evaluation suites. The enforcement code and
+# the templates are public; the lists themselves never are.
+eval/private/excluded_repositories.txt
+eval/private/excluded_content_hashes.txt
+eval/private/excluded_path_globs.txt
+
+# Trained tokenizers and packed token caches (regenerate with scripts/).
+data/processed/
+*/tokenizer/tokenizer.json
+packed_*.jsonl
+
+# The generated fixture corpus is NOT committed. It is reproducible from
+# scripts/make_sample_corpus.py, and one of its fixtures is a deliberately
+# AWS-key-shaped string for the secret scanner -- fabricated, but committing a
+# string of that shape trips GitHub secret scanning for no benefit. The tests
+# generate their own copy in a temp directory and do not read this path.
+data/sample_corpus/
+
+# M1.7 protected-eval Bloom sidecars (~520 MB of generated artifacts).
+# Rebuilt by scripts/build_m17_*_fingerprint*.py and verified against the
+# sidecar_sha256 pinned in configs/m17_protected_eval_fingerprint_manifest*.json,
+# so the identity is version controlled even though the payload is not.
+**/*.bloom.json
+m17_final_micro_closure.patch
+results/_hplt3_prefix_cache/
+results/_m17_index_cache/
+results/_m17_stage_work/
+
+# Checkpoint binaries. Receipts, manifests and integrity.json under results/
+# stay tracked -- they are the evidence. The tensors themselves are large,
+# opaque to diff, and already carry their own sha256 integrity manifest next to
+# them, which is a stronger guarantee for a 250 MB optimizer state than git's.
+results/**/checkpoints/**/*.pt
+results/**/*.safetensors
+
+# Per-job mutation row files. Verified byte-identical to the corresponding
+# executions.jsonl lines (400/400 sampled in hydra), so tracking both stores the
+# same 32,497 records twice -- ~900 MB -- and adds no evidence. receipt.json,
+# run_contract.json and executions.jsonl ARE tracked: they are the evidence,
+# and the receipt carries the per-row canonical hashes.
+results/**/mutation_bulk*/**/rows/
+
+# Bulk data kept on disk only (2026-12-05): 421 MB of mutation execution logs
+# and 169 MB of training data are too large for the public GitHub repo.
+results/m2_2arm_40m/
+md for extra m2/
+results/chat_code/
+
+# Scratch logs
+log_test_*.txt
+event_log.txt
+experiments/**/err.txt

@@ -1,0 +1,281 @@
+{
+  "limit": null,
+  "models": {
+    "EleutherAI__pythia-160m": {
+      "finished_utc": "2026-09-02T06:47:21Z",
+      "kind": "hf",
+      "path": "D:\\PQode\\M2Data\\baseline_models\\EleutherAI__pythia-160m",
+      "scores": {
+        "arc_challenge": {
+          "acc": 0.1945392491467577,
+          "acc_norm": 0.23464163822525597,
+          "n": 1172
+        },
+        "gsm8k": {
+          "acc": 0.015,
+          "acc_norm": null,
+          "mean_generated_tokens": 96.0,
+          "n": 200
+        },
+        "hellaswag": {
+          "acc": 0.2840071698864768,
+          "acc_norm": 0.30252937661820356,
+          "n": 10042
+        },
+        "lambada": {
+          "acc": 0.3537745002910926,
+          "acc_norm": null,
+          "mean_target_logprob": -3.6177894584888795,
+          "n": 5153
+        },
+        "mmlu": {
+          "acc": 0.23116365190143853,
+          "acc_norm": 0.23116365190143853,
+          "n": 14042
+        },
+        "piqa": {
+          "acc": 0.6229597388465724,
+          "acc_norm": 0.6202393906420022,
+          "n": 1838
+        },
+        "winogrande": {
+          "acc": 0.5122336227308603,
+          "acc_norm": null,
+          "n": 1267
+        }
+      },
+      "seconds": 988.741925239563,
+      "started_utc": "2026-09-02T06:30:52Z",
+      "status": "OK",
+      "verdict_40m": {
+        "above_chance": [
+          "hellaswag",
+          "piqa",
+          "winogrande",
+          "gsm8k"
+        ],
+        "count": 4,
+        "note": "gate is 4/6 above chance per goal/conversation.md; loss curve and domain PPL are separate conditions checked from the run history",
+        "passes_40m_gate": true,
+        "required": 4
+      }
+    },
+    "EleutherAI__pythia-70m": {
+      "finished_utc": "2026-09-02T06:56:15Z",
+      "kind": "hf",
+      "path": "D:\\PQode\\M2Data\\baseline_models\\EleutherAI__pythia-70m",
+      "scores": {
+        "arc_challenge": {
+          "acc": 0.17491467576791808,
+          "acc_norm": 0.21331058020477817,
+          "n": 1172
+        },
+        "gsm8k": {
+          "acc": 0.01,
+          "acc_norm": null,
+          "mean_generated_tokens": 96.0,
+          "n": 200
+        },
+        "hellaswag": {
+          "acc": 0.2680740888269269,
+          "acc_norm": 0.27086237801234814,
+          "n": 10042
+        },
+        "lambada": {
+          "acc": 0.22685814088880263,
+          "acc_norm": null,
+          "mean_target_logprob": -4.874925621814728,
+          "n": 5153
+        },
+        "mmlu": {
+          "acc": 0.22959692351516878,
+          "acc_norm": 0.22959692351516878,
+          "n": 14042
+        },
+        "piqa": {
+          "acc": 0.5984766050054406,
+          "acc_norm": 0.5903155603917302,
+          "n": 1838
+        },
+        "winogrande": {
+          "acc": 0.5303867403314917,
+          "acc_norm": null,
+          "n": 1267
+        }
+      },
+      "seconds": 534.5615940093994,
+      "started_utc": "2026-09-02T06:47:21Z",
+      "status": "OK",
+      "verdict_40m": {
+        "above_chance": [
+          "hellaswag",
+          "piqa",
+          "winogrande",
+          "gsm8k"
+        ],
+        "count": 4,
+        "note": "gate is 4/6 above chance per goal/conversation.md; loss curve and domain PPL are separate conditions checked from the run history",
+        "passes_40m_gate": true,
+        "required": 4
+      }
+    },
+    "HuggingFaceTB__SmolLM2-135M": {
+      "finished_utc": "2026-09-02T07:43:09Z",
+      "kind": "hf",
+      "path": "D:\\PQode\\M2Data\\baseline_models\\HuggingFaceTB__SmolLM2-135M",
+      "scores": {
+        "arc_challenge": {
+          "acc": 0.28071672354948807,
+          "acc_norm": 0.29436860068259385,
+          "n": 1172
+        },
+        "gsm8k": {
+          "acc": 0.01,
+          "acc_norm": null,
+          "mean_generated_tokens": 96.0,
+          "n": 200
+        },
+        "hellaswag": {
+          "acc": 0.35222067317267475,
+          "acc_norm": 0.43855805616411075,
+          "n": 10042
+        },
+        "lambada": {
+          "acc": 0.4288763826896953,
+          "acc_norm": null,
+          "mean_target_logprob": -2.9580285478039094,
+          "n": 5153
+        },
+        "mmlu": {
+          "acc": 0.2623557897735365,
+          "acc_norm": 0.2623557897735365,
+          "n": 14042
+        },
+        "piqa": {
+          "acc": 0.6844396082698585,
+          "acc_norm": 0.6871599564744287,
+          "n": 1838
+        },
+        "winogrande": {
+          "acc": 0.5295974743488555,
+          "acc_norm": null,
+          "n": 1267
+        }
+      },
+      "seconds": 2813.7356810569763,
+      "started_utc": "2026-09-02T06:56:15Z",
+      "status": "OK",
+      "verdict_40m": {
+        "above_chance": [
+          "hellaswag",
+          "arc_challenge",
+          "piqa",
+          "winogrande",
+          "mmlu",
+          "gsm8k"
+        ],
+        "count": 6,
+        "note": "gate is 4/6 above chance per goal/conversation.md; loss curve and domain PPL are separate conditions checked from the run history",
+        "passes_40m_gate": true,
+        "required": 4
+      }
+    },
+    "roneneldan__TinyStories-33M": {
+      "finished_utc": "2026-09-02T07:51:25Z",
+      "kind": "hf",
+      "path": "D:\\PQode\\M2Data\\baseline_models\\roneneldan__TinyStories-33M",
+      "scores": {
+        "arc_challenge": {
+          "acc": 0.18771331058020477,
+          "acc_norm": 0.23378839590443687,
+          "n": 1172
+        },
+        "gsm8k": {
+          "acc": 0.005,
+          "acc_norm": null,
+          "mean_generated_tokens": 96.0,
+          "n": 200
+        },
+        "hellaswag": {
+          "acc": 0.26847241585341564,
+          "acc_norm": 0.27215694084843656,
+          "n": 10042
+        },
+        "lambada": {
+          "acc": 0.1172132738210751,
+          "acc_norm": null,
+          "mean_target_logprob": -10.17567817407331,
+          "n": 5153
+        },
+        "mmlu": {
+          "acc": 0.24277168494516452,
+          "acc_norm": 0.24277168494516452,
+          "n": 14042
+        },
+        "piqa": {
+          "acc": 0.5489662676822633,
+          "acc_norm": 0.529923830250272,
+          "n": 1838
+        },
+        "winogrande": {
+          "acc": 0.5232833464877664,
+          "acc_norm": null,
+          "n": 1267
+        }
+      },
+      "seconds": 495.49901032447815,
+      "started_utc": "2026-09-02T07:43:09Z",
+      "status": "OK",
+      "verdict_40m": {
+        "above_chance": [
+          "hellaswag",
+          "piqa",
+          "winogrande",
+          "gsm8k"
+        ],
+        "count": 4,
+        "note": "gate is 4/6 above chance per goal/conversation.md; loss curve and domain PPL are separate conditions checked from the run history",
+        "passes_40m_gate": true,
+        "required": 4
+      }
+    }
+  },
+  "protocol": {
+    "device": "cuda",
+    "eval_root": "D:\\PQode\\M2Data\\eval_reserve",
+    "eval_suite_receipt": "D:\\PQode\\M2Data\\manifests\\CORPUS_QUEUE_V1\\eval_suite.receipt.json",
+    "eval_suite_receipt_sha256": "203404710f05256388f3dfb33984c58c465cae7c769fb80e2c830938631655d0",
+    "gsm8k": "greedy; 96 generated tokens; final numeric answer; first 200 rows when limit is unset",
+    "headline_metric": {
+      "arc_challenge": "acc_norm",
+      "gsm8k": "acc",
+      "hellaswag": "acc_norm",
+      "lambada": "acc",
+      "mmlu": "acc_norm",
+      "piqa": "acc_norm",
+      "winogrande": "acc"
+    },
+    "lambada": "EleutherAI/lambada_openai default English config; greedy exact match on final word",
+    "limit": null,
+    "python": "3.12.3",
+    "runner": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\scripts\\run_benchmarks.py",
+    "runner_sha256": "5c8d3a8ef839234cf67ddb9947499158771dfe89cc7b48251275ccf92c22bf46",
+    "schema": "PQode40MBenchmarkProtocolV2",
+    "scorer": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\eval\\benchmarks.py",
+    "scorer_sha256": "b66c225b0ffed94ad9c5f6219a58cf6e57966ae87c63ed2a6f7b5a7e7b91228f",
+    "shots": 0,
+    "tasks": [
+      "hellaswag",
+      "arc_challenge",
+      "piqa",
+      "winogrande",
+      "mmlu",
+      "gsm8k",
+      "lambada"
+    ],
+    "torch": "2.6.0+cu124"
+  },
+  "run_utc": "2026-09-02T06:30:52Z",
+  "schema": "PQodeBenchmarkTableV2",
+  "updated_utc": "2026-09-02T07:51:25Z"
+}

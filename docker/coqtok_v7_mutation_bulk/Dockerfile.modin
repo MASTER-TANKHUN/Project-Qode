@@ -1,0 +1,37 @@
+FROM python@sha256:afc139a0a640942491ec481ad8dda10f2c5b753f5c969393b12480155fe15a63
+
+RUN python -m pip install --no-cache-dir --disable-pip-version-check \
+    "pandas>=2.2,<2.3" \
+    numpy \
+    fsspec \
+    packaging \
+    psutil \
+    pyarrow \
+    "dask[complete]" \
+    distributed \
+    xarray \
+    Jinja2 \
+    scipy \
+    s3fs \
+    lxml \
+    openpyxl \
+    matplotlib \
+    sqlalchemy \
+    tables \
+    fastparquet \
+    tqdm \
+    numexpr \
+    pytest \
+    pytest-cov \
+    pytest-xdist
+
+COPY --chmod=0555 phase_runner.py /opt/pqode_phase_runner.py
+
+ENV PQODE_PYTEST_PLUGINS="pytest_cov.plugin"
+
+LABEL org.pqode.purpose="CoQTok-v7 Modin mutation hard sandbox" \
+      org.pqode.repo="modin-project_modin" \
+      org.pqode.environment="modin-pinned-tests" \
+      org.pqode.base.digest="sha256:afc139a0a640942491ec481ad8dda10f2c5b753f5c969393b12480155fe15a63"
+
+ENTRYPOINT ["python", "/opt/pqode_phase_runner.py"]

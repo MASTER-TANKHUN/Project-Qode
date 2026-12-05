@@ -1,0 +1,48 @@
+{
+  "canonical_reconstruction": "official immutable original fields plus official text_utils.simplify_nq_example token/span semantics",
+  "counts": {
+    "exact_hashes": 12378,
+    "normalized_hashes": 66734,
+    "records": 3213
+  },
+  "family": "NaturalQuestions",
+  "feature_artifacts": {
+    "aggregate_sha256": "c2b3471d34ac0024ad639677138b558dbaf67e546cb7d20e0f94cfad519a2072",
+    "count": 3,
+    "total_bytes": 1818366
+  },
+  "fingerprint_scope": [
+    "query",
+    "answer",
+    "annotated_passage",
+    "source_page_revision"
+  ],
+  "freeze_name": "M17_NATURALQUESTIONS_PROTECTED_FINGERPRINT_SUPPLEMENT",
+  "generator": "scripts/build_m17_naturalquestions_fingerprint_supplement.py",
+  "generator_sha256": "a9e5642177211f909ed01e6a316477da3eee181b94c6a535d3d9eec869add45b",
+  "partial_validation_only": true,
+  "payload_text_committed": false,
+  "repository": "google-research-datasets/natural_questions",
+  "revision": "e8103d566bef4154c2c12b17c6095ec5275840cc",
+  "runtime": {
+    "checkpoint_resume_supported": true,
+    "wall_seconds": 1.652038,
+    "workers": 3
+  },
+  "schema_version": "1.0",
+  "selected_object_access": "HTTP_403",
+  "selected_simplified_object": "gs://natural_questions/v1.0-simplified/simplified-nq-train.jsonl.gz",
+  "sidecar_path": "results/m17_naturalquestions_three_shard.bloom.json",
+  "sidecar_sha256": "c494b5b72ac146cd4ef9535c540d0667b7373ada4cd382817dcc54bf575c9bb6",
+  "source_compressed_bytes": 590639415,
+  "source_inventory_path": "results/m17_naturalquestions_three_shard_inventory.json",
+  "source_inventory_sha256": "6ebecd58c036ea802b97a0c3c2eeca551681458117fc4d6b55e84e692092bc19",
+  "source_shards": 3,
+  "upstream_repository_revision": "fb26a3073b1fe636c97302890a27b491d6530130",
+  "verification": {
+    "independent_negative_queries": 20000,
+    "known_positive_false_negatives": 0,
+    "known_positive_queries": 79112,
+    "observed_false_positives": 0
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "m2-code-codenet-problem-holdout-protocol-v1",
+  "protocol_version": "m2-code-codenet-problem-holdout-v1",
+  "status": "PREREGISTERED_PROTECTED_SCAN_REQUIRED",
+  "source_id": "code_project_codenet_source_manifest",
+  "source_dataset": "project_codenet",
+  "source_revision": "69f2f118f3f8e92e1a748b6dc6e7719efbab35e1",
+  "physical_artifact_sha256": "7e96620307f874269a62cc0225f2a5a13d2de2b3c368cf61319c87ec276620fb",
+  "member_manifest_sha256": "c394d64f7314477e7363dacce8d55cda45374d00eb61d53517edeb10ad7d4028",
+  "grouping_unit": "problem_id",
+  "ranking_algorithm": "int(SHA256(protocol_version || NUL || source_revision || NUL || problem_id), 16) mod 10000",
+  "partition_thresholds": {
+    "TRAIN": "rank_mod_10000 < 9000",
+    "HOLDOUT": "rank_mod_10000 >= 9000"
+  },
+  "protected_eval_exclusion": {
+    "required_before_partition": true,
+    "registry_path": "configs/protected_eval_registry.yaml",
+    "registry_sha256": "d846a6cfbbd4b7a60472cc11544a7eff058ddf1fff46e8aae93944519f40680b",
+    "required_methods": [
+      "member_raw_sha256_bloom_scan",
+      "normalized_code_text_math_bloom_scan",
+      "problem_identity_join_or_explicit_unresolved_record"
+    ],
+    "protected_partition": "PROTECTED_EVAL_EXCLUDED",
+    "unresolved_partition": "BLOCKED_PROTECTED_EVAL_SCAN_UNRESOLVED"
+  },
+  "invariants": [
+    "problem_id_overlap_train_holdout == 0",
+    "member_overlap_train_holdout == 0",
+    "all_problem_members_share_one_partition",
+    "same_verified_input_produces_same_manifest",
+    "manifest_hash_reproducible",
+    "no_training_view_created_by_protocol_freeze"
+  ],
+  "training_view_created": false,
+  "training_mixture_created": false,
+  "admission_status": "BLOCKED_UNTIL_FINAL_HOLDOUT_MANIFEST"
+}

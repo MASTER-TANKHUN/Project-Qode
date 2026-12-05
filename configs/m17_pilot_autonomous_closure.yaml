@@ -1,0 +1,337 @@
+schema_version: "1.0"
+freeze_name: M17_PILOT_AUTONOMOUS_METADATA_CLOSURE
+engineering_freeze_sha: 54bde3b596330e0a881a5728056ea2ebd62d3715
+generated_at_utc: "2026-08-09T15:32:17Z"
+purpose: deterministic_metadata_only_rights_provenance_and_exclusion_policy
+payload_policy: no_corpus_shards_no_swh_blobs_no_container_layers
+legal_disclaimer: engineering_policy_snapshot_not_legal_advice
+bounded_evidence_manifest:
+  path: configs/m17_external_evidence_manifest.json
+  sha256: 67ec2a61586aac649e883cd334bff31c03dd8965e1abb9bc3d9764d1b088ebc7
+  payload_bytes_downloaded_this_pass: 120501798
+
+protected_eval_math_supplement:
+  repository: EleutherAI/hendrycks_math
+  revision: 21a5633873b6a120296cce3e2df9d5550074f4a3
+  definition_bytes: 4883857
+  records: 12500
+  sidecar_path: configs/m17_protected_eval_fingerprints.math.bloom.json
+  sidecar_sha256: ba98fabd48a3f359b5482630fb8753e246f6134d639ce4b214b273e6459b2b7f
+  sidecar_bytes: 2155558
+  manifest_path: configs/m17_protected_eval_fingerprint_manifest.math.json
+  manifest_sha256: 6662c5f2243151ad02516a68671dee253047cab9ec3fba2780e010a0f65d046d
+  original_sidecar_modified: false
+
+mathpile_commercial:
+  repository: GAIR/MathPile_Commercial
+  revision: 7d97387880ffca4f70bad1b75c9a1ff87aa90104
+  repository_file_manifest_sha256: fc40ab07453cc00f52e04ff0b15e958bcb77fef6ef426ca6f8f76ad4eba7a803
+  dataset_card_license: CC-BY-SA-4.0
+  dataset_card_authority: aggregate_terms_only_not_component_authority
+  component_inventory:
+    arXiv: {files: 5, compressed_bytes: 5895198580, manifest_sha256: f65694d32d86765b2e7643603f9ecd8be84388b06fc71a79841f860236f11f3c, decision: RECORD_REVIEW}
+    commoncrawl: {files: 4, compressed_bytes: 842059301, manifest_sha256: c260f9d0f94cbeb9d4b892de8e2e7397175c803925eb63be501a89397ce845df, decision: BLOCK}
+    proofwiki: {files: 4, compressed_bytes: 4427547, manifest_sha256: a3634188994b211c013958dbabe42084c8e60c3e0e3652a5e6ec31351a6aee24, decision: PILOT_ONLY}
+    stackexchange: {files: 22, compressed_bytes: 321956392, manifest_sha256: b30ccaf29928610d64733c29cbfb91952079b10a693d19eb74458be957ca1779, decision: PILOT_ONLY}
+    textbooks: {files: 4, compressed_bytes: 141108158, manifest_sha256: 1c21600ccf2350b9623aa3d9c3dacc42137f3caf6723f9b13b61abde8ef17b3f, decision: BLOCK}
+    wikipedia: {files: 2, compressed_bytes: 75859408, manifest_sha256: a7a3102faf3b1d656223e54a1cff1d7e88017ff291f3dc31154b1cf7d53a1477, decision: PILOT_ONLY}
+  admission:
+    allow_components: [proofwiki, stackexchange, wikipedia]
+    review_components: [arXiv]
+    block_components: [commoncrawl, textbooks]
+    arxiv_record_allow_licenses: [CC0-1.0, CC-BY-3.0, CC-BY-4.0, CC-BY-SA-3.0, CC-BY-SA-4.0]
+    arxiv_missing_or_distribution_only_license: BLOCK
+    require_component_and_record_identity: true
+    require_attribution_provenance: true
+    redistribution_of_cleaned_corpus: false
+    benchmark_scan_required: true
+
+codesearchnet:
+  repository: github/CodeSearchNet
+  immutable_revision: 106e827405c968597da938f6b373d30183918869
+  tree_complete: true
+  tree_entry_count: 189
+  tree_api_etag: 'W/"6b5df27028f425d2bcde75ff84dbc172f60e8a1a71a358e2eda39ab74fcb50ae"'
+  framework_license: MIT
+  framework_license_blob: 331b241b3611ddfc3f124d52624c8fc2098b8142
+  data_languages: [python, javascript, ruby, go, java, php]
+  required_row_identity: [repo, path, sha, url]
+  admission:
+    repository_revision: row.sha
+    resolve_repository_license_at_revision: true
+    apply_policy: CODE_STRICT_V1
+    apply_nearest_path_and_file_header_rules: true
+    missing_repository_or_revision_or_license: QUARANTINE
+    stack_lineage_overlap_key: [repo, sha, path]
+    duplicate_role: exclude_from_codesearchnet_if_already_admitted_from_stack
+
+commitpack:
+  dataset_revision: 5eee2c845bf88dbffcafedb6e80d2a72a43fe575
+  dataset_file_manifest_sha256: 644d2505a9cdeead82b69ce9fd00906c5979c362e4f84315a46ee82653f8e456
+  metadata_revision: 309d09e16b72f4c7056aa8ada7e2feddd6a7c180
+  metadata_file_manifest_sha256: b319048289d9a58c0f5dfcbec2c031d56e7562dfdd64ed8931685cd44bc7b019
+  metadata_schema: [commit, subject, message, repos, old_file, new_file]
+  deterministic_join_key: [commit, repos, old_file, new_file]
+  required_dataset_fields: [commit, repos, old_file, new_file, old_contents, new_contents, license]
+  admission:
+    dataset_license_field_is_claim_not_authority: true
+    accepted_claims: [mit, isc, apache-2.0, bsd-2-clause, bsd-3-clause]
+    single_repository_identity_required: true
+    resolve_repository_license_at_commit: true
+    apply_policy: CODE_STRICT_V1
+    missing_join_or_repository_authority: QUARANTINE
+    protected_event_identity_required: true
+
+starcoder2_issues:
+  repository: bigcode/starcoder2data-extras
+  revision: 1ba0d4f31e4c3b6d8586505669841432a19b8c16
+  issues_manifest_sha256: a68d3e8b8cdee023bd141bbc605f719fa1ca62bf2d8eca9151acb73d4402b02a
+  selected_config: issues
+  schema: [repo_name, content, issue_id]
+  dataset_license: absent
+  lhq_exclusion:
+    rule: config_name_must_equal_issues
+    excluded_configs: [lhq]
+    status: COMPLETE
+  protected_overlap:
+    required_identity: [repo_name, issue_id]
+    exclude_repository_issue_or_pr_matches: true
+    missing_identity: BLOCK
+  rights:
+    repository_source_license_does_not_authorize_issue_or_pr_prose: true
+    explicit_dataset_or_author_permission_required: true
+    affirmative_dataset_authority_found: false
+    status: EXCLUDED_REPLACEMENT_APPLIED
+    decision: D1_REPLACE_WITH_CHANGE_COMMITPACK
+    replacement_allocation: change_commitpack_replacement
+    replacement_bytes: 150000000
+    disjointness: exclude primary change_commitpack event identities and continue the deterministic event-rank window
+
+stack_v2:
+  ids_repository: bigcode/the-stack-v2-train-smol-ids
+  ids_revision: d54939b9c178ca392f68fae3612ab20c15c673ac
+  ids_file_manifest_sha256: c88671671bc5c1087388719773209c56fbf0ca398041b694eb6c138c55f1377f
+  ids_shards: 64
+  observed_schema:
+    repository: [repo_name, repo_url, snapshot_id, revision_id, directory_id, branch_name, visit_date, revision_date, committer_date, github_id, gha_license_id]
+    file: [blob_id, path, content_id, language, length_bytes, detected_licenses, license_type, src_encoding, is_vendor, is_generated]
+  strict_selection:
+    repository_license_field: gha_license_id
+    file_license_field: detected_licenses
+    allow_policy: CODE_STRICT_V1
+    require_blob_id_content_id_path: true
+    reject_vendor_or_generated: true
+    unresolved_or_conflicting_license: QUARANTINE
+  swh_materialization:
+    expected_identity_fields: [snapshot_id, revision_id, directory_id, blob_id, content_id]
+    content_fetch_authority: Software_Heritage_INRIA_bulk_agreement
+    credentials_required: [AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY]
+    credentials_present: false
+    bypass_allowed: false
+  removal_sync:
+    state_key: [repo_url, snapshot_id, revision_id, directory_id, blob_id, content_id]
+    algorithm: compare_frozen_selection_to_current_authorized_SWH_snapshot_then_tombstone_removed_identities
+    ledger: provenance.sqlite
+    must_complete_before_reuse: true
+    baseline_snapshot_present: false
+  provenance_manifest:
+    format: canonical_json_sorted_by_repo_url_snapshot_revision_directory_blob_content_path
+    required_fields: [ids_revision, repo_url, snapshot_id, revision_id, directory_id, blob_id, content_id, path, gha_license_id, detected_licenses, policy_decision, removal_snapshot_id]
+    content_digest: blob_id_and_content_id
+    status: COMPLETE_WITHOUT_SWH_BLOBS
+
+runbugrun:
+  repository: giganticode/run_bug_run
+  release: v2
+  release_commit: bbac70b7ae7331d87892e861356cf133476bc938
+  published_at: "2025-05-23T12:03:09Z"
+  asset:
+    name: runbugrun.sql.lrz
+    size_bytes: 120501798
+    published_digest: null
+    header_etag: '"0x8DD99F1C682FF65"'
+    last_modified: "Fri, 23 May 2025 12:03:05 GMT"
+    header_manifest_sha256: 8b7169831e6a982ac65b529d285b989e370f7c3cf1cdb3d349f381e8ef473713
+    local_sha256: c46225277296add83a862e47c0bc0fb18c5d26ef8b6980bd41e5ef737f93896c
+    evidence_cache_path: D:/PQode/M17Pilot/raw_cache/external_closure_evidence/runbugrun/v2/runbugrun.sql.lrz
+    evidence_manifest_sha256: 0ecf15f8088ac794b0f223870490215565333a0d8e3a30873a1ddc2edd101f8c
+    downloaded_this_pass_bytes: 120501798
+    unpacked: false
+  lineage: IBM_Project_CodeNet_submissions_to_buggy_fixed_executable_pairs
+  rights_status: APPROVED_NARROW_FROZEN_CODENET_PAIR_EXCEPTION
+  exception_scope:
+    covered: [exact_v2_buggy_fixed_pairs_with_both_submission_ids_joined_to_frozen_codenet, factual_pair_metadata, locally_reproduced_execution_outcomes]
+    conditionally_covered: [tests_with_independently_approved_origin]
+    blocked: [problem_descriptions, translations, unknown_manual_codecontests_atcoder_test_origins, nonjoining_rows, protected_identities, unrelated_codenet_derivatives, later_runbugrun_releases]
+    blanket_permission: false
+  artifact_status: CONTENT_SHA256_RESOLVED
+
+project_codenet:
+  repository: IBM/Project_CodeNet
+  release: initial
+  release_commit: 69f2f118f3f8e92e1a748b6dc6e7719efbab35e1
+  published_at: "2021-05-26T19:14:37Z"
+  dataset_exception: configs/m17_pilot_rights_freeze.yaml#trusted_dataset_exceptions.project_codenet
+  source_sites: [AIZU_Online_Judge, AtCoder]
+  official_release_has_github_assets: false
+  canonical_artifact:
+    name: Project_CodeNet.tar.gz
+    url: https://codait-cos-dax.s3.us.cloud-object-storage.appdomain.cloud/dax-project-codenet/1.0.0/Project_CodeNet.tar.gz
+    size_bytes: 8343137473
+    etag: 74257cf20935cb2827f01a9652eaa1b9-1592
+    last_modified: "Wed, 05 May 2021 21:13:40 GMT"
+    published_checksum: 7e96620307f874269a62cc0225f2a5a13d2de2b3c368cf61319c87ec276620fb
+    member_manifest: D:/PQode/M17Pilot/raw_cache/external_closure_evidence/heavy_acquisition/manifests/project_codenet_members.jsonl.gz
+    member_manifest_sha256: c394d64f7314477e7363dacce8d55cda45374d00eb61d53517edeb10ad7d4028
+    member_count: 14028302
+    regular_file_count: 13965130
+    unsafe_member_paths: 0
+    duplicate_member_paths: 0
+  artifact_status: CONTENT_SHA256_AND_MEMBER_MANIFEST_RESOLVED
+  exception_weakened: false
+
+swe_gym:
+  code_repository_revision: b681068ca20628c6987b7416cc4cf03f06b77ba5
+  data_repository_revision: bb94ed9e39bbeb96a7fcbfb533b80f25a7fd59cb
+  data_file_sha256: 60569cea74bb281f7a5579467436a2bc1932c6e0c5f2f7fa0d084392abd9ad97
+  identity_columns_range_bytes: 176619
+  identity_count: 2438
+  identity_manifest_sha256: 854a721e95f447eb71f57b79b67c95e8a3ff04ea8fac8ef4800c9f18e6ed4887
+  identity_key: [instance_id, repo, base_commit]
+  environment_constants_repository: SWE-Gym/SWE-Bench-Fork
+  environment_constants_revision: 242429c188fcfd06aad13fce9a54d450470bf0ac
+  image_namespace: xingyaoww/sweb.eval.x86_64
+  repositories:
+    - {repo: Project-MONAI/MONAI, spdx: Apache-2.0, license_blob: 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64, decision: ALLOW}
+    - {repo: bokeh/bokeh, spdx: BSD-3-Clause, license_blob: fe8ecacb452c764f91dec61635bd74232d09a487, decision: ALLOW}
+    - {repo: conan-io/conan, spdx: MIT, license_blob: 1ff9c588450dd066faa1e4f134587eb6c3f5439f, decision: ALLOW}
+    - {repo: dask/dask, spdx: BSD-3-Clause, license_blob: 0aa7cf43e4159ad54891d7b3bce18ba0de7d168f, decision: ALLOW}
+    - {repo: facebookresearch/hydra, spdx: MIT, license_blob: b96dcb0480a0b0be0727976e5202a1e7b23edc3f, decision: ALLOW}
+    - {repo: getmoto/moto, spdx: Apache-2.0, license_blob: 90a85e7149454f173dd595bdeb884340cc01e6f6, decision: ALLOW}
+    - {repo: iterative/dvc, spdx: Apache-2.0, license_blob: c8413d4d91986ad37e6b83bbc5a8a3c92070419d, decision: ALLOW}
+    - {repo: modin-project/modin, spdx: Apache-2.0, license_blob: a60821eaf72d72e33da31a90ceec908e118c30fa, decision: ALLOW}
+    - {repo: pandas-dev/pandas, spdx: BSD-3-Clause, license_blob: bd1cc2a30c626d0bbe43ab6ec1c4744c2e2df831, decision: ALLOW}
+    - {repo: pydantic/pydantic, spdx: MIT, license_blob: 488c6260c10f2e88fa1fae58a63fccec8d600cd1, decision: ALLOW}
+    - {repo: python/mypy, spdx: NOASSERTION, license_blob: 080c5a402dbb0975ed1ebc56eecd3107ae5afd39, decision: QUARANTINE}
+  swe_bench_exclusion:
+    method: repository_set_disjointness_plus_instance_repo_base_commit_identity_join
+    status: COMPLETE_FOR_FROZEN_DATA_REVISION
+  image_policy: require_registry_manifest_digest_before_execution_no_tag_only_execution
+  rights_status: D3_RESTRICTED_FIELDS_EXACT_LICENSE_AUDIT_COMPLETE_PILOT_ONLY_READY
+  allowed_field_classes: [independently_licensed_patch, independently_licensed_test_patch, repository_identity, base_commit, test_selectors, execution_metadata, image_digest]
+  excluded_field_classes: [problem_statement, hints_text, issue_title_body_comments, pull_request_title_body_comments_reviews, all_prose_derivatives]
+  safe_yield_evidence: results/m17_swe_gym_safe_yield.json
+  measured_candidate_raw_bytes: 193903899
+  expected_post_internal_dedup_bytes: 154730411
+  fully_proven_admissible_training_bytes_before_cross_source_dedup: 193903899
+  exact_path_file_license_audit_complete: true
+  cross_source_yield_disposition: measure_during_staged_real_pilot_report_shortfall_no_automatic_borrowing
+
+r2e_gym:
+  code_repository_revision: 0d94c4eb9431cd195c55a7ea3abd54006c9a1735
+  data_repository_revision: 8d3163011f01f9393bb3dc7700497a79a8686ae5
+  data_file_manifest_sha256: f438e93a163fdfb300293c28f43c942001c8f645726e024b8c97533f2f75dc0a
+  identity_columns_range_bytes: 918787
+  identity_count: 4578
+  identity_image_manifest_sha256: 470a74a4fd8a2daf5ce7fca94f54620c0cd1419dd6e70d24c9fbf83b24ad1758
+  identity_key: [repo_name, commit_hash, docker_image]
+  repositories:
+    - {repo_name: aiohttp, repo: aio-libs/aiohttp, rows: 299, spdx: Apache-2.0, license_blob: 0b2f7b0655f41276d418ca8302dbaec8b7e7e829, decision: ALLOW}
+    - {repo_name: coveragepy, repo: nedbat/coveragepy, rows: 108, spdx: Apache-2.0, license_blob: f433b1a53f5b830a205fd2df78e2b34974656c7b, decision: ALLOW}
+    - {repo_name: datalad, repo: datalad/datalad, rows: 179, spdx: NOASSERTION, license_blob: b43487b51a3a59a19aa651b6b7559799b8c1e570, decision: QUARANTINE}
+    - {repo_name: numpy, repo: numpy/numpy, rows: 781, spdx: NOASSERTION, license_blob: f37a12cc4cccf83af4517809791777e71c1df2a9, decision: QUARANTINE}
+    - {repo_name: orange3, repo: biolab/orange3, rows: 482, spdx: NOASSERTION, license_blob: 316002a52a37a83df088f4a180d32ef250087592, decision: BLOCK}
+    - {repo_name: pandas, repo: pandas-dev/pandas, rows: 1444, spdx: BSD-3-Clause, license_blob: bd1cc2a30c626d0bbe43ab6ec1c4744c2e2df831, decision: ALLOW}
+    - {repo_name: pillow, repo: python-pillow/Pillow, rows: 620, spdx: NOASSERTION, license_blob: c011511a4ab6bd2bc901608e6b4c0fad95fc410f, decision: QUARANTINE}
+    - {repo_name: pyramid, repo: Pylons/pyramid, rows: 189, spdx: NOASSERTION, license_blob: 341cbb88434fedabf806abbae65b5cba45cf9d99, decision: QUARANTINE}
+    - {repo_name: scrapy, repo: scrapy/scrapy, rows: 215, spdx: BSD-3-Clause, license_blob: 4d0a0863ad6724fd6fdd10407169fe288a3cc95e, decision: ALLOW}
+    - {repo_name: tornado, repo: tornadoweb/tornado, rows: 261, spdx: Apache-2.0, license_blob: d645695673349e3947e8e5ae42332d0ac3164cd7, decision: ALLOW}
+  generated_task_provenance: real_commit_to_generated_problem_statement_and_generated_tests
+  verifier_provenance: R2E-Gym/R2E-Gym@0d94c4eb9431cd195c55a7ea3abd54006c9a1735
+  swe_bench_exclusion: repository_commit_identity_join_against_frozen_SWE_bench_registry
+  image_policy:
+    tag_identity: docker_image_field
+    registry: registry-1.docker.io
+    require_manifest_digest_before_execution: true
+    representative_probe: {image: namanjain12/aiohttp_final:f0d74880deec8fcd982bce639c93c5e130d41198, digest: sha256:f8d4f03fc50f7034dbe2bf9af9067281e2aecb881588a320eed8a9337a2b1889}
+  rights_status: EXCLUDED_REPLACEMENT_APPLIED
+  decision: D4_REPLACE_WITH_SYNTHETIC_CODE_MUTATION_REPAIR
+  replacement_allocation: repair_synthetic_code_mutation_repair
+  replacement_bytes: 100000000
+  generation_namespace: repair_r2e_replacement_v1
+  generated_task_text_admitted: false
+
+protected_eval_external_probe:
+  original_13_family_sidecar_sha256: 7d44b8e259731cdec37fcbce2c41c5a502bcad78a596f0438251570436c642bb
+  original_sidecar_modified: false
+  math_supplement_modified: false
+  gpqa_hle_supplement_sha256: e0f0767dbadf4becf88e17a19781d04adb0b87a955ac74d3fb875cc2fa6d3d14
+  AIME:
+    canonical_source: https://maa.org/math-competitions/american-invitational-mathematics-examination-aime
+    status: RESOLVED_FAIL_CLOSED_IDENTITY_SCOPE
+    variants: [I, II]
+    years: [2020, 2021, 2022, 2023, 2024, 2025, 2026]
+    identity_key: [competition, year, variant, problem_number]
+    automatic_rolling_expansion: false
+  GPQA:
+    canonical_repository: Idavidrein/gpqa
+    revision: 633f5ee89ab8ad4522a9f850766b73f62147ffdd
+    status: RESOLVED_CONTENT_FINGERPRINTED
+    access_probe: AUTHENTICATED_ACCESS_VERIFIED
+    canonical_definition: gpqa_extended.csv
+    definition_bytes: 4091077
+    definition_sha256: 0926ee24949d02ed6748eb75a2611546c34479e30ddc42efd01d6f1681aaa48a
+  HLE:
+    canonical_repository: cais/hle
+    revision: 5a81a4c7271a2a2a312b9a690f0c2fde837e4c29
+    status: RESOLVED_CONTENT_FINGERPRINTED
+    access_probe: AUTHENTICATED_ACCESS_VERIFIED
+    canonical_definition: data/test-00000-of-00001.parquet
+    definition_bytes: 274276147
+    definition_sha256: 6d0ee0602e8aea6b159509577e884f48ecac7b8e3f6822a35f51335a446c726a
+  TriviaQA:
+    canonical_artifact: https://nlp.cs.washington.edu/triviaqa/data/triviaqa-unfiltered.tar.gz
+    release: v1.0
+    size_bytes: 632549060
+    etag: 25b3eec4-57a2c84c0dfca
+    sha256: 7f0c94207fd0a1eb7bba3d52cdfe0735c98de850b9e5aa4e75f2776ef9a531d0
+    status: ACQUIRED_CONTENT_FINGERPRINTED
+  NaturalQuestions:
+    canonical_repository: google-research-datasets/natural_questions
+    revision: e8103d566bef4154c2c12b17c6095ec5275840cc
+    canonical_definition: official_original_format_reconstructed_with_google_research_text_utils_semantics
+    projected_source_shards: 287
+    projected_source_bytes: 55505138617
+    records: 307373
+    bloom_sha256: 4d850e40803b35ed7b9b75b1caaa25783ca7c567825641b611d7b51a19c176ae
+    status: RESOLVED_CONTENT_FINGERPRINTED
+  APPS:
+    canonical_repository: codeparrot/apps
+    revision: 21e74ddf8de1a21436da12e3e653065c5213e9d1
+    required_files_bytes: 1399538125
+    largest_required_artifact_bytes: 1292436853
+    status: ACQUIRED_CONTENT_FINGERPRINTED
+  CodeContests:
+    canonical_bucket: gs://dm-code_contests
+    object_generation_release: "2022-01-25"
+    object_count: 130
+    total_bytes: 3024479479
+    status: ACQUIRED_CONTENT_FINGERPRINTED
+
+remaining_blocker_classification:
+  user_action_required:
+    - none_stack_v2_is_optional_under_corrected_plan
+  large_deferred_acquisition_required: []
+  external_access_blocked: []
+  policy_decision_required: []
+  engineering_or_metadata_defect: []
+
+retired_recipe_allocations:
+  code_stack_v2_source:
+    status: RETIRED_NOT_ACQUIRED
+    authoritative_recipe: configs/corpus_sources.yaml#the_stack_v2_train_smol_ids_materialized
+    authoritative_status: AVOID
+    replacement_allocation: code_project_codenet_source_manifest
+    replacement_bytes: 2700000000
+    replacement_manifest_sha256: daca4ecfba1579f84899358e38cd49da15a2818237a6af7671253922b2b41e2b
+    disjoint_from: repair_project_codenet

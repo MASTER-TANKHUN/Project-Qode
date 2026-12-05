@@ -1,0 +1,692 @@
+{
+  "artifact_bytes": 3024479479,
+  "artifacts": [
+    {
+      "bytes": 20139427,
+      "name": "code_contests_test.riegeli",
+      "sha256": "d9bfcf83359df5379154ce8518208c40ddda08da59ea91c55201bde7e272a452"
+    },
+    {
+      "bytes": 26653817,
+      "name": "code_contests_train.riegeli-00000-of-00128",
+      "sha256": "9022d0d6f69283c6f87e6c217374570ae4d0bffcef53f9ca592aefaf5287113e"
+    },
+    {
+      "bytes": 24244789,
+      "name": "code_contests_train.riegeli-00001-of-00128",
+      "sha256": "e2ddce5009466b7063921d9e20589b8d55c3d1cf71ba45c0c8e8b8552fbae6d4"
+    },
+    {
+      "bytes": 18730490,
+      "name": "code_contests_train.riegeli-00002-of-00128",
+      "sha256": "80beebd0b88e5fd4ac974e9c398d761ffbd3ea203bc11a42496dce20b282a222"
+    },
+    {
+      "bytes": 26807951,
+      "name": "code_contests_train.riegeli-00003-of-00128",
+      "sha256": "b4d8d15559c7c29a299575c53ec68b72c3069f110a469f56a98d62c3d41630d5"
+    },
+    {
+      "bytes": 26979112,
+      "name": "code_contests_train.riegeli-00004-of-00128",
+      "sha256": "621a08386dc4d34fed730d194033958664af7ef5961e80d784eec5836fe01310"
+    },
+    {
+      "bytes": 23206763,
+      "name": "code_contests_train.riegeli-00005-of-00128",
+      "sha256": "c0f66e2b03af4f4e14dd394c354937b7f501efc082d8c698d699aeb4220c5440"
+    },
+    {
+      "bytes": 22648825,
+      "name": "code_contests_train.riegeli-00006-of-00128",
+      "sha256": "6de6047481d7cfc1791ccef1f1ab1ef084893dd3e0b6b6c1919d55bb188f8f8f"
+    },
+    {
+      "bytes": 22183607,
+      "name": "code_contests_train.riegeli-00007-of-00128",
+      "sha256": "36fa8d7ca6fc7ce471036c79c109897759338c1dd12f6a9020e45c2d90a19288"
+    },
+    {
+      "bytes": 26830235,
+      "name": "code_contests_train.riegeli-00008-of-00128",
+      "sha256": "e3f0809ad33f0a8d500faf1d50e59e99a1a8ae31916b6eb1e3e0de62afcbadb9"
+    },
+    {
+      "bytes": 20628985,
+      "name": "code_contests_train.riegeli-00009-of-00128",
+      "sha256": "4e239aeb6d013f4e6f4fd56c26d828b75fd9e5a092f541357f49e6a7f76f0afe"
+    },
+    {
+      "bytes": 25971756,
+      "name": "code_contests_train.riegeli-00010-of-00128",
+      "sha256": "dac8553a0457a6f6b2c9b5ce12ac2b847f66f62949be80edcd3c02b05c27397c"
+    },
+    {
+      "bytes": 25691971,
+      "name": "code_contests_train.riegeli-00011-of-00128",
+      "sha256": "b197e3d00a4671b0b4179809b6e483e9a2556ccdae6f727f09b0431c1ef2a876"
+    },
+    {
+      "bytes": 17383402,
+      "name": "code_contests_train.riegeli-00012-of-00128",
+      "sha256": "10f4d76600597a62d089f19d836d1c7012ffc42eb4d50b10551b403bafd0bd6c"
+    },
+    {
+      "bytes": 20316677,
+      "name": "code_contests_train.riegeli-00013-of-00128",
+      "sha256": "9456b072020f6bf7e6e5f7e0a8842a84cafeb2ae83eb295ee0302a383af51e9c"
+    },
+    {
+      "bytes": 24276047,
+      "name": "code_contests_train.riegeli-00014-of-00128",
+      "sha256": "a927e81eb885eb755f12d18df72421ca7be0d020fed221819b862979c434e103"
+    },
+    {
+      "bytes": 32981319,
+      "name": "code_contests_train.riegeli-00015-of-00128",
+      "sha256": "a3698a09cfa3b6c0e7162fd78f9b6f5f460dd745b382790658c49cb007f991ea"
+    },
+    {
+      "bytes": 32210847,
+      "name": "code_contests_train.riegeli-00016-of-00128",
+      "sha256": "b901fffdf141ac04cb93411a2c8cc3eb2d14ccc591f2321bfa80ed6cf3738c4a"
+    },
+    {
+      "bytes": 27241821,
+      "name": "code_contests_train.riegeli-00017-of-00128",
+      "sha256": "83631462cbda015aa305f0ee55ffced5ca7a0ba811a04048caddd791f67ce6aa"
+    },
+    {
+      "bytes": 19722467,
+      "name": "code_contests_train.riegeli-00018-of-00128",
+      "sha256": "c3cf4f9e7f76f96a76412c45c6cef20e1b774c04c5055c35b551e092d26f2a4f"
+    },
+    {
+      "bytes": 22293130,
+      "name": "code_contests_train.riegeli-00019-of-00128",
+      "sha256": "9e856dcd74de29ddd08dc6958e527aa3dd7da4988d09cbbb2fa9905b50e63c40"
+    },
+    {
+      "bytes": 21345813,
+      "name": "code_contests_train.riegeli-00020-of-00128",
+      "sha256": "2229e681a77927a714e8a9534387573c4d1c0e36ef3e751e28821c8c289ece0e"
+    },
+    {
+      "bytes": 23933716,
+      "name": "code_contests_train.riegeli-00021-of-00128",
+      "sha256": "3c159e38f8f08a5023361022f827603c7c1b72c18b28290aa5a8f187d7febb31"
+    },
+    {
+      "bytes": 17551490,
+      "name": "code_contests_train.riegeli-00022-of-00128",
+      "sha256": "e25b69eb54870ca38dd22776ee6e1cefd2d15271ce865b12755e78cfff1583f1"
+    },
+    {
+      "bytes": 23326566,
+      "name": "code_contests_train.riegeli-00023-of-00128",
+      "sha256": "a6ded841d48218bb633f230876c28decb80941ac5f695aff4a05f0816d86b6d0"
+    },
+    {
+      "bytes": 21915855,
+      "name": "code_contests_train.riegeli-00024-of-00128",
+      "sha256": "e32e3f80bde9d88e7b94b57cdc20cfe83bbf8d982143bcd016c1c4add58b508c"
+    },
+    {
+      "bytes": 23893101,
+      "name": "code_contests_train.riegeli-00025-of-00128",
+      "sha256": "28ec302f4a0acd6637a5908a82180e3ec7ef4e0939a3de1b09588de00ddc2f49"
+    },
+    {
+      "bytes": 21337322,
+      "name": "code_contests_train.riegeli-00026-of-00128",
+      "sha256": "a445e7ace4e1b7f26740571af4a540562e424e61b9d990b511eede9854d29863"
+    },
+    {
+      "bytes": 21392269,
+      "name": "code_contests_train.riegeli-00027-of-00128",
+      "sha256": "5f220a21a53366a74e2d4ed116a601c8fe5d80fdd59155a0e99449929342243f"
+    },
+    {
+      "bytes": 24409687,
+      "name": "code_contests_train.riegeli-00028-of-00128",
+      "sha256": "3112a5757c87d1b34059fcc35f4ccc34ed0b418d19d5949c23cb04f5e7d634e7"
+    },
+    {
+      "bytes": 20226265,
+      "name": "code_contests_train.riegeli-00029-of-00128",
+      "sha256": "c20b8112348bd4c2748e85e55f5c604216020361ec21d5266a07dd5c31a596d4"
+    },
+    {
+      "bytes": 15987504,
+      "name": "code_contests_train.riegeli-00030-of-00128",
+      "sha256": "6cadcf7b3d83f7a53169a1ea7dc37c088ddeb6e82f2b34ffb93aac7d439a5155"
+    },
+    {
+      "bytes": 17589830,
+      "name": "code_contests_train.riegeli-00031-of-00128",
+      "sha256": "7b416c7a498c944e0f69629cbe413746fa151ee952500313bef41faf20fbeb26"
+    },
+    {
+      "bytes": 19294771,
+      "name": "code_contests_train.riegeli-00032-of-00128",
+      "sha256": "5baedd89e78d72b3af28287ec9b15b27ef83183178096d0eec759eafedb243ef"
+    },
+    {
+      "bytes": 27236561,
+      "name": "code_contests_train.riegeli-00033-of-00128",
+      "sha256": "4283adcaafb41c7f2126ffe85d4d3152f842056d1c508d9ddf76499cd5b17fd4"
+    },
+    {
+      "bytes": 22805580,
+      "name": "code_contests_train.riegeli-00034-of-00128",
+      "sha256": "6572e96f9f4f1a5ba1be01b15675d3780f630a03bfe52b1ef1023cf1cc8d10a9"
+    },
+    {
+      "bytes": 24028355,
+      "name": "code_contests_train.riegeli-00035-of-00128",
+      "sha256": "3a3d23075f0480d5ab34120c6e8ffa6999129186b9f49a8fd43f468bed7f04a4"
+    },
+    {
+      "bytes": 28370624,
+      "name": "code_contests_train.riegeli-00036-of-00128",
+      "sha256": "21efc57dfab1246e41f98012f8553cefef75b74f8a2526b444c8fe73388c2c86"
+    },
+    {
+      "bytes": 30557348,
+      "name": "code_contests_train.riegeli-00037-of-00128",
+      "sha256": "ccf5187386708e0c733a078a1a75b419db27e337b24f283fb9dd87ca71346c45"
+    },
+    {
+      "bytes": 20759356,
+      "name": "code_contests_train.riegeli-00038-of-00128",
+      "sha256": "b82dff61f8b187b3b9815ecd7502e99e5b3adc4017ba1fb85e814a2c5e0780e6"
+    },
+    {
+      "bytes": 23407886,
+      "name": "code_contests_train.riegeli-00039-of-00128",
+      "sha256": "02af2ed266ea3f4479ea8ee0a4c63a1822f6283d997f94adf30e091e05088acc"
+    },
+    {
+      "bytes": 27624750,
+      "name": "code_contests_train.riegeli-00040-of-00128",
+      "sha256": "539469883d2468d12e3153cefa13ea2592feb8d0c4ed16987c810f383d6e0e7b"
+    },
+    {
+      "bytes": 30597824,
+      "name": "code_contests_train.riegeli-00041-of-00128",
+      "sha256": "ade8da323cb20a3779e47f6b4098b8effef8d492bfc89c86247d5f325bd0b8c4"
+    },
+    {
+      "bytes": 24478984,
+      "name": "code_contests_train.riegeli-00042-of-00128",
+      "sha256": "5fd75e7745f3954a2b80c5a8665a441415f1b23bd063ce6f0cb17d39b4996ffa"
+    },
+    {
+      "bytes": 17215188,
+      "name": "code_contests_train.riegeli-00043-of-00128",
+      "sha256": "52d4fb3c468f6dc1fb6df2e8641adba8ac7969c4a43fc0bdcce1ee5823075ba3"
+    },
+    {
+      "bytes": 17484213,
+      "name": "code_contests_train.riegeli-00044-of-00128",
+      "sha256": "5dbbb5f466e2b4cf2d3e5e059058390d23018e624a451cb13cf1a1c76069af80"
+    },
+    {
+      "bytes": 25495872,
+      "name": "code_contests_train.riegeli-00045-of-00128",
+      "sha256": "1cddaf9db6f3f8abecffc74b61898be86f9b4522b2cf1071867b1df42eb97f68"
+    },
+    {
+      "bytes": 18701049,
+      "name": "code_contests_train.riegeli-00046-of-00128",
+      "sha256": "614590d5a1a7a756f7184e001ced46937016f6b5791ed91693e2b779bcc5a6df"
+    },
+    {
+      "bytes": 28253240,
+      "name": "code_contests_train.riegeli-00047-of-00128",
+      "sha256": "c5b3786e0f3240ff855433338c14f2dc237390b37226412ee88daf09bb64c335"
+    },
+    {
+      "bytes": 24483830,
+      "name": "code_contests_train.riegeli-00048-of-00128",
+      "sha256": "647d53684eb93762f84c0b188a111a0d658764e1b8efc918aeb8eccb6b740e26"
+    },
+    {
+      "bytes": 25847988,
+      "name": "code_contests_train.riegeli-00049-of-00128",
+      "sha256": "c1aea62dc343264d2ac830625105b24d19121874c741813b98c406c993d74e13"
+    },
+    {
+      "bytes": 21868828,
+      "name": "code_contests_train.riegeli-00050-of-00128",
+      "sha256": "2e7286948e155289d75942350682feef46db8f68908365f419a117f52f361963"
+    },
+    {
+      "bytes": 26646084,
+      "name": "code_contests_train.riegeli-00051-of-00128",
+      "sha256": "9fa8469e0aa29b160cc42b9a2907380f7817fb07ff89d5acb0fe1a47d595f161"
+    },
+    {
+      "bytes": 18023562,
+      "name": "code_contests_train.riegeli-00052-of-00128",
+      "sha256": "cb0ef9b8514efe4935ffe0c0b7ee52a266ccb3bc827c4a720c2f1b4dc9e7e8db"
+    },
+    {
+      "bytes": 18187063,
+      "name": "code_contests_train.riegeli-00053-of-00128",
+      "sha256": "e93e9975f4924d1124049ebcbfb877d88e41b285ca712a34849d5b6740d0fee0"
+    },
+    {
+      "bytes": 24736447,
+      "name": "code_contests_train.riegeli-00054-of-00128",
+      "sha256": "37e2ca839aff3b4b8e15dfeed9ffde47325abe4403ffcd420ce592c1be6b7bf8"
+    },
+    {
+      "bytes": 20297457,
+      "name": "code_contests_train.riegeli-00055-of-00128",
+      "sha256": "b1287bf9e8d21d047f337015d589a9de094a408611462a252f112f7b7cedb788"
+    },
+    {
+      "bytes": 19904011,
+      "name": "code_contests_train.riegeli-00056-of-00128",
+      "sha256": "8eb7817c540adb1813ef1b9537fb40429f02f5a62aa62c10e694d676fb6bc568"
+    },
+    {
+      "bytes": 17671815,
+      "name": "code_contests_train.riegeli-00057-of-00128",
+      "sha256": "04fe1ced9f5356f01756d10798bc8db10f439692c3129a703abae105c9d7a0ba"
+    },
+    {
+      "bytes": 20673910,
+      "name": "code_contests_train.riegeli-00058-of-00128",
+      "sha256": "ac440affbbb00555b655459a6990ae4a3433bc79ffeb4fbd72bf25c100e101b5"
+    },
+    {
+      "bytes": 21851430,
+      "name": "code_contests_train.riegeli-00059-of-00128",
+      "sha256": "d0f2e6bcd1ae1a52dacc433506252c1dbbb0ec43fdfa63116a8d7ca93a14f2a2"
+    },
+    {
+      "bytes": 21802127,
+      "name": "code_contests_train.riegeli-00060-of-00128",
+      "sha256": "51e2a8920db451e86e301bc231ebdd02510ffdf7c6ba959de09730f776219b95"
+    },
+    {
+      "bytes": 25922887,
+      "name": "code_contests_train.riegeli-00061-of-00128",
+      "sha256": "644fac19856ec78763c1f1d907421550e3e39e591808a8c3a65cebf0fcda1d3c"
+    },
+    {
+      "bytes": 18080463,
+      "name": "code_contests_train.riegeli-00062-of-00128",
+      "sha256": "049e9f7d60e8cd659bae850a01bf2d5d364f6341395b9b99260722f430413d79"
+    },
+    {
+      "bytes": 28934710,
+      "name": "code_contests_train.riegeli-00063-of-00128",
+      "sha256": "ceffba80d3f122ff63d1048d9b09e60ca430c1f6d9feccba9b4a359f6d6e29c3"
+    },
+    {
+      "bytes": 26117637,
+      "name": "code_contests_train.riegeli-00064-of-00128",
+      "sha256": "e7ccc11cd7acf880f8e6c7ff0c83c4d835b71b14e2be9c0f55c15adc6a2efb0c"
+    },
+    {
+      "bytes": 23961867,
+      "name": "code_contests_train.riegeli-00065-of-00128",
+      "sha256": "5c0aceabea1c1f76aff577cc366928afb96e612db946e26d541a2d5da023c413"
+    },
+    {
+      "bytes": 23293077,
+      "name": "code_contests_train.riegeli-00066-of-00128",
+      "sha256": "27721a86425c8d23590c76139de118ef8ab71d05e9f4e8d0447c5ca1b716c47c"
+    },
+    {
+      "bytes": 17370256,
+      "name": "code_contests_train.riegeli-00067-of-00128",
+      "sha256": "5619e8f8f80bb5ec68dff2f536b93b9b8a3b9ef0b77f926f2d075bed038b7850"
+    },
+    {
+      "bytes": 20708279,
+      "name": "code_contests_train.riegeli-00068-of-00128",
+      "sha256": "2913afb83322c869160ce6acd8f0fbc68abefb80caaecde62a393bcfdd086ce0"
+    },
+    {
+      "bytes": 22513026,
+      "name": "code_contests_train.riegeli-00069-of-00128",
+      "sha256": "0f7c075794ea341ff5955c96b39194563c2e5c459c39c66a9c3f3d6f455aee58"
+    },
+    {
+      "bytes": 26974148,
+      "name": "code_contests_train.riegeli-00070-of-00128",
+      "sha256": "1097484f9b35f98717f6ad198a0fb73d29a439b580bc9f91bd8d71030c12e424"
+    },
+    {
+      "bytes": 20014690,
+      "name": "code_contests_train.riegeli-00071-of-00128",
+      "sha256": "c552b36daa3e8f42698adc7fbec74dfdba40083f004f43bd15b045038f55547c"
+    },
+    {
+      "bytes": 20178864,
+      "name": "code_contests_train.riegeli-00072-of-00128",
+      "sha256": "9c9847cfa197433601c8d379d32a33494d09e4e5b78684e00b04d1e9bded7145"
+    },
+    {
+      "bytes": 23785432,
+      "name": "code_contests_train.riegeli-00073-of-00128",
+      "sha256": "57996e94d8625c06642c7902f8959d4f031ff68c15049333192e93c3fb3a5e27"
+    },
+    {
+      "bytes": 23617951,
+      "name": "code_contests_train.riegeli-00074-of-00128",
+      "sha256": "4ee404ed9a4abaf1ca3d4f02caed1dd76746765fc58d4cd9c90a14e85602b7f5"
+    },
+    {
+      "bytes": 24730909,
+      "name": "code_contests_train.riegeli-00075-of-00128",
+      "sha256": "c624466f3ffd98c8c3e4415afbfe0fff47c975099a5d66e007a96908d8a5474c"
+    },
+    {
+      "bytes": 23393203,
+      "name": "code_contests_train.riegeli-00076-of-00128",
+      "sha256": "b510623d5d218c3be40c50d8a46904de79f8f4847127ba35adaa29f17544d0d2"
+    },
+    {
+      "bytes": 25554376,
+      "name": "code_contests_train.riegeli-00077-of-00128",
+      "sha256": "f71329eb7c8df831c1ac2a84132dde5268ca4e95cb9bcb6ab78ae436b1cebfd2"
+    },
+    {
+      "bytes": 44864026,
+      "name": "code_contests_train.riegeli-00078-of-00128",
+      "sha256": "fd25bb3f391f92bb928da9fb671c398926366f932e31c73c92f3fd292ab667fd"
+    },
+    {
+      "bytes": 20037062,
+      "name": "code_contests_train.riegeli-00079-of-00128",
+      "sha256": "6ec35a4483084d92a5b5eec3b876b25b73cda8b86076b60628c7cd80ceb0269e"
+    },
+    {
+      "bytes": 25424289,
+      "name": "code_contests_train.riegeli-00080-of-00128",
+      "sha256": "3e9881695259ad05298b40fe78a005b855517836db77575de5a216c46800bbc0"
+    },
+    {
+      "bytes": 21192230,
+      "name": "code_contests_train.riegeli-00081-of-00128",
+      "sha256": "035b825a8d4599f63428408b17db5e59cebfdedc925038aed8aa75ff101bcbe6"
+    },
+    {
+      "bytes": 21818519,
+      "name": "code_contests_train.riegeli-00082-of-00128",
+      "sha256": "650db9a5ad45637d01b18b498bfdc13d9ffd0d2ec860faf545a2520eb156449a"
+    },
+    {
+      "bytes": 21707536,
+      "name": "code_contests_train.riegeli-00083-of-00128",
+      "sha256": "f63e00a2188a48123b32a0cffe736411262cf5f3d7f1547a152d4d164dffa257"
+    },
+    {
+      "bytes": 23675470,
+      "name": "code_contests_train.riegeli-00084-of-00128",
+      "sha256": "0b9d936c7c81189aae945aeef3f1f47cba4bfb9d4473217239f631640fe27c2a"
+    },
+    {
+      "bytes": 36225106,
+      "name": "code_contests_train.riegeli-00085-of-00128",
+      "sha256": "97d40aa7935a2490764d3a251792d370ea709381c88b65298d65c75a98e2ec9f"
+    },
+    {
+      "bytes": 25210672,
+      "name": "code_contests_train.riegeli-00086-of-00128",
+      "sha256": "71e4f9f61b1500107a4a08888ecb1bfdca624e33265283919c8f781171fa55b3"
+    },
+    {
+      "bytes": 32147154,
+      "name": "code_contests_train.riegeli-00087-of-00128",
+      "sha256": "d32cfc6996154cb98c5250e092734998054664a3d609b75b0bba38aab6f68150"
+    },
+    {
+      "bytes": 26456906,
+      "name": "code_contests_train.riegeli-00088-of-00128",
+      "sha256": "a448b75ae24ce5597f9c47a534eba90d3ffea55bd9f2ac89d6b76287a7a06b4d"
+    },
+    {
+      "bytes": 21329237,
+      "name": "code_contests_train.riegeli-00089-of-00128",
+      "sha256": "3d47597e2d3348f3e115c0cbd23c1278ad874da6dc586f22d08ef5acdb05df2e"
+    },
+    {
+      "bytes": 20426658,
+      "name": "code_contests_train.riegeli-00090-of-00128",
+      "sha256": "43f0c32c171a5cd980bc9341c9d706debe2ffdc92be90c3e4167ab0ebf5ea079"
+    },
+    {
+      "bytes": 23941474,
+      "name": "code_contests_train.riegeli-00091-of-00128",
+      "sha256": "40e159447c72951a0a4758230bb0ab523888952d0f03a1a4ae87f08288d8746c"
+    },
+    {
+      "bytes": 33405586,
+      "name": "code_contests_train.riegeli-00092-of-00128",
+      "sha256": "0d82e47c8a96b1ef2b4c03d72ccb5d772ab121cab2d82a9a4b64d84f849fdeb6"
+    },
+    {
+      "bytes": 25209075,
+      "name": "code_contests_train.riegeli-00093-of-00128",
+      "sha256": "2a1fa9128451ba8608d803c615aced99268a470fc5b23ab8eab34efddddf8365"
+    },
+    {
+      "bytes": 28092816,
+      "name": "code_contests_train.riegeli-00094-of-00128",
+      "sha256": "8e119ca9e7db039dc985340406f279529245878cd491442141675cf37f7dc476"
+    },
+    {
+      "bytes": 21305498,
+      "name": "code_contests_train.riegeli-00095-of-00128",
+      "sha256": "bd0b1383afd194f80e47d3ab3a52910fe67f8ab7977baf47d020565c6848dd40"
+    },
+    {
+      "bytes": 27561735,
+      "name": "code_contests_train.riegeli-00096-of-00128",
+      "sha256": "da3a394282cb9dc1b10bfdfbed800408f04f4174030a3771f82bda49f5bc8c78"
+    },
+    {
+      "bytes": 17386428,
+      "name": "code_contests_train.riegeli-00097-of-00128",
+      "sha256": "f6a3353e80019a45e07162fbed7f6b5c3cf4fe22fffdea6f8dc2839df81c3301"
+    },
+    {
+      "bytes": 20941456,
+      "name": "code_contests_train.riegeli-00098-of-00128",
+      "sha256": "13fe28accf0b6a06403f8d393175e3fd73e83a824d02f79ccc354611bf2130a2"
+    },
+    {
+      "bytes": 23963777,
+      "name": "code_contests_train.riegeli-00099-of-00128",
+      "sha256": "5f1ff237a16c080e4d283e8c4303c4b2825e7f8d535f89554ed1b0573c585d22"
+    },
+    {
+      "bytes": 18998948,
+      "name": "code_contests_train.riegeli-00100-of-00128",
+      "sha256": "59421ad80c2126cff0b6743b318ff51f36e0ebde4c6214ca1dc7e2777410e525"
+    },
+    {
+      "bytes": 21421736,
+      "name": "code_contests_train.riegeli-00101-of-00128",
+      "sha256": "0cb0046843d3f0f215b089a691815136197e7e612de348b5015271759803b61d"
+    },
+    {
+      "bytes": 19976210,
+      "name": "code_contests_train.riegeli-00102-of-00128",
+      "sha256": "81a2c4368b7f18a04d8e9e943275db221c1d87df8e96928fdbba7bddddf68fd1"
+    },
+    {
+      "bytes": 26264600,
+      "name": "code_contests_train.riegeli-00103-of-00128",
+      "sha256": "154d9e1a684c9c29483eb85b539eaa512b557707158adb4c3c73e7ddc38b8371"
+    },
+    {
+      "bytes": 23293043,
+      "name": "code_contests_train.riegeli-00104-of-00128",
+      "sha256": "2c064b722be391bdd246ca1d8cf45060336a9003d79b1e99d175467071cdc02e"
+    },
+    {
+      "bytes": 22734267,
+      "name": "code_contests_train.riegeli-00105-of-00128",
+      "sha256": "1019542bf8f01e21ce8d4ce85cc5f21ca3008748ea08e2de92aab2747afa3984"
+    },
+    {
+      "bytes": 19676438,
+      "name": "code_contests_train.riegeli-00106-of-00128",
+      "sha256": "44f30903b116f0e3f4cac4c022964897b5914f66fafde52cde1801726933e6c5"
+    },
+    {
+      "bytes": 19723163,
+      "name": "code_contests_train.riegeli-00107-of-00128",
+      "sha256": "1c02a6a925730e148d9f833dfc0f6dea4245dbef6684508ca4704bcba686a1fd"
+    },
+    {
+      "bytes": 24616370,
+      "name": "code_contests_train.riegeli-00108-of-00128",
+      "sha256": "c07089464de30111359744fa3ad24debaf5ef78ee9565ff2f40be04221ab8b4b"
+    },
+    {
+      "bytes": 25697131,
+      "name": "code_contests_train.riegeli-00109-of-00128",
+      "sha256": "a29f79922f728d30fccb680794aec5f4ec61897a163c79b6f1cddb670ea74a8f"
+    },
+    {
+      "bytes": 15912991,
+      "name": "code_contests_train.riegeli-00110-of-00128",
+      "sha256": "d901398f1eddb89ab3e870a951e4f760c99964e3258adc3f8fabe4111002ebda"
+    },
+    {
+      "bytes": 20945025,
+      "name": "code_contests_train.riegeli-00111-of-00128",
+      "sha256": "a98003eb0a4162827a1502eaead3552d33fb4b05f842eb4c98c3cd2d29c97244"
+    },
+    {
+      "bytes": 20354786,
+      "name": "code_contests_train.riegeli-00112-of-00128",
+      "sha256": "ae944bc5d412d1d8843af2f1da0c60340027e08a37787f651b6dade6c292b211"
+    },
+    {
+      "bytes": 24419761,
+      "name": "code_contests_train.riegeli-00113-of-00128",
+      "sha256": "854fca7c260e77c8597483b81bd0de6aa1f5867c82fe5e4ad365ee49fa57e49c"
+    },
+    {
+      "bytes": 21306591,
+      "name": "code_contests_train.riegeli-00114-of-00128",
+      "sha256": "18d4ee6428b71c9511b8907f0e1a95784a2031f1b6c3805e96a874715644327e"
+    },
+    {
+      "bytes": 16532783,
+      "name": "code_contests_train.riegeli-00115-of-00128",
+      "sha256": "442d41be712562ddc7d3f4390ae5298c1dcdcc7fe55cef1e276de53399dc97b8"
+    },
+    {
+      "bytes": 16347420,
+      "name": "code_contests_train.riegeli-00116-of-00128",
+      "sha256": "5813b040255a11e000090d31acbb1ed360e928038e7c5c94dca358845ec1ae29"
+    },
+    {
+      "bytes": 21141404,
+      "name": "code_contests_train.riegeli-00117-of-00128",
+      "sha256": "8156fff4acdfb0452e96486ff3b0b4e056ff4f49cfe3f2498273bfdbb52164d1"
+    },
+    {
+      "bytes": 31016295,
+      "name": "code_contests_train.riegeli-00118-of-00128",
+      "sha256": "644fe6d0cc2b980fa6be6551e653e9f8881f86ce0e21ee80be505f0cc162d411"
+    },
+    {
+      "bytes": 28642099,
+      "name": "code_contests_train.riegeli-00119-of-00128",
+      "sha256": "84e9e95803a48d25cdaad222ba1a35426a24f11d32e683df18054807c1f92738"
+    },
+    {
+      "bytes": 26819361,
+      "name": "code_contests_train.riegeli-00120-of-00128",
+      "sha256": "2dcdeec2a6c4506a6e6aecb0328c29518c16d947c1a9f71dac11a434e629d5c2"
+    },
+    {
+      "bytes": 25313882,
+      "name": "code_contests_train.riegeli-00121-of-00128",
+      "sha256": "58ecb9ee83b54b2b702451c51f896efa713f20429ed1f39be0afc99a027301b2"
+    },
+    {
+      "bytes": 19203450,
+      "name": "code_contests_train.riegeli-00122-of-00128",
+      "sha256": "0333b970ee913b8a6d9e63792dcf6b7f2a6f1b3b421b6757f393a71e109a55ac"
+    },
+    {
+      "bytes": 19437711,
+      "name": "code_contests_train.riegeli-00123-of-00128",
+      "sha256": "681ae9543cf80485c13fa6282fa3252a8b649690473a1424dd1c81bc0e955625"
+    },
+    {
+      "bytes": 29992265,
+      "name": "code_contests_train.riegeli-00124-of-00128",
+      "sha256": "a2baa8c46b2b6ef6ed2d19f8b3fe3aae627439ec1c6e92e0d67ebe26e9e9e4a7"
+    },
+    {
+      "bytes": 23222749,
+      "name": "code_contests_train.riegeli-00125-of-00128",
+      "sha256": "815eb132dddf3d0c2aba92a4a5c2bfb83b48f13373aeb5be988b76f5e96d2a38"
+    },
+    {
+      "bytes": 15763708,
+      "name": "code_contests_train.riegeli-00126-of-00128",
+      "sha256": "d11e137a78f0149c390ff8f6090921cf101e2ee2dae0995de2b292071fef288a"
+    },
+    {
+      "bytes": 22579017,
+      "name": "code_contests_train.riegeli-00127-of-00128",
+      "sha256": "9c0ec089f25a625bc7c5e6b99be21f97e696bbeb2eaafc87dc443ec793602fce"
+    },
+    {
+      "bytes": 17292781,
+      "name": "code_contests_valid.riegeli",
+      "sha256": "ad5fbccd778ded46273b2ed8fcde894eaa484a63f27dcac083a1a08d8ef9c11d"
+    }
+  ],
+  "counts": {
+    "exact_hashes": 14771982,
+    "normalized_hashes": 28773656,
+    "records": 13610
+  },
+  "family": "CodeContests",
+  "field_policy": {
+    "code": [
+      "incorrect_solutions",
+      "solution",
+      "solutions",
+      "starter_code"
+    ],
+    "math_text": [
+      "description",
+      "question",
+      "untranslated_description"
+    ],
+    "other": "text"
+  },
+  "freeze_name": "M17_CODECONTESTS_PROTECTED_FINGERPRINT_SUPPLEMENT",
+  "generation_policy": "frozen_code_definition_field_aware_hash_only",
+  "generator": "scripts/build_m17_code_heavy_protected_fingerprint_supplement.py",
+  "generator_sha256": "cc5f3554f8a9c913b195757e489427276a7994d86ad499463113453e2e93fb85",
+  "identity_count": 13610,
+  "identity_sha256": "81b2b56e8f782161dfc5624bd31d35d0e98188269a8d6aa908967b1a488b3a73",
+  "payload_text_committed": false,
+  "revision": "fa7a4f8139aab08362503f3344778eb86901709a",
+  "schema_version": "1.0",
+  "sidecar_path": "configs/m17_protected_eval_fingerprints.codecontests.bloom.json",
+  "sidecar_sha256": "303cf8fee72c717f61b054dcbcc6eb4758cb3ba1746cfcadbfaff4c1f15440fa",
+  "verification": {
+    "independent_negative_queries": 500000,
+    "known_positive_false_negatives": 0,
+    "known_positive_queries": 43545638,
+    "observed_false_positives": 0
+  }
+}

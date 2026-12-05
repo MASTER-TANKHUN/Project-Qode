@@ -1,0 +1,24 @@
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+
+# Match the frozen repository's declared pytest range and provide every plugin
+# required by its immutable pyproject addopts.  Versions are exact so rebuilds
+# cannot silently change the execution contract.
+RUN python -m pip install --no-cache-dir --disable-pip-version-check \
+    pytest==8.2.2 \
+    pytest-benchmark==4.0.0 \
+    pytest-cov==5.0.0 \
+    pytest-mock==3.14.0 \
+    pytest-timeout==2.3.1 \
+    pytest-xdist==3.6.1 \
+    dvc-ssh==4.3.0 \
+    pathspec==0.12.1
+
+COPY --chmod=0555 strict_phase_runner.py /opt/pqode_strict_phase_runner.py
+
+ENV PQODE_PYTEST_PLUGINS="pytest_cov.plugin,xdist.plugin,pytest_benchmark.plugin,pytest_mock.plugin,pytest_timeout" \
+    DVC_SITE_CACHE_DIR="/work/state/dvc_site_cache"
+
+LABEL org.pqode.environment.closure="dvc-pytest-addopts-ssh-pathspec-v4"
+
+ENTRYPOINT ["python", "/opt/pqode_strict_phase_runner.py"]

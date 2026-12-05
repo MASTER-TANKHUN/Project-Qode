@@ -1,0 +1,89 @@
+{
+  "schema_version": "m2-oer-thailand-pdf-read-contract-v1",
+  "contract_version": "m2-oer-thailand-pdf-native-text-v1",
+  "status": "FROZEN",
+  "source_id": "thai-oer-learn-in",
+  "scope": {
+    "item_ids": [
+      "32941",
+      "32809"
+    ],
+    "payload_type": "application/pdf",
+    "acquisition_mode": "bounded_raw_snapshot",
+    "ocr_enabled": false
+  },
+  "identity": {
+    "source_item_unit": "one OER item with one pinned PDF payload",
+    "canonical_document_unit": "one PDF page with non-empty native text",
+    "document_id": "sha256(thai-oer-learn-in|item_id|page|one-based-page-number)",
+    "source_item_id": "item_id from the OER detail page"
+  },
+  "text": {
+    "field": "text",
+    "encoding": "UTF-8",
+    "unicode_normalization": "NFC",
+    "line_endings": "LF",
+    "trailing_whitespace": "strip per line",
+    "outer_whitespace": "strip",
+    "blank_lines": "preserve",
+    "native_text_only": true,
+    "ocr_fallback": "disabled; route to OCR_TRACK when no usable native text exists"
+  },
+  "layout_and_markup": {
+    "headers_footers": "preserve in v1; no heuristic removal",
+    "hyphenation": "preserve source hyphens and line boundaries",
+    "tables": "preserve native extractor reading order; no table reconstruction",
+    "page_boundaries": "one canonical document per one-based PDF page",
+    "empty_pages": "exclude from canonical JSONL and count in the materialization report",
+    "images_and_embedded_media": "not fetched or OCR'd; retain only page-level metadata"
+  },
+  "parser": {
+    "implementation": "pdfplumber",
+    "operation": "page.extract_text",
+    "x_tolerance": 1,
+    "y_tolerance": 3,
+    "parser_version_recorded_at_runtime": true,
+    "parser_upgrade_policy": "new contract or new golden required"
+  },
+  "metadata": {
+    "required": [
+      "source_id",
+      "source_item_id",
+      "detail_url",
+      "payload_url",
+      "owner_urls",
+      "license_identifier",
+      "license_evidence_urls",
+      "raw_sha256",
+      "raw_path",
+      "page_number",
+      "page_count",
+      "parser_version",
+      "contract_version"
+    ]
+  },
+  "admission": {
+    "license_scope_required": "item_level_explicit",
+    "allowlist": [
+      "CC-BY-3.0-TH",
+      "CC-BY-4.0",
+      "CC-BY-SA-3.0",
+      "CC-BY-SA-4.0"
+    ],
+    "missing_or_ambiguous_license": "QUARANTINE",
+    "non_pdf_or_magic_mismatch": "BLOCKED",
+    "no_usable_native_text": "OCR_TRACK_CANDIDATE",
+    "formal_legal_clearance": false,
+    "training_mixture_created": false
+  },
+  "golden_policy": {
+    "required_before_promotion": true,
+    "checks": [
+      "raw_sha256",
+      "page_count",
+      "nonempty_native_text_page_count",
+      "ordered_canonical_document_text_sha256",
+      "ordered_provenance_sha256"
+    ]
+  }
+}

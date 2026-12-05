@@ -1,0 +1,36 @@
+schema_version: "1.0"
+freeze_name: M17_PILOT_TOKENIZER_FREEZE
+engineering_freeze_sha: 54bde3b596330e0a881a5728056ea2ebd62d3715
+artifact_path: data/processed/recon_2shard/tokenizer/tokenizer.json
+artifact_sha256: d0a2e606dc303b091d30959a0a443274e1f1b1d9b1663fa17a3cee318f69d26c
+artifact_bytes: 2304192
+vocab_size: 32768
+recipe: B_BOUNDARY_SAFE
+special_token_ids:
+  "<|pad|>": 0
+  "<|bos|>": 1
+  "<|eos|>": 2
+  "<|unk|>": 3
+  "<fim_prefix>": 4
+  "<fim_suffix>": 5
+  "<fim_middle>": 6
+  "<repo>": 7
+  "<file>": 8
+  "<diff>": 9
+  "<plan>": 10
+  "<implement>": 11
+  "<verify>": 12
+  "<repair>": 13
+  "<tool>": 14
+  "<tool_result>": 15
+counting_protocol:
+  api: tokenizers.Tokenizer.encode_batch
+  add_special_tokens: false
+  batch_records: 256
+  input_representation: accepted_training_representation_before_fim
+  include_document_boundary_tokens: false
+  fim_transformed_text_in_raw_yield_recount: false
+  count_integer: length_of_encoding_ids
+  deterministic: true
+artifact_note: Local git-ignored M1.6 artifact; hash and validation are mandatory at runner preflight.
+

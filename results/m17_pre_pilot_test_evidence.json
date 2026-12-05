@@ -1,0 +1,226 @@
+{
+  "engineering_freeze_sha": "54bde3b596330e0a881a5728056ea2ebd62d3715",
+  "m17_focused": {
+    "checks": 48,
+    "passed": 48,
+    "commands": [
+      "python tests/test_m17_correctness.py",
+      "python tests/test_m17_adaptation.py"
+    ]
+  },
+  "pre_pilot": {
+    "checks": 19,
+    "passed": 19,
+    "command": "python tests/test_m17_pilot.py"
+  },
+  "legacy_regression": {
+    "checks": 213,
+    "passed": 213,
+    "commands": [
+      "python tests/test_data_pipeline.py",
+      "python tests/test_recon.py",
+      "python tests/test_scale_pipeline.py",
+      "python tests/test_memory_guard.py",
+      "python tests/test_chunked_ce.py"
+    ]
+  },
+  "total_checks": 280,
+  "total_passed": 280,
+  "compileall": {
+    "command": "python -m compileall data_pipeline scripts tests model profiling",
+    "passed": true
+  },
+  "git_diff_check": {
+    "command": "git diff --check",
+    "passed": true
+  },
+  "dry_run": {
+    "command": "python scripts/run_m17_pilot.py --config configs/m17_pilot_16gb.yaml --runtime-config configs/local/m17_pilot_windows.yaml --dry-run --keep-workdir",
+    "passed": true,
+    "network_bytes": 0,
+    "real_pilot_run": false
+  },
+  "protected_eval_fingerprint_build": {
+    "status": "PASS",
+    "public_family_count": 13,
+    "task_record_count": 227828,
+    "benchmark_definition_bytes": 107649787,
+    "downloaded_during_recovery_bytes": 107649787,
+    "network_bytes_on_verified_rebuild": 0,
+    "compact_sidecar_bytes": 51983779,
+    "compact_sidecar_sha256": "7d44b8e259731cdec37fcbce2c41c5a502bcad78a596f0438251570436c642bb",
+    "sample_rows_without_false_negatives": 134,
+    "independent_negative_filter_queries": 26000000,
+    "observed_false_positives": 0,
+    "payload_text_committed": false
+  },
+  "protected_eval_identity_audit": {
+    "audited_remaining_families": 16,
+    "identity_safe_without_new_content_bloom": 7,
+    "new_content_bloom_families": 7,
+    "fail_closed_identity_or_content_families": 27,
+    "unresolved_families": 0,
+    "existing_sidecar_rebuilt": false,
+    "engineering_or_metadata_defects_remaining": 0
+  },
+  "protected_eval_math_supplement": {
+    "status": "PASS",
+    "repository": "EleutherAI/hendrycks_math",
+    "revision": "21a5633873b6a120296cce3e2df9d5550074f4a3",
+    "definition_bytes": 4883857,
+    "records": 12500,
+    "sidecar_bytes": 2155558,
+    "sidecar_sha256": "ba98fabd48a3f359b5482630fb8753e246f6134d639ce4b214b273e6459b2b7f",
+    "manifest_sha256": "6662c5f2243151ad02516a68671dee253047cab9ec3fba2780e010a0f65d046d",
+    "sample_exact_hashes_without_false_negatives": 56,
+    "independent_negative_filter_queries": 1000000,
+    "observed_false_positives": 0,
+    "original_sidecar_modified": false
+  },
+  "protected_eval_gpqa_hle_supplement": {
+    "status": "PASS",
+    "artifact_bytes_used": 278367224,
+    "payload_bytes_downloaded": 282981955,
+    "families": 2,
+    "records": 3046,
+    "known_positive_queries": 97905,
+    "known_positive_false_negatives": 0,
+    "independent_negative_filter_queries": 1000000,
+    "observed_false_positives": 0,
+    "deterministic_rebuild": true,
+    "sidecar_sha256": "e0f0767dbadf4becf88e17a19781d04adb0b87a955ac74d3fb875cc2fa6d3d14",
+    "manifest_sha256": "7a95980666cb83e00a963bc8fc9430724c8227d9d5f821eff2aa8c0c3a8ab6dd",
+    "original_sidecar_modified": false,
+    "math_supplement_modified": false
+  },
+  "protected_eval_codecontests_supplement": {
+    "status": "PASS",
+    "canonical_object_count": 130,
+    "canonical_payload_bytes": 3024479479,
+    "records": 13610,
+    "exact_hashes": 14771982,
+    "normalized_hashes": 28773656,
+    "known_positive_queries": 43545638,
+    "known_positive_false_negatives": 0,
+    "independent_negative_filter_queries": 500000,
+    "observed_false_positives": 0,
+    "sidecar_bytes": 313041207,
+    "sidecar_sha256": "303cf8fee72c717f61b054dcbcc6eb4758cb3ba1746cfcadbfaff4c1f15440fa",
+    "manifest_sha256": "95eaa8d5c1162e194855e6a47acd8c51524551e060d083924f39be4f6fa04fa3",
+    "payload_text_committed": false
+  },
+  "protected_eval_naturalquestions_supplement": {
+    "status": "PASS",
+    "repository": "google-research-datasets/natural_questions",
+    "revision": "e8103d566bef4154c2c12b17c6095ec5275840cc",
+    "source_shards": 287,
+    "source_compressed_bytes": 55505138617,
+    "records": 307373,
+    "exact_hashes": 1188589,
+    "normalized_hashes": 6406464,
+    "known_positive_queries": 7595053,
+    "known_positive_false_negatives": 0,
+    "independent_negative_filter_queries": 1000000,
+    "observed_false_positives": 0,
+    "sidecar_sha256": "4d850e40803b35ed7b9b75b1caaa25783ca7c567825641b611d7b51a19c176ae",
+    "manifest_sha256": "2bb13f60d79dc5931bedcf3b0db7afe95e068dbc61a43e10659be60f99bd9fc1",
+    "payload_text_committed": false
+  },
+  "autonomous_metadata_closure": {
+    "verified_at_utc": "2026-08-09T15:32:17Z",
+    "manifest": "configs/m17_pilot_autonomous_closure.yaml",
+    "manifest_sha256": "9ff2969f374678404124ec90b1f434e1460c23eec082ea89d04f34ba039958da",
+    "source_ready": 34,
+    "source_blocked": 0,
+    "corpus_payload_bytes_downloaded": 13399704137,
+    "swh_blob_bytes_downloaded": 0,
+    "container_layer_bytes_downloaded": 0,
+    "identity_column_range_bytes": 1095406,
+    "engineering_or_metadata_defects_remaining": 0
+  },
+  "final_external_small_acquisition": {
+    "verified_at_utc": "2026-08-09T15:32:17Z",
+    "payload_bytes_downloaded_this_task": 43644473,
+    "reusable_evidence_bytes_on_d": 559662604,
+    "runbugrun_v2": {
+      "size_bytes": 120501798,
+      "sha256": "c46225277296add83a862e47c0bc0fb18c5d26ef8b6980bd41e5ef737f93896c",
+      "unpacked": false,
+      "checksum_blocker_resolved": true,
+      "lineage_license_blocker_resolved": true,
+      "exception_scope": "exact frozen v2 CodeNet-derived pairs only"
+    },
+    "swe_gym_safe_yield": {
+      "artifact_bytes": 43644473,
+      "artifact_sha256": "60569cea74bb281f7a5579467436a2bc1932c6e0c5f2f7fa0d084392abd9ad97",
+      "candidate_raw_bytes": 193903899,
+      "expected_post_internal_dedup_usable_bytes": 154730411,
+      "fully_proven_admissible_training_bytes": 193903899,
+      "supportability": "PILOT_ONLY_READY_CROSS_SOURCE_YIELD_MEASURED_IN_STAGED_PILOT",
+      "remaining_repo_commit_pairs": 0,
+      "remaining_repo_commit_paths": 0,
+      "issue_pr_prose_admitted": false,
+      "result_sha256": "e9f7e66277dcedf0b587f89dfcd3531e13628c35e170af43c570fc83d7104a7c"
+    },
+    "protected_eval": {
+      "gpqa_file_probe": "AUTHENTICATED_ACCESS_VERIFIED",
+      "hle_file_probe": "AUTHENTICATED_ACCESS_VERIFIED",
+      "public_over_budget": [],
+      "new_content_fingerprint_families": 7,
+      "original_sidecar_modified": false,
+      "math_supplement_modified": false
+    },
+    "large_artifact_downloaded": false,
+    "swh_blob_bytes_downloaded": 0,
+    "container_layer_bytes_downloaded": 0
+  },
+  "authorized_heavy_evidence": {
+    "verified_reusable_payload_bytes": 13399704137,
+    "project_codenet": {
+      "archive_bytes": 8343137473,
+      "archive_sha256": "7e96620307f874269a62cc0225f2a5a13d2de2b3c368cf61319c87ec276620fb",
+      "member_manifest_sha256": "c394d64f7314477e7363dacce8d55cda45374d00eb61d53517edeb10ad7d4028",
+      "members": 14028302,
+      "regular_files": 13965130,
+      "unsafe_paths": 0,
+      "duplicate_paths": 0
+    },
+    "naturalquestions": {"status": "RESOLVED_CONTENT_FINGERPRINTED", "revision": "e8103d566bef4154c2c12b17c6095ec5275840cc", "records": 307373, "bloom_sha256": "4d850e40803b35ed7b9b75b1caaa25783ca7c567825641b611d7b51a19c176ae", "substitution_used": false},
+    "full_corpus_acquisition_started": false
+  },
+  "operator_access_reverification": {
+    "verified_at_utc": "2026-08-09T14:31:30Z",
+    "hf_home": "D:\\PQode\\M17Pilot\\raw_cache",
+    "authenticated": true,
+    "token_value_read_or_logged": false,
+    "metadata_only": true,
+    "downloaded_source_payload_bytes": 0,
+    "mathpile_commercial": "PASS_EXACT_FROZEN_REVISION",
+    "nemotron_cc_math_v1_4plus": "PASS_EXACT_FROZEN_REVISION",
+    "nemotron_math_v2_substituted": false,
+    "stack_v2_full_hf": "PASS_CURRENT_REVISION",
+    "stack_v2_train_smol_ids_frozen": "PASS_EXACT_FROZEN_REVISION",
+    "stack_v2_swh_bulk_credentials": "ABSENT",
+    "starcoder2data_extras_issues": "PASS_EXACT_FROZEN_REVISION"
+  },
+  "storage_checks": {
+    "checks": 5,
+    "passed": 5,
+    "items": [
+      "hot workspace and reports use F:",
+      "bulk cache and downloads use D:",
+      "insufficient F: free space fails closed",
+      "insufficient D: free space fails closed",
+      "C: is rejected for large pilot paths"
+    ]
+  },
+  "prohibited_actions": {
+    "real_16gb_pilot_run": false,
+    "large_payload_download": true,
+    "large_payload_download_scope": "authorized_pre_pilot_protected_eval_and_source_evidence_only",
+    "unauthorized_large_payload_download": false,
+    "model_training_started": false,
+    "m2_started": false,
+    "pushed": false
+  }
+}

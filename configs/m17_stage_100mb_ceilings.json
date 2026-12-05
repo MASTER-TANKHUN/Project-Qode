@@ -1,0 +1,158 @@
+{
+  "protocol": "m17-100mb-stage",
+  "note": "Physical ceilings for THIS stage protocol only, per allocation, frozen from StageEnvelopeEvidenceV1 measured on the target machine. Deterministic quantities are exact arithmetic over the request structure and carry no multiplier. Empirical quantities are measured, and where a measurement is extrapolated beyond what was observed the extrapolation says so. A contribution target is not a ceiling: it says how much corpus the allocation owes the stage, while the ceilings say what it may spend getting there, and an allocation that can only reach its target by exceeding its envelope fails rather than receiving a larger envelope. stage_default stays null: an allocation without measured evidence has no ceiling, and a number nobody measured is worse than a deferral.",
+  "stage_default": null,
+  "per_allocation": {
+    "thai_hplt3": {
+      "allocation_network_ceiling_bytes": 4194304,
+      "allocation_new_disk_ceiling_bytes": 4194304,
+      "allocation_temp_disk_ceiling_bytes": 4194304,
+      "basis": "4 MiB. Measured against 6_1.jsonl.zst, the shard the frozen planner selects: 3,145,728 bytes of cold-cache evidence produced 1,315 complete records, and the allocation's whole 4,587,520-byte share of the 100 MB stage was admitted by record 728 -- about 1.2 MB compressed. 4 MiB leaves headroom over the measured need without approaching the 16.9 GB object. Cumulative for the allocation, not per request.",
+      "evidence": "results/m17_hplt3_e2e.json"
+    },
+    "change_commitpack": {
+      "allocation_network_ceiling_bytes": 3124623,
+      "allocation_new_disk_ceiling_bytes": 3145728,
+      "allocation_temp_disk_ceiling_bytes": 4194304,
+      "peak_memory_ceiling_bytes": 196083712,
+      "wall_seconds_ceiling": 131,
+      "requested_stage_contribution_bytes": 3125000,
+      "boundedness_class": "B1_BYTE_PREFIX_BOUNDED",
+      "basis": {
+        "allocation_network_ceiling_bytes": "EXACT, and the allocation UNDER-DELIVERS. The whole selection is 3,124,623 bytes and the measured yield is 0.011 admitted bytes per raw byte, so this allocation can contribute at most about 34,370 bytes against a 3,125,000-byte target. The ceiling is the selection itself; the shortfall is reported by the run, not corrected by enlarging the envelope or by selecting outside the frozen plan.",
+        "allocation_new_disk_ceiling_bytes": "EXACT. The network ceiling rounded up to whole MiB; the stage writes at most what it fetched.",
+        "allocation_temp_disk_ceiling_bytes": "EMPIRICAL. Measured decode expansion 1.0x on this machine, applied to the network ceiling, plus 1 MiB and rounded up to whole MiB.",
+        "peak_memory_ceiling_bytes": "EMPIRICAL. Measured peak RSS 130,609,152 bytes on MASTER-PC/Windows 10/AMD64, x1.5 and rounded up to whole MiB.",
+        "wall_seconds_ceiling": "EMPIRICAL. Measured 26.047s on this machine and this network, x5 with a 60s floor; a wall-time ceiling guards against a hang, not against slowness."
+      },
+      "evidence": "results/m17_stage_envelope_evidence.json",
+      "frozen": "2026-08-14"
+    },
+    "english_dclm": {
+      "allocation_network_ceiling_bytes": 3145728,
+      "allocation_new_disk_ceiling_bytes": 3145728,
+      "allocation_temp_disk_ceiling_bytes": 10485760,
+      "peak_memory_ceiling_bytes": 242221056,
+      "wall_seconds_ceiling": 60,
+      "requested_stage_contribution_bytes": 5625000,
+      "boundedness_class": "B1_BYTE_PREFIX_BOUNDED",
+      "basis": {
+        "allocation_network_ceiling_bytes": "EMPIRICAL, extrapolated. Measured yield 2.2753 admitted bytes per raw byte over a 2,097,152-byte prefix on this machine. Reaching the 5,625,000-byte contribution target needs about 2,472,201 raw bytes; x1.25 headroom and rounding up to whole MiB gives 3,145,728, because the ratio was measured on the head of the object and is not guaranteed uniform across it. Capped at the 256,850,310-byte whole selection.",
+        "allocation_new_disk_ceiling_bytes": "EXACT. The network ceiling rounded up to whole MiB; the stage writes at most what it fetched.",
+        "allocation_temp_disk_ceiling_bytes": "EMPIRICAL. Measured decode expansion 2.8125x on this machine, applied to the network ceiling, plus 1 MiB and rounded up to whole MiB.",
+        "peak_memory_ceiling_bytes": "EMPIRICAL. Measured peak RSS 161,136,640 bytes on MASTER-PC/Windows 10/AMD64, x1.5 and rounded up to whole MiB.",
+        "wall_seconds_ceiling": "EMPIRICAL. Measured 2.36s on this machine and this network, x5 with a 60s floor; a wall-time ceiling guards against a hang, not against slowness."
+      },
+      "evidence": "results/m17_stage_envelope_evidence.json",
+      "frozen": "2026-08-14"
+    },
+    "knowledge_longform": {
+      "allocation_network_ceiling_bytes": 1048576,
+      "allocation_new_disk_ceiling_bytes": 1048576,
+      "allocation_temp_disk_ceiling_bytes": 4194304,
+      "peak_memory_ceiling_bytes": 208666624,
+      "wall_seconds_ceiling": 60,
+      "requested_stage_contribution_bytes": 1875000,
+      "boundedness_class": "B1_BYTE_PREFIX_BOUNDED",
+      "basis": {
+        "allocation_network_ceiling_bytes": "EMPIRICAL, extrapolated. Measured yield 2.5042 admitted bytes per raw byte over a 2,097,152-byte prefix on this machine. Reaching the 1,875,000-byte contribution target needs about 748,742 raw bytes; x1.25 headroom and rounding up to whole MiB gives 1,048,576, because the ratio was measured on the head of the object and is not guaranteed uniform across it. Capped at the 543,569,462-byte whole selection.",
+        "allocation_new_disk_ceiling_bytes": "EXACT. The network ceiling rounded up to whole MiB; the stage writes at most what it fetched.",
+        "allocation_temp_disk_ceiling_bytes": "EMPIRICAL. Measured decode expansion 2.7109x on this machine, applied to the network ceiling, plus 1 MiB and rounded up to whole MiB.",
+        "peak_memory_ceiling_bytes": "EMPIRICAL. Measured peak RSS 138,952,704 bytes on MASTER-PC/Windows 10/AMD64, x1.5 and rounded up to whole MiB.",
+        "wall_seconds_ceiling": "EMPIRICAL. Measured 1.375s on this machine and this network, x5 with a 60s floor; a wall-time ceiling guards against a hang, not against slowness."
+      },
+      "evidence": "results/m17_stage_envelope_evidence.json",
+      "frozen": "2026-08-14"
+    },
+    "knowledge_pes2o": {
+      "allocation_network_ceiling_bytes": 2097152,
+      "allocation_new_disk_ceiling_bytes": 2097152,
+      "allocation_temp_disk_ceiling_bytes": 8388608,
+      "peak_memory_ceiling_bytes": 224395264,
+      "wall_seconds_ceiling": 60,
+      "requested_stage_contribution_bytes": 4687500,
+      "boundedness_class": "B1_BYTE_PREFIX_BOUNDED",
+      "basis": {
+        "allocation_network_ceiling_bytes": "EMPIRICAL, extrapolated. Measured yield 3.0703 admitted bytes per raw byte over a 2,097,152-byte prefix on this machine. Reaching the 4,687,500-byte contribution target needs about 1,526,723 raw bytes; x1.25 headroom and rounding up to whole MiB gives 2,097,152, because the ratio was measured on the head of the object and is not guaranteed uniform across it. Capped at the 1,052,070,697-byte whole selection.",
+        "allocation_new_disk_ceiling_bytes": "EXACT. The network ceiling rounded up to whole MiB; the stage writes at most what it fetched.",
+        "allocation_temp_disk_ceiling_bytes": "EMPIRICAL. Measured decode expansion 3.1374x on this machine, applied to the network ceiling, plus 1 MiB and rounded up to whole MiB.",
+        "peak_memory_ceiling_bytes": "EMPIRICAL. Measured peak RSS 149,536,768 bytes on MASTER-PC/Windows 10/AMD64, x1.5 and rounded up to whole MiB.",
+        "wall_seconds_ceiling": "EMPIRICAL. Measured 1.422s on this machine and this network, x5 with a 60s floor; a wall-time ceiling guards against a hang, not against slowness."
+      },
+      "evidence": "results/m17_stage_envelope_evidence.json",
+      "frozen": "2026-08-14"
+    },
+    "math_finemath_4plus": {
+      "allocation_network_ceiling_bytes": 3455793,
+      "allocation_new_disk_ceiling_bytes": 4194304,
+      "allocation_temp_disk_ceiling_bytes": 5242880,
+      "peak_memory_ceiling_bytes": 309329920,
+      "wall_seconds_ceiling": 60,
+      "requested_stage_contribution_bytes": 4375000,
+      "boundedness_class": "B2_STRUCTURALLY_ADDRESSABLE",
+      "basis": {
+        "allocation_network_ceiling_bytes": "EXACT. exact: 8 trailer + 570,962 footer + 1 row-group range(s) totalling 2,884,815. One addressed unit yielded 5,418,233 admitted bytes against a 4,375,000-byte contribution target, so no second unit is planned and no multiplier is applied to a figure that is known.",
+        "allocation_new_disk_ceiling_bytes": "EXACT. The network ceiling rounded up to whole MiB; the stage writes at most what it fetched.",
+        "allocation_temp_disk_ceiling_bytes": "EMPIRICAL. Measured decode expansion 1.0x on this machine, applied to the network ceiling, plus 1 MiB and rounded up to whole MiB.",
+        "peak_memory_ceiling_bytes": "EMPIRICAL. Measured peak RSS 205,762,560 bytes on MASTER-PC/Windows 10/AMD64, x1.5 and rounded up to whole MiB.",
+        "wall_seconds_ceiling": "EMPIRICAL. Measured 1.516s on this machine and this network, x5 with a 60s floor; a wall-time ceiling guards against a hang, not against slowness."
+      },
+      "evidence": "results/m17_stage_envelope_evidence.json",
+      "frozen": "2026-08-14"
+    },
+    "thai_fineweb2_candidate": {
+      "allocation_network_ceiling_bytes": 2254556,
+      "allocation_new_disk_ceiling_bytes": 3145728,
+      "allocation_temp_disk_ceiling_bytes": 4194304,
+      "peak_memory_ceiling_bytes": 191889408,
+      "wall_seconds_ceiling": 60,
+      "requested_stage_contribution_bytes": 1250000,
+      "boundedness_class": "B2_STRUCTURALLY_ADDRESSABLE",
+      "basis": {
+        "allocation_network_ceiling_bytes": "EXACT. exact: 8 trailer + 79,044 footer + 1 row-group range(s) totalling 2,175,496. One addressed unit yielded 8,570,277 admitted bytes against a 1,250,000-byte contribution target, so no second unit is planned and no multiplier is applied to a figure that is known.",
+        "allocation_new_disk_ceiling_bytes": "EXACT. The network ceiling rounded up to whole MiB; the stage writes at most what it fetched.",
+        "allocation_temp_disk_ceiling_bytes": "EMPIRICAL. Measured decode expansion 1.0x on this machine, applied to the network ceiling, plus 1 MiB and rounded up to whole MiB.",
+        "peak_memory_ceiling_bytes": "EMPIRICAL. Measured peak RSS 127,483,904 bytes on MASTER-PC/Windows 10/AMD64, x1.5 and rounded up to whole MiB.",
+        "wall_seconds_ceiling": "EMPIRICAL. Measured 5.719s on this machine and this network, x5 with a 60s floor; a wall-time ceiling guards against a hang, not against slowness."
+      },
+      "evidence": "results/m17_stage_envelope_evidence.json",
+      "frozen": "2026-08-14"
+    },
+    "thai_wangchanlion_curated": {
+      "allocation_network_ceiling_bytes": 7108884,
+      "allocation_new_disk_ceiling_bytes": 7340032,
+      "allocation_temp_disk_ceiling_bytes": 8388608,
+      "peak_memory_ceiling_bytes": 314572800,
+      "wall_seconds_ceiling": 60,
+      "requested_stage_contribution_bytes": 3125000,
+      "boundedness_class": "B2_STRUCTURALLY_ADDRESSABLE",
+      "basis": {
+        "allocation_network_ceiling_bytes": "EXACT. exact: 8 trailer + 83,263 footer + 1 row-group range(s) totalling 7,025,605. One addressed unit yielded 25,750,005 admitted bytes against a 3,125,000-byte contribution target, so no second unit is planned and no multiplier is applied to a figure that is known.",
+        "allocation_new_disk_ceiling_bytes": "EXACT. The network ceiling rounded up to whole MiB; the stage writes at most what it fetched.",
+        "allocation_temp_disk_ceiling_bytes": "EMPIRICAL. Measured decode expansion 1.0x on this machine, applied to the network ceiling, plus 1 MiB and rounded up to whole MiB.",
+        "peak_memory_ceiling_bytes": "EMPIRICAL. Measured peak RSS 209,362,944 bytes on MASTER-PC/Windows 10/AMD64, x1.5 and rounded up to whole MiB.",
+        "wall_seconds_ceiling": "EMPIRICAL. Measured 2.015s on this machine and this network, x5 with a 60s floor; a wall-time ceiling guards against a hang, not against slowness."
+      },
+      "evidence": "results/m17_stage_envelope_evidence.json",
+      "frozen": "2026-08-14"
+    },
+    "thai_wangchanlion_web": {
+      "allocation_network_ceiling_bytes": 14680064,
+      "allocation_new_disk_ceiling_bytes": 14680064,
+      "allocation_temp_disk_ceiling_bytes": 15728640,
+      "peak_memory_ceiling_bytes": 67108864,
+      "wall_seconds_ceiling": 60,
+      "requested_stage_contribution_bytes": 11250000,
+      "boundedness_class": "B1_BYTE_PREFIX_BOUNDED",
+      "basis": {
+        "allocation_network_ceiling_bytes": "EMPIRICAL, extrapolated. Measured yield 0.9907 admitted bytes per raw byte over a 2,097,152-byte prefix on this machine. Reaching the 11,250,000-byte contribution target needs about 11,355,607 raw bytes; x1.25 headroom and rounding up to whole MiB gives 14,680,064, because the ratio was measured on the head of the object and is not guaranteed uniform across it. Capped at the 26,923,729,643-byte whole selection.",
+        "allocation_new_disk_ceiling_bytes": "EXACT. The network ceiling rounded up to whole MiB; the stage writes at most what it fetched.",
+        "allocation_temp_disk_ceiling_bytes": "EMPIRICAL. Measured decode expansion 1.0x on this machine, applied to the network ceiling, plus 1 MiB and rounded up to whole MiB.",
+        "peak_memory_ceiling_bytes": "EMPIRICAL. Measured peak RSS 44,261,376 bytes on MASTER-PC/Windows 10/AMD64, x1.5 and rounded up to whole MiB.",
+        "wall_seconds_ceiling": "EMPIRICAL. Measured 1.531s on this machine and this network, x5 with a 60s floor; a wall-time ceiling guards against a hang, not against slowness."
+      },
+      "evidence": "results/m17_stage_envelope_evidence.json",
+      "frozen": "2026-08-14"
+    }
+  }
+}

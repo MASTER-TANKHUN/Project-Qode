@@ -1,0 +1,153 @@
+{
+  "contract_schema_version": "m2-read-contracts-v1",
+  "fixture_scope": "bounded real-payload contract fixtures, not full-corpus counts",
+  "fixtures": [
+    {
+      "document_types": [
+        "educational_source_member"
+      ],
+      "expected_document_count": 1,
+      "raw_artifact": "<M2_ROOT>/raw/educational/edu-active-calculus/snapshot-a11a102ddca3646da31d7d59121dac8529a4f2e2.tar.gz",
+      "raw_sha256": "0f19b64086c3a72972ae4ef2d40405329fd765adb0037bd3aa7608a054dc0613",
+      "selected_document_hashes": [
+        "8958c4b480d338c9bb23214e805852410c5505640bcf0a44a87a04bb94cdcb3c"
+      ],
+      "selected_provenance_hashes": [
+        "3a5dafd128047c9e39f1c6f9cefc4cb6d9594b266b3c62f5572dc73ed1dbfbf3"
+      ],
+      "selected_raw_record_ids": [
+        "active-calculus-single-mbx-a11a102ddca3646da31d7d59121dac8529a4f2e2/README.md"
+      ],
+      "source_id": "edu-active-calculus"
+    },
+    {
+      "document_types": [
+        "educational_source_member"
+      ],
+      "expected_document_count": 1,
+      "raw_artifact": "<M2_ROOT>/raw/educational/edu-aosa/snapshot-12308deff812eb3a4fa4e210ae5496e154961311.tar.gz",
+      "raw_sha256": "ee51f62108de8014497552c4a100b30ad655f170d00b9f4329d835bcb3a85b99",
+      "selected_document_hashes": [
+        "3b7c0fda8fe1493aac29fdff584cddc785b76c6f115171ef9b2ed5cc668964fd"
+      ],
+      "selected_provenance_hashes": [
+        "99a64045d5d9c39ecd045ea2ce80595edd9c9c716ae5ff298912a351cce7a0ed"
+      ],
+      "selected_raw_record_ids": [
+        "aosabook-12308deff812eb3a4fa4e210ae5496e154961311/LICENSE.md"
+      ],
+      "source_id": "edu-aosa"
+    },
+    {
+      "document_types": [
+        "educational_source_member"
+      ],
+      "expected_document_count": 1,
+      "raw_artifact": "<M2_ROOT>/raw/educational/edu-erickson-algorithms/snapshot-9d4f235ac54e094594e7db6332e20489ba8e830b.tar.gz",
+      "raw_sha256": "61c1a2d1534b4e880c14d95ec9595d49914f96006b9bc72abd545de0a6f119bf",
+      "selected_document_hashes": [
+        "b0da4e4a54aa719b20b78685aae1d24421f03812d579263f067843cd94eceae0"
+      ],
+      "selected_provenance_hashes": [
+        "72ed0c0eed2f968831af31d7c7c10766c8e108ea389767996b3d7d620411ed90"
+      ],
+      "selected_raw_record_ids": [
+        "algorithms-9d4f235ac54e094594e7db6332e20489ba8e830b/ERRATA.md"
+      ],
+      "source_id": "edu-erickson-algorithms"
+    },
+    {
+      "document_types": [
+        "educational_source_member"
+      ],
+      "expected_document_count": 1,
+      "raw_artifact": "<M2_ROOT>/raw/educational/edu-google-engineering-practices/snapshot-3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c.tar.gz",
+      "raw_sha256": "05e6390fd442466e9fe10c365497cd4f75f876a88876672c4269dedbb1de793a",
+      "selected_document_hashes": [
+        "f05e2ece1e8c28d67c8dff71c8d1eafdf47de82e33499358faf2ca95c39635fb"
+      ],
+      "selected_provenance_hashes": [
+        "a46e6d5fbc72dbee590cdd627e18d14323a3f1fbd664b11fa9f9c4d74d37017e"
+      ],
+      "selected_raw_record_ids": [
+        "eng-practices-3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c/LICENSE"
+      ],
+      "source_id": "edu-google-engineering-practices"
+    },
+    {
+      "document_types": [
+        "educational_source_member"
+      ],
+      "expected_document_count": 1,
+      "raw_artifact": "<M2_ROOT>/raw/educational/edu-open-data-structures/snapshot-9d22c44906dda2017b2ef0c762025bee644b58aa.tar.gz",
+      "raw_sha256": "bd22b00fe1d68f9ce90e8b775da2c668b058b965e6f770b868e11cc87975d926",
+      "selected_document_hashes": [
+        "876b1f1ab5221e0c18ec6025749e8e2e816cf8583be3da6e2f2aa7272171b08f"
+      ],
+      "selected_provenance_hashes": [
+        "0edee552c25826b9c674aba77f94880a6eab848ec604b8f6908b6a12f9897638"
+      ],
+      "selected_raw_record_ids": [
+        "ods-9d22c44906dda2017b2ef0c762025bee644b58aa/COPYING"
+      ],
+      "source_id": "edu-open-data-structures"
+    },
+    {
+      "document_types": [
+        "educational_source_member"
+      ],
+      "expected_document_count": 1,
+      "raw_artifact": "<M2_ROOT>/raw/educational/edu-open-logic-project/snapshot-9620cc73f9c8e0ad003c514a5d3748f29611c4c0.tar.gz",
+      "raw_sha256": "9a2d52a121424ce449c68e865a10bf5f43cadbb96ec0a9bd7ca08177fcaf5f72",
+      "selected_document_hashes": [
+        "7326090f934f14f437a2cf2079e2380eacc53e347cd97ef039a7817fb9ef8255"
+      ],
+      "selected_provenance_hashes": [
+        "eb44a0249d1e5aab57deadfbbdf4c64a8b0466e9964d845014bf670466cb4134"
+      ],
+      "selected_raw_record_ids": [
+        "OpenLogic-9620cc73f9c8e0ad003c514a5d3748f29611c4c0/LICENSE.md"
+      ],
+      "source_id": "edu-open-logic-project"
+    },
+    {
+      "document_types": [
+        "text"
+      ],
+      "expected_document_count": 1,
+      "raw_artifact": "<M2_ROOT>/raw/knowledge/knowledge_longform/snapshot-3cdf6879c807f4e4e063f2ceb23bc268d8c29ab7/project_gutenberg-dolma-0000.json.gz",
+      "raw_sha256": "f7e3716e1e2be607a044920ffec69d1395598cca178d4ccbbd343f206b31effb",
+      "selected_document_hashes": [
+        "079a85b096dd134a4a9e35addb34da84ffea16571960b1fbafe4c227fe27d771"
+      ],
+      "selected_provenance_hashes": [
+        "b9f1168fc04659fe21f494c1ea6bda7e12a50b4440f07199d8b8196ec9a1a67f"
+      ],
+      "selected_raw_record_ids": [
+        "1"
+      ],
+      "source_id": "knowledge_longform"
+    },
+    {
+      "document_types": [
+        "metadata_record"
+      ],
+      "expected_document_count": 1,
+      "raw_artifact": "<M2_ROOT>/raw/knowledge/knowledge_pmc_oa/snapshot-pmc-oa-inventory-2026-08-08T01-00Z/1f66fe26-99e0-4dd2-903f-155d7fc00f89.csv.gz",
+      "raw_sha256": "ef5e8316ab93c42a727b717da6f128c6b9031756f360eaecdbc4df3ef5f8aea3",
+      "selected_document_hashes": [
+        "0e2a21d31c8f616e6278799f8e092038cfb62e79bdff1c6908e7ad0586089ec2"
+      ],
+      "selected_provenance_hashes": [
+        "27f948e1ec9fac42bd6bfdec10c8b7dfb2d78e76c8e59ab1e716d9e856ce7821"
+      ],
+      "selected_raw_record_ids": [
+        "metadata/PMC10000000.1.json"
+      ],
+      "source_id": "knowledge_pmc_oa"
+    }
+  ],
+  "generated_from_raw": true,
+  "parser_version": "m2_materializer_v1",
+  "schema_version": "m2-materialization-goldens-v1"
+}

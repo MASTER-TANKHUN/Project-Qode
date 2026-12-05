@@ -1,0 +1,628 @@
+{
+  "artifact_bytes": 107649787,
+  "artifacts": [
+    {
+      "benchmark": "MMLU",
+      "bytes": 76504,
+      "name": "all-dev.parquet",
+      "parser": "parquet",
+      "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+      "sha256": "2b19bde1ed8ca6b482fb283abc90e8e0d9d228947029c0b91795d64b28b3bc3f",
+      "url": "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/all/dev-00000-of-00001.parquet?download=true"
+    },
+    {
+      "benchmark": "MMLU",
+      "bytes": 3504718,
+      "name": "all-test.parquet",
+      "parser": "parquet",
+      "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+      "sha256": "74a41822ce7d3def56e1682f958469c04642a5336a5ce912fa375fdb90fb25d7",
+      "url": "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/all/test-00000-of-00001.parquet?download=true"
+    },
+    {
+      "benchmark": "MMLU",
+      "bytes": 408449,
+      "name": "all-validation.parquet",
+      "parser": "parquet",
+      "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+      "sha256": "66cdf0b090ccb657d18d13cd81e31fdc55c3467da9642ffb178653268a97c8ef",
+      "url": "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/all/validation-00000-of-00001.parquet?download=true"
+    },
+    {
+      "benchmark": "MMLU-Pro",
+      "bytes": 4144185,
+      "name": "test.parquet",
+      "parser": "parquet",
+      "revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+      "sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
+      "url": "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet?download=true"
+    },
+    {
+      "benchmark": "MMLU-Pro",
+      "bytes": 42857,
+      "name": "validation.parquet",
+      "parser": "parquet",
+      "revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+      "sha256": "139423c23722e480c807ac4a191409a710cfce4eba744c1d641cf88e730e2078",
+      "url": "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/validation-00000-of-00001.parquet?download=true"
+    },
+    {
+      "benchmark": "ARC",
+      "bytes": 189909,
+      "name": "ARC-Challenge-train.parquet",
+      "parser": "parquet",
+      "revision": "210d026faf9955653af8916fad021475a3f00453",
+      "sha256": "e488c1587ffdcfc8443f916c53488a95cd471c5790e0746c6bfe4cecf20962cb",
+      "url": "https://huggingface.co/datasets/allenai/ai2_arc/resolve/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/train-00000-of-00001.parquet?download=true"
+    },
+    {
+      "benchmark": "ARC",
+      "bytes": 55743,
+      "name": "ARC-Challenge-validation.parquet",
+      "parser": "parquet",
+      "revision": "210d026faf9955653af8916fad021475a3f00453",
+      "sha256": "395a5c88d1580d69855fbaee9450270578df1ad5af6259771cd0a42c20e99f05",
+      "url": "https://huggingface.co/datasets/allenai/ai2_arc/resolve/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/validation-00000-of-00001.parquet?download=true"
+    },
+    {
+      "benchmark": "ARC",
+      "bytes": 203808,
+      "name": "ARC-Challenge-test.parquet",
+      "parser": "parquet",
+      "revision": "210d026faf9955653af8916fad021475a3f00453",
+      "sha256": "62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9",
+      "url": "https://huggingface.co/datasets/allenai/ai2_arc/resolve/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/test-00000-of-00001.parquet?download=true"
+    },
+    {
+      "benchmark": "ARC",
+      "bytes": 330598,
+      "name": "ARC-Easy-train.parquet",
+      "parser": "parquet",
+      "revision": "210d026faf9955653af8916fad021475a3f00453",
+      "sha256": "b315db8a4be597dc7daa50a4e70d48dd7c990c32085629e6ccd8c926beaa80b5",
+      "url": "https://huggingface.co/datasets/allenai/ai2_arc/resolve/210d026faf9955653af8916fad021475a3f00453/ARC-Easy/train-00000-of-00001.parquet?download=true"
+    },
+    {
+      "benchmark": "ARC",
+      "bytes": 86080,
+      "name": "ARC-Easy-validation.parquet",
+      "parser": "parquet",
+      "revision": "210d026faf9955653af8916fad021475a3f00453",
+      "sha256": "ed890ff1e4cef7a7140d3a30dcea3ed2c9d467c6458f447ad9ef0176d8dcbb74",
+      "url": "https://huggingface.co/datasets/allenai/ai2_arc/resolve/210d026faf9955653af8916fad021475a3f00453/ARC-Easy/validation-00000-of-00001.parquet?download=true"
+    },
+    {
+      "benchmark": "ARC",
+      "bytes": 346257,
+      "name": "ARC-Easy-test.parquet",
+      "parser": "parquet",
+      "revision": "210d026faf9955653af8916fad021475a3f00453",
+      "sha256": "4160597d618ae851c7eb04e281574f3f654776216ac6b6641588d64527b47177",
+      "url": "https://huggingface.co/datasets/allenai/ai2_arc/resolve/210d026faf9955653af8916fad021475a3f00453/ARC-Easy/test-00000-of-00001.parquet?download=true"
+    },
+    {
+      "benchmark": "HellaSwag",
+      "bytes": 47496131,
+      "name": "hellaswag_train.jsonl",
+      "parser": "jsonl",
+      "revision": "a29ff8e9a04bba4bd6588223785ce105328adc57",
+      "sha256": "dae5e69249868cb9fe4e23ff925c60b66169564cfb7072d793cd7356a2b69f8d",
+      "url": "https://raw.githubusercontent.com/rowanz/hellaswag/a29ff8e9a04bba4bd6588223785ce105328adc57/data/hellaswag_train.jsonl"
+    },
+    {
+      "benchmark": "HellaSwag",
+      "bytes": 12246618,
+      "name": "hellaswag_val.jsonl",
+      "parser": "jsonl",
+      "revision": "a29ff8e9a04bba4bd6588223785ce105328adc57",
+      "sha256": "0aa3b88843990f3f10a97b9575c94d7b71fb2205240ba04ae4884d9e9c992588",
+      "url": "https://raw.githubusercontent.com/rowanz/hellaswag/a29ff8e9a04bba4bd6588223785ce105328adc57/data/hellaswag_val.jsonl"
+    },
+    {
+      "benchmark": "HellaSwag",
+      "bytes": 11752147,
+      "name": "hellaswag_test.jsonl",
+      "parser": "jsonl",
+      "revision": "a29ff8e9a04bba4bd6588223785ce105328adc57",
+      "sha256": "da082b00543e422b8d25394614d102944586986def4de5cd1bd36d86bcb76261",
+      "url": "https://raw.githubusercontent.com/rowanz/hellaswag/a29ff8e9a04bba4bd6588223785ce105328adc57/data/hellaswag_test.jsonl"
+    },
+    {
+      "benchmark": "PIQA",
+      "bytes": 1824009,
+      "name": "physicaliqa-train-dev.zip",
+      "parser": "zip_jsonl",
+      "revision": "physicaliqa-public-v1",
+      "sha256": "54d32a04f59a7e354396f321723c8d7ec35cc6b08506563d8d1ffcc15ce98ddd",
+      "url": "https://storage.googleapis.com/ai2-mosaic/public/physicaliqa/physicaliqa-train-dev.zip"
+    },
+    {
+      "benchmark": "PIQA",
+      "bytes": 814616,
+      "name": "tests.jsonl",
+      "parser": "jsonl",
+      "revision": "physicaliqa-public-v1",
+      "sha256": "402f1e2e61347db773e6e5e0a6b24f97396b59f6fd046dcdcbc12f483ac8553b",
+      "url": "https://yonatanbisk.com/piqa/data/tests.jsonl"
+    },
+    {
+      "benchmark": "LAMBADA",
+      "bytes": 1819752,
+      "name": "lambada_test_en.jsonl",
+      "parser": "jsonl",
+      "revision": "900124bf3b8235c6daf21033af9948b3f07346c4",
+      "sha256": "4aa8d02cd17c719165fc8a7887fddd641f43fcafa4b1c806ca8abc31fabdb226",
+      "url": "https://huggingface.co/datasets/EleutherAI/lambada_openai/resolve/900124bf3b8235c6daf21033af9948b3f07346c4/data/lambada_test_en.jsonl?download=true"
+    },
+    {
+      "benchmark": "GSM8K",
+      "bytes": 4166206,
+      "name": "train.jsonl",
+      "parser": "jsonl",
+      "revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+      "sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+      "url": "https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/train.jsonl"
+    },
+    {
+      "benchmark": "GSM8K",
+      "bytes": 749738,
+      "name": "test.jsonl",
+      "parser": "jsonl",
+      "revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+      "sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+      "url": "https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/test.jsonl"
+    },
+    {
+      "benchmark": "BBH",
+      "bytes": 17172,
+      "name": "boolean_expressions.json",
+      "parser": "bbh_json",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "sha256": "ea6c754ec005e2d3f2d085d349a740f593b5764f32ea4638ffed4cfc0061b12a",
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/boolean_expressions.json"
+    },
+    {
+      "benchmark": "BBH",
+      "bytes": 202943,
+      "name": "causal_judgement.json",
+      "parser": "bbh_json",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "sha256": "6e8bca44dd402008ed41c07a3d0a1d5e7b03db7001a7e002fcdf4c60985ea081",
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/causal_judgement.json"
+    },
+    {
+      "benchmark": "BBH",
+      "bytes": 61760,
+      "name": "date_understanding.json",
+      "parser": "bbh_json",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "sha256": "0148d4ac5fca05b2f82373e5fef7208e15363b9c6079493034d77b3dab496bf5",
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/date_understanding.json"
+    },
+    {
+      "benchmark": "BBH",
+      "bytes": 85255,
+      "name": "disambiguation_qa.json",
+      "parser": "bbh_json",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "sha256": "cf06df9ebf911b883671cb1b35d3fbd1a1c306b19b9e9a012407e596c85fe8c6",
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/disambiguation_qa.json"
+    },
+    {
+      "benchmark": "BBH",
+      "bytes": 43814,
+      "name": "dyck_languages.json",
+      "parser": "bbh_json",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "sha256": "3f9badedf15c2be1ce53d94fdf016299bb30ba231ef087ab9f51a7ed6d0bdc25",
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/dyck_languages.json"
+    },
+    {
+      "benchmark": "BBH",
+      "bytes": 145562,
+      "name": "formal_fallacies.json",
+      "parser": "bbh_json",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "sha256": "4c1adb664821157faade1d4153685403afcc02648f3c180a608a18f17f589629",
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/formal_fallacies.json"
+    },
+    {
+      "benchmark": "BBH",
+      "bytes": 77242,
+      "name": "geometric_shapes.json",
+      "parser": "bbh_json",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "sha256": "07be68a124420caa2ebc0b2c858ad79fc55c5c8806170e496e1e17ebfb11f31c",
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/geometric_shapes.json"
+    },
+    {
+      "benchmark": "BBH",
+      "bytes": 44706,
+      "name": "hyperbaton.json",
+      "parser": "bbh_json",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "sha256": "b6d7f55c75f5d02f2987a4f3123802dfa093872089a56a334144aae8a7264fdc",
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/hyperbaton.json"
+    },
+    {
+      "benchmark": "BBH",
+      "bytes": 155477,
+      "name": "logical_deduction_five_objects.json",
+      "parser": "bbh_json",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "sha256": "d2df31394b903b7f0e085d42a69572a092987856eac076799017d70ef266fa8f",
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/logical_deduction_five_objects.json"
+    },
+    {
+      "benchmark": "BBH",
+      "bytes": 198404,
+      "name": "logical_deduction_seven_objects.json",
+      "parser": "bbh_json",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "sha256": "2896c7e3482eea318dd37bcc370d24ec3cc91e8374c1784287b5dbd38a529e33",
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/logical_deduction_seven_objects.json"
+    },
+    {
+      "benchmark": "BBH",
+      "bytes": 112213,
+      "name": "logical_deduction_three_objects.json",
+      "parser": "bbh_json",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "sha256": "e590fae72e3a6041fbd23bd8ff6b74baf44ca563f6ba40a041c55e7b867c1681",
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/logical_deduction_three_objects.json"
+    },
+    {
+      "benchmark": "BBH",
+      "bytes": 57684,
+      "name": "movie_recommendation.json",
+      "parser": "bbh_json",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "sha256": "a8b53a87ee21a865b7248e694f388a9b8f7cf6b839b11d44796a2dd3fc088983",
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/movie_recommendation.json"
+    },
+    {
+      "benchmark": "BBH",
+      "bytes": 18325,
+      "name": "multistep_arithmetic_two.json",
+      "parser": "bbh_json",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "sha256": "c9d5a6433c9b78256422a15c78463949c8bec8d85607aa28b52d7234ad4a8595",
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/multistep_arithmetic_two.json"
+    },
+    {
+      "benchmark": "BBH",
+      "bytes": 55163,
+      "name": "navigate.json",
+      "parser": "bbh_json",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "sha256": "b7944dfd3c81da5c4815bd75b00d6fa3c64140823498e78ed496f4c3d36f7f0d",
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/navigate.json"
+    },
+    {
+      "benchmark": "BBH",
+      "bytes": 35890,
+      "name": "object_counting.json",
+      "parser": "bbh_json",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "sha256": "8acef14dbbdd40d2326ef7755750b6b5fe919fef06276af1bab3f1c297f022ff",
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/object_counting.json"
+    },
+    {
+      "benchmark": "BBH",
+      "bytes": 74516,
+      "name": "penguins_in_a_table.json",
+      "parser": "bbh_json",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "sha256": "bb87ee449698eee51215e025a453b1bcb2f5e6589c2063b2c79e68b8f0655228",
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/penguins_in_a_table.json"
+    },
+    {
+      "benchmark": "BBH",
+      "bytes": 98694,
+      "name": "reasoning_about_colored_objects.json",
+      "parser": "bbh_json",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "sha256": "0a8850cf95166020fce7a78244026ceedd7ea839302471512b4f8744e85a6a49",
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/reasoning_about_colored_objects.json"
+    },
+    {
+      "benchmark": "BBH",
+      "bytes": 53178,
+      "name": "ruin_names.json",
+      "parser": "bbh_json",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "sha256": "b6f723aef2bafdd4c7bfc3c7e0329c7e8a8279391a609969c8ed76c9319f5f7f",
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/ruin_names.json"
+    },
+    {
+      "benchmark": "BBH",
+      "bytes": 286443,
+      "name": "salient_translation_error_detection.json",
+      "parser": "bbh_json",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "sha256": "becf3eb8dd53c821a555ecd5c1334ecd93eb25f980e63be963c518e7138de5da",
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/salient_translation_error_detection.json"
+    },
+    {
+      "benchmark": "BBH",
+      "bytes": 42646,
+      "name": "snarks.json",
+      "parser": "bbh_json",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "sha256": "54a0661fe2de06167645a4965e6bcf963c4ba307e76262a7c750998b0e3d0d0e",
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/snarks.json"
+    },
+    {
+      "benchmark": "BBH",
+      "bytes": 28617,
+      "name": "sports_understanding.json",
+      "parser": "bbh_json",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "sha256": "63ca262858f6176864515cd8cf53cdaa40839ebecc155b726d77930855d167bf",
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/sports_understanding.json"
+    },
+    {
+      "benchmark": "BBH",
+      "bytes": 148176,
+      "name": "temporal_sequences.json",
+      "parser": "bbh_json",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "sha256": "92a1189faaa84aacc4c405aaa13f13f48c2992eb884772eedb622505252baef5",
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/temporal_sequences.json"
+    },
+    {
+      "benchmark": "BBH",
+      "bytes": 169722,
+      "name": "tracking_shuffled_objects_five_objects.json",
+      "parser": "bbh_json",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "sha256": "2063a46a4fb484236ed4310523606543a3e1dd4a4dc34eda65d407910ece25a5",
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/tracking_shuffled_objects_five_objects.json"
+    },
+    {
+      "benchmark": "BBH",
+      "bytes": 214906,
+      "name": "tracking_shuffled_objects_seven_objects.json",
+      "parser": "bbh_json",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "sha256": "b59fd05b850c37cf57cb514ae1e6975c00b1638ade2291722056b2af3c54084d",
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/tracking_shuffled_objects_seven_objects.json"
+    },
+    {
+      "benchmark": "BBH",
+      "bytes": 128736,
+      "name": "tracking_shuffled_objects_three_objects.json",
+      "parser": "bbh_json",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "sha256": "546cc7bf10c6a01a6a4c17ae28a4966485f21f29fd5d111f37858ec78e354f6b",
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/tracking_shuffled_objects_three_objects.json"
+    },
+    {
+      "benchmark": "BBH",
+      "bytes": 52964,
+      "name": "web_of_lies.json",
+      "parser": "bbh_json",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "sha256": "3e60323f8514a107fdb4edf35f8832a9171c5a09c0eaa47823559de905e8ab8b",
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/web_of_lies.json"
+    },
+    {
+      "benchmark": "BBH",
+      "bytes": 66300,
+      "name": "word_sorting.json",
+      "parser": "bbh_json",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "sha256": "2a6132d2c99f00d0d2eb1113ac6b4a918bd969d863c48749210d969713db8d43",
+      "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/word_sorting.json"
+    },
+    {
+      "benchmark": "DROP",
+      "bytes": 10333127,
+      "name": "train.parquet",
+      "parser": "parquet",
+      "revision": "95cda593fae71b60b5b19f82de3fcf3298c1239c",
+      "sha256": "abb5e578c2156a61f83b56c066a922ec1c7c5140638a3f0f2a7c348fafe1cb35",
+      "url": "https://huggingface.co/datasets/ucinlp/drop/resolve/95cda593fae71b60b5b19f82de3fcf3298c1239c/data/train-00000-of-00001.parquet?download=true"
+    },
+    {
+      "benchmark": "DROP",
+      "bytes": 1205260,
+      "name": "validation.parquet",
+      "parser": "parquet",
+      "revision": "95cda593fae71b60b5b19f82de3fcf3298c1239c",
+      "sha256": "7f9a3bdbb1b5909abfa25cbab693f89f47568c98e6e03473500d604f044c8f68",
+      "url": "https://huggingface.co/datasets/ucinlp/drop/resolve/95cda593fae71b60b5b19f82de3fcf3298c1239c/data/validation-00000-of-00001.parquet?download=true"
+    },
+    {
+      "benchmark": "HumanEval",
+      "bytes": 44877,
+      "name": "HumanEval.jsonl.gz",
+      "parser": "jsonl_gz",
+      "revision": "6d43fb980f9fee3c892a914eda09951f772ad10d",
+      "sha256": "b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef",
+      "url": "https://raw.githubusercontent.com/openai/human-eval/6d43fb980f9fee3c892a914eda09951f772ad10d/data/HumanEval.jsonl.gz"
+    },
+    {
+      "benchmark": "MBPP",
+      "bytes": 7878,
+      "name": "full-prompt.parquet",
+      "parser": "parquet",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "sha256": "a053e4bb85ceb77430ae80592addb4ca4dc6ba087592f9e04537800ee88b7431",
+      "url": "https://huggingface.co/datasets/google-research-datasets/mbpp/resolve/4bb6404fdc6cacfda99d4ac4205087b89d32030c/full/prompt-00000-of-00001.parquet?download=true"
+    },
+    {
+      "benchmark": "MBPP",
+      "bytes": 87223,
+      "name": "full-train.parquet",
+      "parser": "parquet",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "sha256": "09d125ca31edacb7800be8c67c45abff618faf0214ff551291817d06bdb914ae",
+      "url": "https://huggingface.co/datasets/google-research-datasets/mbpp/resolve/4bb6404fdc6cacfda99d4ac4205087b89d32030c/full/train-00000-of-00001.parquet?download=true"
+    },
+    {
+      "benchmark": "MBPP",
+      "bytes": 25144,
+      "name": "full-validation.parquet",
+      "parser": "parquet",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "sha256": "3f0ec060987432d99fe8fb409d31e6c67445b208a01741c5583517c80a10fe80",
+      "url": "https://huggingface.co/datasets/google-research-datasets/mbpp/resolve/4bb6404fdc6cacfda99d4ac4205087b89d32030c/full/validation-00000-of-00001.parquet?download=true"
+    },
+    {
+      "benchmark": "MBPP",
+      "bytes": 115824,
+      "name": "full-test.parquet",
+      "parser": "parquet",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "sha256": "566fd53060ffba5766dace1d1e2f4c38906781526de222b0dfbdbc325b696c77",
+      "url": "https://huggingface.co/datasets/google-research-datasets/mbpp/resolve/4bb6404fdc6cacfda99d4ac4205087b89d32030c/full/test-00000-of-00001.parquet?download=true"
+    },
+    {
+      "benchmark": "MBPP",
+      "bytes": 6717,
+      "name": "sanitized-prompt.parquet",
+      "parser": "parquet",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "sha256": "73c623309b7b5d65fd5661204b35f779f8e66301aa9832d1ad4b8fc3b21151fd",
+      "url": "https://huggingface.co/datasets/google-research-datasets/mbpp/resolve/4bb6404fdc6cacfda99d4ac4205087b89d32030c/sanitized/prompt-00000-of-00001.parquet?download=true"
+    },
+    {
+      "benchmark": "MBPP",
+      "bytes": 33854,
+      "name": "sanitized-train.parquet",
+      "parser": "parquet",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "sha256": "d95f8ad6d2fff08fe4826122d6e3e31f75716825d0c5c340d297aca5e9e0de0e",
+      "url": "https://huggingface.co/datasets/google-research-datasets/mbpp/resolve/4bb6404fdc6cacfda99d4ac4205087b89d32030c/sanitized/train-00000-of-00001.parquet?download=true"
+    },
+    {
+      "benchmark": "MBPP",
+      "bytes": 13987,
+      "name": "sanitized-validation.parquet",
+      "parser": "parquet",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "sha256": "27e065fcab3c863959933328a7fdbf404e1bcb5464b1be6fe0dcd9530e420204",
+      "url": "https://huggingface.co/datasets/google-research-datasets/mbpp/resolve/4bb6404fdc6cacfda99d4ac4205087b89d32030c/sanitized/validation-00000-of-00001.parquet?download=true"
+    },
+    {
+      "benchmark": "MBPP",
+      "bytes": 60864,
+      "name": "sanitized-test.parquet",
+      "parser": "parquet",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "sha256": "e9e9efa2c0d59ef5e55537a9d126b8f875d5ac010a8d75628d76824884e15850",
+      "url": "https://huggingface.co/datasets/google-research-datasets/mbpp/resolve/4bb6404fdc6cacfda99d4ac4205087b89d32030c/sanitized/test-00000-of-00001.parquet?download=true"
+    },
+    {
+      "benchmark": "BigCodeBench",
+      "bytes": 2362110,
+      "name": "v0.1.4.parquet",
+      "parser": "parquet",
+      "revision": "b74c0d0bf70d2c0bc459be537895cca163007f1a",
+      "sha256": "d9a4965821c9507ebdfb551c288656b2d5fe553234f5183044333ca8a4018267",
+      "url": "https://huggingface.co/datasets/bigcode/bigcodebench/resolve/b74c0d0bf70d2c0bc459be537895cca163007f1a/data/v0.1.4-00000-of-00001.parquet?download=true"
+    },
+    {
+      "benchmark": "DS-1000",
+      "bytes": 418089,
+      "name": "ds1000.jsonl.gz",
+      "parser": "jsonl_gz",
+      "revision": "b39aab71da6d23ef8d3cac59a7c5f834516ab334",
+      "sha256": "e8c6daa9d7223976bce0296644f3933f78d7f47830669ff05cd61da62c6ba9b3",
+      "url": "https://raw.githubusercontent.com/xlang-ai/DS-1000/b39aab71da6d23ef8d3cac59a7c5f834516ab334/data/ds1000.jsonl.gz"
+    }
+  ],
+  "downloaded_this_run_bytes": 0,
+  "false_positive_probability_per_filter": 1e-09,
+  "families": {
+    "ARC": {
+      "exact_hashes": 49060,
+      "normalized_hashes": 220452,
+      "problem_identities": 7787,
+      "records": 7787
+    },
+    "BBH": {
+      "exact_hashes": 13275,
+      "normalized_hashes": 76644,
+      "problem_identities": 6511,
+      "records": 6511
+    },
+    "BigCodeBench": {
+      "exact_hashes": 10260,
+      "normalized_hashes": 56998,
+      "problem_identities": 1140,
+      "records": 1140
+    },
+    "DROP": {
+      "exact_hashes": 295360,
+      "normalized_hashes": 1570730,
+      "problem_identities": 86935,
+      "records": 86935
+    },
+    "DS-1000": {
+      "exact_hashes": 4596,
+      "normalized_hashes": 24958,
+      "problem_identities": 1000,
+      "records": 1000
+    },
+    "GSM8K": {
+      "exact_hashes": 26376,
+      "normalized_hashes": 157970,
+      "problem_identities": 8792,
+      "records": 8792
+    },
+    "HellaSwag": {
+      "exact_hashes": 510129,
+      "normalized_hashes": 2259984,
+      "problem_identities": 59950,
+      "records": 59950
+    },
+    "HumanEval": {
+      "exact_hashes": 790,
+      "normalized_hashes": 4178,
+      "problem_identities": 164,
+      "records": 164
+    },
+    "LAMBADA": {
+      "exact_hashes": 10306,
+      "normalized_hashes": 61284,
+      "problem_identities": 5153,
+      "records": 5153
+    },
+    "MBPP": {
+      "exact_hashes": 10304,
+      "normalized_hashes": 55000,
+      "problem_identities": 1401,
+      "records": 1401
+    },
+    "MMLU": {
+      "exact_hashes": 116025,
+      "normalized_hashes": 502412,
+      "problem_identities": 15858,
+      "records": 15858
+    },
+    "MMLU-Pro": {
+      "exact_hashes": 138397,
+      "normalized_hashes": 584446,
+      "problem_identities": 12102,
+      "records": 12102
+    },
+    "PIQA": {
+      "exact_hashes": 82624,
+      "normalized_hashes": 387912,
+      "problem_identities": 21035,
+      "records": 21035
+    }
+  },
+  "family_count": 13,
+  "freeze_name": "M17_PUBLIC_PROTECTED_FINGERPRINT_MANIFEST",
+  "generation_policy": "immutable_public_small_artifacts_hash_only",
+  "generator": "scripts/build_m17_protected_fingerprints.py",
+  "generator_sha256": "2fbd9b5d7b9a4c56ae479cd0c5987247f4563fb2c45a59741eacc0dd6ef91847",
+  "payload_text_committed": false,
+  "schema_version": "1.0",
+  "sidecar_format": "protected-eval-bloom-v1",
+  "sidecar_path": "configs/m17_protected_eval_fingerprints.public.bloom.json",
+  "sidecar_sha256": "7d44b8e259731cdec37fcbce2c41c5a502bcad78a596f0438251570436c642bb"
+}

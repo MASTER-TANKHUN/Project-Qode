@@ -1,0 +1,29 @@
+{
+  "schema_version": "m2-code-codenet-read-contract-draft-v1",
+  "contract_version": "m2-code-codenet-read-contract-v1",
+  "status": "DRAFT_NEEDS_REVIEW",
+  "source_id": "code_project_codenet_source_manifest",
+  "document_unit": "DECISION_REQUIRED_SUBMISSION_OR_SEPARATE_VIEWS",
+  "record_identity": ["problem_id", "submission_id", "language", "member_path", "member_sha256"],
+  "raw_policy": {
+    "raw_source_preserved": true,
+    "encoding": "strict_utf8_REQUIRED",
+    "newline_policy": "preserve_raw_and_canonicalize_only_in_derived_view",
+    "source_member_hash_required": true
+  },
+  "content_views": {
+    "problem_statement": "DECISION_REQUIRED_AND_RIGHTS_REVIEW",
+    "submission_code": "candidate_view",
+    "tests_and_io": "DECISION_REQUIRED_SEPARATE_VIEW",
+    "compile_runtime_metadata": "metadata_only_by_default"
+  },
+  "admission_filters": {
+    "accepted_rejected_status": "DECISION_REQUIRED",
+    "programming_language_allowlist": "DECISION_REQUIRED",
+    "submission_hash_dedup": "global_across_all_eligible_problem_groups_required",
+    "protected_eval_exclusion": "must_pass_before_admission",
+    "problem_cross_split": "forbidden"
+  },
+  "training_view_created": false,
+  "training_mixture_created": false
+}

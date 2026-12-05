@@ -1,0 +1,99 @@
+# PQode data pipeline configuration
+# Version this file with the corpus build it produced -- the quality report
+# embeds a copy so any figure can be traced back to the settings behind it.
+
+version: 1
+
+filters:
+  # size
+  min_bytes: 32
+  max_bytes: 1048576          # 1 MiB
+  max_line_length: 1000
+  max_mean_line_length: 200.0
+
+  # content quality
+  min_alnum_fraction: 0.25
+  max_non_ascii_fraction: 0.30
+  min_distinct_line_fraction: 0.30
+  min_shannon_entropy: 1.5
+  max_long_token_fraction: 0.20
+  long_token_chars: 80
+
+  # policy
+  reject_unknown_language: false
+  reject_unknown_license: true    # §26.2: license-incompatible data is rejected,
+                                  # and "unknown" is not the same as "permissive"
+  enable_secret_scan: true
+  enable_pii_scan: true
+
+  # null/empty = allow every detected language
+  allowed_languages: null
+
+  # Permissive only. Anything absent from this list is rejected rather than
+  # assumed safe.
+  allowed_licenses:
+    - mit
+    - apache-2.0
+    - bsd-2-clause
+    - bsd-3-clause
+    - isc
+    - unlicense
+    - cc0-1.0
+    - 0bsd
+    - mit-0
+    - zlib
+    - bsl-1.0
+    - python-2.0
+    - postgresql
+
+dedup:
+  # 128 chosen on measured estimation error against exact Jaccard:
+  #   32 perms -> 0.073 err | 64 -> 0.026 | 128 -> 0.013 | 256 -> 0.013
+  num_perm: 128
+  # null = derive from jaccard_threshold. Setting this by hand while changing
+  # the threshold silently costs recall -- banding, not the threshold, decides
+  # which pairs are ever compared.
+  bands: null
+  shingle_size: 5
+  jaccard_threshold: 0.80
+  seed: 49374                  # 0xC0DE
+  # Below this token count near-duplicate scores are not comparable: a routine
+  # 22-token vendoring header is 24% of a 92-token file and drops its Jaccard to
+  # 0.78, but is ~4% of a 550-token file and leaves it at 0.83. Measured.
+  min_tokens_for_near_dup: 100
+
+split:
+  seed: 20260809
+  validation_fraction: 0.05
+  time_cutoff: null            # ISO date; enables the time-holdout hook
+  # Exclusion lists load from eval/private/ (git-ignored). See exclusions.py.
+  exclusion_dir: eval/private
+
+tokenizer:
+  vocab_size: 32768            # v0.5 revision from 49,152 -- see master plan §6.1
+  min_frequency: 2
+  byte_level: true
+  max_indent_run: 32
+  lowercase: false
+  seed: 20260809
+
+fim:
+  rate: 0.40                   # §14: 30-50% of eligible code samples
+  spm_fraction: 0.25
+  min_document_chars: 64
+  min_middle_chars: 8
+  max_middle_fraction: 0.50
+  line_aligned: true
+  seed: 20260809
+
+packing:
+  sequence_length: 2048        # 40M rung starts at 2K context (§7.1)
+  seed: 20260809
+  emit_structure_markers: true
+  add_bos: true
+  add_eos: true
+  drop_last_partial: true
+  shuffle_documents: true
+
+# Machine-local corpus paths are NOT stored here.
+# Copy configs/corpus_paths.example.yaml to configs/corpus_paths.yaml (git-ignored).

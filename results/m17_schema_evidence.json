@@ -1,0 +1,834 @@
+{
+ "batch_1": {
+  "status": "COMPLETE",
+  "ceiling_bytes": 1048576,
+  "transferred_bytes": 636538,
+  "requests": 6,
+  "results": {
+   "math_finemath_4plus": {
+    "object": "finemath-4plus/train-00060-of-00064.parquet",
+    "status": "SCHEMA_EVIDENCE_READY",
+    "transferred_bytes": 570978,
+    "object_bytes": 284239808,
+    "metadata_length": 570962,
+    "identity": {
+     "url": "https://huggingface.co/datasets/HuggingFaceTB/finemath/resolve/e92b25a616738fe95dc186b64dfb19f9c8525594/finemath-4plus/train-00060-of-00064.parquet",
+     "status": 206,
+     "requested_range": "283668838-284239807",
+     "content_range": "bytes 283668838-284239807/284239808",
+     "total_object_bytes": 284239808,
+     "last_modified": null,
+     "etag": "\"bb2acbc4013224806576fb71d3cfaa8adddaf2a43a9329373c752edd69092e02\"",
+     "bytes_received": 570970,
+     "sha256": "d9c89096d02ca03938071c677c2a08151fd9395f2172bf2b59756e7a92934c92",
+     "aborted_early": false,
+     "content_length_header": 570970
+    },
+    "schema": {
+     "columns": [
+      {
+       "name": "url",
+       "type": "string",
+       "nullable": true
+      },
+      {
+       "name": "fetch_time",
+       "type": "int64",
+       "nullable": true
+      },
+      {
+       "name": "content_mime_type",
+       "type": "string",
+       "nullable": true
+      },
+      {
+       "name": "warc_filename",
+       "type": "string",
+       "nullable": true
+      },
+      {
+       "name": "warc_record_offset",
+       "type": "int32",
+       "nullable": true
+      },
+      {
+       "name": "warc_record_length",
+       "type": "int32",
+       "nullable": true
+      },
+      {
+       "name": "text",
+       "type": "string",
+       "nullable": true
+      },
+      {
+       "name": "token_count",
+       "type": "int32",
+       "nullable": true
+      },
+      {
+       "name": "char_count",
+       "type": "int32",
+       "nullable": true
+      },
+      {
+       "name": "metadata",
+       "type": "string",
+       "nullable": true
+      },
+      {
+       "name": "score",
+       "type": "double",
+       "nullable": true
+      },
+      {
+       "name": "int_score",
+       "type": "int64",
+       "nullable": true
+      },
+      {
+       "name": "crawl",
+       "type": "string",
+       "nullable": true
+      },
+      {
+       "name": "snapshot_type",
+       "type": "string",
+       "nullable": true
+      },
+      {
+       "name": "language",
+       "type": "string",
+       "nullable": true
+      },
+      {
+       "name": "language_score",
+       "type": "double",
+       "nullable": true
+      }
+     ],
+     "num_columns": 16,
+     "num_rows": 104679,
+     "num_row_groups": 105,
+     "created_by": "parquet-cpp-arrow version 17.0.0",
+     "key_value_metadata": {
+      "huggingface": "{\"info\": {\"features\": {\"url\": {\"dtype\": \"string\", \"_type\": \"Value\"}, \"fetch_time\": {\"dtype\": \"int64\", \"_type\": \"Value\"}, \"content_mime_type\": {\"dtype\": \"string\", \"_type\": \"Value\"}, \"warc_filename\": {\"dtype\": \"string\", \"_type\": \"Value\"}, \"warc_record_offset\": {\"dtype\": \"int32\", \"_type\": \"Value\"}, \"warc_record_length\": {\"dtype\": \"int32\", \"_type\": \"Value\"}, \"text\": {\"dtype\": \"string\", \"_type\": \"Value\"}, \"token_count\": {\"dtype\": \"int32\", \"_type\": \"Value\"}, \"char_count\": {\"dtype\": \"int32\", \"_type\": \"Value\"}, \"metadata\": {\"dtype\": \"string\", \"_type\": \"Value\"}, \"score\": {\"dtype\": \"float64\", \"_type\": \"Value\"}, \"int_score\": {\"dtype\": \"int64\", \"_type\": \"Value\"}, \"crawl\": {\"dtype\": \"string\", \"_type\": \"Value\"}, \"snapshot_type\": {\"dtype\": \"string\", \"_type\": \"Value\"}, \"language\": {\"dtype\": \"string\", \"_type\": \"Value\"}, \"language_score\": {\"dtype\": \"float64\", \"_type\": \"Value\"}}}}",
+      "ARROW:schema": "/////0AHAAAQAAAAAAAKAA4ABgAFAAgACgAAAAABBAAQAAAAAAAKAAwAAAAEAAgACgAAAKQDAAAEAAAAAQAAAAwAAAAIAAwABAAIAAgAAAB4AwAABAAAAGoDAAB7ImluZm8iOiB7ImZlYXR1cmVzIjogeyJ1cmwiOiB7ImR0eXBlIjogInN0cmluZyIsICJfdHlwZSI6ICJWYWx1ZSJ9LCAiZmV0Y2hfdGltZSI6IHsiZHR5cGUiOiAiaW50NjQiLCAiX3R5cGUiOiAiVmFsdWUifSwgImNvbnRlbnRfbWltZV90eXBlIjogeyJkdHlwZSI6ICJzdHJpbmciLCAiX3R5cGUiOiAiVmFsdWUifSwgIndhcmNfZmlsZW5hbWUiOiB7ImR0eXBlIjogInN0cmluZyIsICJfdHlwZSI6ICJWYWx1ZSJ9LCAid2FyY19yZWNvcmRfb2Zmc2V0IjogeyJkdHlwZSI6ICJpbnQzMiIsICJfdHlwZSI6ICJWYWx1ZSJ9LCAid2FyY19yZWNvcmRfbGVuZ3RoIjogeyJkdHlwZSI6ICJpbnQzMiIsICJfdHlwZSI6ICJWYWx1ZSJ9LCAidGV4dCI6IHsiZHR5cGUiOiAic3RyaW5nIiwgIl90eXBlIjogIlZhbHVlIn0sICJ0b2tlbl9jb3VudCI6IHsiZHR5cGUiOiAiaW50MzIiLCAiX3R5cGUiOiAiVmFsdWUifSwgImNoYXJfY291bnQiOiB7ImR0eXBlIjogImludDMyIiwgIl90eXBlIjogIlZhbHVlIn0sICJtZXRhZGF0YSI6IHsiZHR5cGUiOiAic3RyaW5nIiwgIl90eXBlIjogIlZhbHVlIn0sICJzY29yZSI6IHsiZHR5cGUiOiAiZmxvYXQ2NCIsICJfdHlwZSI6ICJWYWx1ZSJ9LCAiaW50X3Njb3JlIjogeyJkdHlwZSI6ICJpbnQ2NCIsICJfdHlwZSI6ICJWYWx1ZSJ9LCAiY3Jhd2wiOiB7ImR0eXBlIjogInN0cmluZyIsICJfdHlwZSI6ICJWYWx1ZSJ9LCAic25hcHNob3RfdHlwZSI6IHsiZHR5cGUiOiAic3RyaW5nIiwgIl90eXBlIjogIlZhbHVlIn0sICJsYW5ndWFnZSI6IHsiZHR5cGUiOiAic3RyaW5nIiwgIl90eXBlIjogIlZhbHVlIn0sICJsYW5ndWFnZV9zY29yZSI6IHsiZHR5cGUiOiAiZmxvYXQ2NCIsICJfdHlwZSI6ICJWYWx1ZSJ9fX19AAALAAAAaHVnZ2luZ2ZhY2UAEAAAAEADAADwAgAAuAIAAIQCAABEAgAABAIAANgBAACgAQAAaAEAADgBAAAEAQAAzAAAAKAAAABsAAAAPAAAAAQAAAAQ/f//AAABAxAAAAAgAAAABAAAAAAAAAAOAAAAbGFuZ3VhZ2Vfc2NvcmUAAB7///8AAAIARP3//wAAAQUQAAAAHAAAAAQAAAAAAAAACAAAAGxhbmd1YWdlAAAAADz9//9w/f//AAABBRAAAAAgAAAABAAAAAAAAAANAAAAc25hcHNob3RfdHlwZQAAAGz9//+g/f//AAABBRAAAAAYAAAABAAAAAAAAAAFAAAAY3Jhd2wAAACU/f//yP3//wAAAQIQAAAAHAAAAAQAAAAAAAAACQAAAGludF9zY29yZQAAAAT+//8AAAABQAAAAPz9//8AAAEDEAAAABwAAAAEAAAAAAAAAAUAAABzY29yZQAGAAgABgAGAAAAAAACACz+//8AAAEFEAAAABwAAAAEAAAAAAAAAAgAAABtZXRhZGF0YQAAAAAk/v//WP7//wAAAQIQAAAAHAAAAAQAAAAAAAAACgAAAGNoYXJfY291bnQAAJT+//8AAAABIAAAAIz+//8AAAECEAAAABwAAAAEAAAAAAAAAAsAAAB0b2tlbl9jb3VudADI/v//AAAAASAAAADA/v//AAABBRAAAAAYAAAABAAAAAAAAAAEAAAAdGV4dAAAAAC0/v//6P7//wAAAQIQAAAAJAAAAAQAAAAAAAAAEgAAAHdhcmNfcmVjb3JkX2xlbmd0aAAALP///wAAAAEgAAAAJP///wAAAQIQAAAAJAAAAAQAAAAAAAAAEgAAAHdhcmNfcmVjb3JkX29mZnNldAAAaP///wAAAAEgAAAAYP///wAAAQUQAAAAIAAAAAQAAAAAAAAADQAAAHdhcmNfZmlsZW5hbWUAAABc////kP///wAAAQUQAAAAJAAAAAQAAAAAAAAAEQAAAGNvbnRlbnRfbWltZV90eXBlAAAAkP///8T///8AAAECEAAAACQAAAAEAAAAAAAAAAoAAABmZXRjaF90aW1lAAAIAAwACAAHAAgAAAAAAAABQAAAABAAFAAIAAYABwAMAAAAEAAQAAAAAAABBRAAAAAYAAAABAAAAAAAAAADAAAAdXJsAAQABAAEAAAAAAAAAA=="
+     }
+    }
+   },
+   "math_nemotron_probe": {
+    "object": "4plus_MIND/part_000089.parquet",
+    "status": "REFUSED",
+    "reason": "https://huggingface.co/datasets/nvidia/Nemotron-CC-Math-v1/resolve/397a2502f2028c659ba411a6c4935b464a7f03aa/4plus_MIND/part_000089.parquet: expected 206 for a ranged request, got 401"
+   },
+   "thai_wangchanlion_curated": {
+    "object": "data/validation-00000-of-00001.parquet",
+    "status": "SCHEMA_EVIDENCE_READY",
+    "transferred_bytes": 65544,
+    "object_bytes": 25853895,
+    "metadata_length": 14516,
+    "identity": {
+     "url": "https://huggingface.co/datasets/aisingapore/WangchanLION-Curated/resolve/276e70700fa713c5ea124a826c7b4ccb22876208/data/validation-00000-of-00001.parquet",
+     "status": 206,
+     "requested_range": "25788359-25853894",
+     "content_range": "bytes 25788359-25853894/25853895",
+     "total_object_bytes": 25853895,
+     "last_modified": null,
+     "etag": "\"30e6f91a79664d83dc713b7ebe127f8589c586bac33a7267561e9b1baad54547\"",
+     "bytes_received": 65536,
+     "sha256": "c4c54530e8b1d4577ea5ad7df0d4798870996a08af5350fce0adc13e6e64a7f0",
+     "aborted_early": false,
+     "content_length_header": 65536
+    },
+    "schema": {
+     "columns": [
+      {
+       "name": "id",
+       "type": "string",
+       "nullable": true
+      },
+      {
+       "name": "text",
+       "type": "string",
+       "nullable": true
+      },
+      {
+       "name": "source",
+       "type": "string",
+       "nullable": true
+      },
+      {
+       "name": "metadata",
+       "type": "struct<Filename: string, author: string, channel_name: string, domain: string, is_subtitle_generated: string, license: string, provenance: string, revid: string, src: string, ticker: string, title: string, url: string, year: double>",
+       "nullable": true
+      }
+     ],
+     "num_columns": 16,
+     "num_rows": 4044,
+     "num_row_groups": 5,
+     "created_by": "parquet-cpp-arrow version 19.0.1",
+     "key_value_metadata": {
+      "huggingface": "{\"info\": {\"features\": {\"id\": {\"dtype\": \"string\", \"_type\": \"Value\"}, \"text\": {\"dtype\": \"string\", \"_type\": \"Value\"}, \"source\": {\"dtype\": \"string\", \"_type\": \"Value\"}, \"metadata\": {\"Filename\": {\"dtype\": \"string\", \"_type\": \"Value\"}, \"author\": {\"dtype\": \"string\", \"_type\": \"Value\"}, \"channel_name\": {\"dtype\": \"string\", \"_type\": \"Value\"}, \"domain\": {\"dtype\": \"string\", \"_type\": \"Value\"}, \"is_subtitle_generated\": {\"dtype\": \"string\", \"_type\": \"Value\"}, \"license\": {\"dtype\": \"string\", \"_type\": \"Value\"}, \"provenance\": {\"dtype\": \"string\", \"_type\": \"Value\"}, \"revid\": {\"dtype\": \"string\", \"_type\": \"Value\"}, \"src\": {\"dtype\": \"string\", \"_type\": \"Value\"}, \"ticker\": {\"dtype\": \"string\", \"_type\": \"Value\"}, \"title\": {\"dtype\": \"string\", \"_type\": \"Value\"}, \"url\": {\"dtype\": \"string\", \"_type\": \"Value\"}, \"year\": {\"dtype\": \"float64\", \"_type\": \"Value\"}}}}}",
+      "ARROW:schema": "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"
+     }
+    }
+   },
+   "thai_fineweb2_candidate": {
+    "object": "data/tha_Thai/train/000_00000.parquet",
+    "status": "REFUSED",
+    "reason": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/tha_Thai/train/000_00000.parquet: Parquet metadata is 7,884,185 bytes, above the declared cap of 262,144; reporting rather than widening the cap"
+   }
+  }
+ },
+ "total_transferred_bytes": 25817270,
+ "batch_2": {
+  "status": "COMPLETE",
+  "ceiling_bytes": 6291456,
+  "transferred_bytes": 5500059,
+  "requests": 2,
+  "results": {
+   "change_commitpack": {
+    "object": "data/omgrofl/omgrofl-0001.jsonl",
+    "family": "jsonl",
+    "status": "SCHEMA_EVIDENCE_READY",
+    "declared_bytes": 731,
+    "transferred_bytes": 731,
+    "whole_object": true,
+    "identity": {
+     "url": "https://huggingface.co/datasets/bigcode/commitpack/resolve/5eee2c845bf88dbffcafedb6e80d2a72a43fe575/data/omgrofl/omgrofl-0001.jsonl",
+     "status": 206,
+     "requested_range": "0-730",
+     "content_range": "bytes 0-730/731",
+     "total_object_bytes": 731,
+     "last_modified": null,
+     "etag": "\"4aa4beafa5cba58dcd724efa04e8b42d9872d2c6492921cfad8d0c7af88cce15\"",
+     "bytes_received": 731,
+     "sha256": "2f63212e536e8e45706b1c5fbfe7135856725098e3372827444f9ccdc832ee05",
+     "aborted_early": false,
+     "content_length_header": 731
+    },
+    "decode": {
+     "family": "jsonl",
+     "prefix_bytes": 731,
+     "decompressed_bytes": 731,
+     "complete_records": 1,
+     "trailing_partial_bytes": 0,
+     "ends_on_record_boundary": true
+    },
+    "fields": [
+     "commit",
+     "lang",
+     "license",
+     "message",
+     "new_contents",
+     "new_file",
+     "old_contents",
+     "old_file",
+     "repos",
+     "returncode",
+     "stderr",
+     "subject"
+    ],
+    "sample": [
+     {
+      "commit": "8cffbcfff39a4c350129650ce17e72a3a5fcbbc6",
+      "subject": "Update alphabet example",
+      "message": "Update alphabet example\n",
+      "repos": "Almere1/omgrofl-interpreter",
+      "old_file": "examples/alphabet.omgrofl",
+      "new_file": "examples/alphabet.omgrofl",
+      "new_contents": "w00t outputs the alphabet\n\nlol iz 97\nlool iz 26\n\nrtfm\n    wtf lool iz liek 0\n        tldr\n    brb\n    rofl lol\n    lmao lol\n    roflmao lool\nbrb\n\nw00t put an endline at the end\nlol iz 13\nrofl lol\nlol …",
+      "old_contents": "w00t outputs the alphabet\n\nlol iz 97\nlool iz 26\n\nrtfm\n    wtf lool iz liek 0\n        tldr\n    brb\n    rofl lol\n    lmao lol\n    roflmao lool\nbrb",
+      "returncode": 0,
+      "stderr": "",
+      "license": "mit",
+      "lang": "Omgrofl"
+     }
+    ]
+   },
+   "math_mathpile_commercial": {
+    "object": "validation/stackexchange/proofassistants.stackexchange.com.jsonl.gz",
+    "status": "REFUSED",
+    "reason": "https://huggingface.co/datasets/GAIR/MathPile_Commercial/resolve/7d97387880ffca4f70bad1b75c9a1ff87aa90104/validation/stackexchange/proofassistants.stackexchange.com.jsonl.gz: expected 206 for a ranged request, got 401"
+   },
+   "knowledge_pes2o": {
+    "object": "data/v3/valid-0002-of-0060.zst",
+    "family": "zst_text",
+    "status": "SUPERSEDED_SCHEMA_EVIDENCE",
+    "declared_bytes": 5499328,
+    "transferred_bytes": 5499328,
+    "whole_object": true,
+    "identity": {
+     "url": "https://huggingface.co/datasets/allenai/peS2o/resolve/636a503e44a3ca1b58e01fb61eab0825cd574de0/data/v3/valid-0002-of-0060.zst",
+     "status": 206,
+     "requested_range": "0-5499327",
+     "content_range": "bytes 0-5499327/5499328",
+     "total_object_bytes": 5499328,
+     "last_modified": null,
+     "etag": "\"227dc996793a26d54c5f11bdbfa73254032feb6d0789af4533ced08cadc1c103\"",
+     "bytes_received": 5499328,
+     "sha256": "ad234dc1b5cb2d8334457ce8ed1715eb4fea1b73cdd981921c8d69f278940326",
+     "aborted_early": false,
+     "content_length_header": 5499328
+    },
+    "decode": {
+     "family": "zst_text",
+     "prefix_bytes": 5499328,
+     "decompressed_bytes": 29609023,
+     "complete_records": 8370,
+     "trailing_partial_bytes": 0,
+     "ends_on_record_boundary": true
+    },
+    "fields": [
+     "line"
+    ],
+    "sample": [
+     {
+      "line": "{\"id\":\"271845861\",\"source\":\"pes2o/s2ag\",\"version\":\"v3-fos-license\",\"added\":\"2024-08-12T15:03:18.534Z\",\"created\":\"2024-08-10T00:00:00.000\",\"text\":\"Determinants and value of corporate social responsibil…"
+     },
+     {
+      "line": "{\"id\":\"271887164\",\"source\":\"pes2o/s2ag\",\"version\":\"v3-fos-license\",\"added\":\"2024-08-18T15:02:49.735Z\",\"created\":\"2024-08-16T00:00:00.000\",\"text\":\"Characterization of energy loss in jet mechanism of a …"
+     }
+    ],
+    "superseded": {
+     "reason": "WRONG_READER_FAMILY",
+     "old_reader": "zst_text",
+     "new_reader": "jsonl_zst",
+     "superseded_by": "batch_5.results.knowledge_pes2o",
+     "note": "The bytes were correct and the transfer was honest: 5,499,328 bytes of the real object, decoded without error. What was wrong was the level read. `zst_text` sees the container and reports one field, `line`; each line is itself a JSON document, so the record's own fields were never observed. Kept rather than deleted because it is the clearest evidence in this report that schema evidence can be wrong while every byte of it is right."
+    }
+   }
+  }
+ },
+ "batch_3": {
+  "status": "COMPLETE",
+  "ceiling_bytes": 8388608,
+  "transferred_bytes": 7340032,
+  "requests": 4,
+  "results": {
+   "english_dclm": {
+    "object": "global-shard_09_of_10/local-shard_9_of_10/shard_00000000_processed.jsonl.zst",
+    "family": "jsonl_zst",
+    "status": "SCHEMA_EVIDENCE_READY",
+    "declared_bytes": 86795639,
+    "transferred_bytes": 2097152,
+    "whole_object": false,
+    "identity": {
+     "url": "https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0/resolve/a3b142c183aebe5af344955ae20836eb34dcf69b/global-shard_09_of_10/local-shard_9_of_10/shard_00000000_processed.jsonl.zst",
+     "status": 206,
+     "requested_range": "0-2097151",
+     "content_range": "bytes 0-2097151/86795639",
+     "total_object_bytes": 86795639,
+     "last_modified": null,
+     "etag": "\"9d158a4c69789eb321dfea344eac566c51d70118c1375d15ddfef3b511925a6a\"",
+     "bytes_received": 2097152,
+     "sha256": "7817e814b710bed72fa3815de29d1885948ccab0dd1305793a579841c28075ec",
+     "aborted_early": false,
+     "content_length_header": 2097152
+    },
+    "decode": {
+     "family": "jsonl_zst",
+     "prefix_bytes": 2097152,
+     "decompressed_bytes": 6422528,
+     "complete_records": 871,
+     "trailing_partial_bytes": 4376,
+     "ends_on_record_boundary": false
+    },
+    "fields": [
+     "bff_contained_ngram_count_before_dedupe",
+     "fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train_prob",
+     "language_id_whole_page_fasttext",
+     "metadata",
+     "previous_word_count",
+     "text",
+     "url",
+     "warcinfo"
+    ],
+    "sample": [
+     {
+      "bff_contained_ngram_count_before_dedupe": 381,
+      "language_id_whole_page_fasttext": "<dict len=1>",
+      "metadata": "<dict len=12>",
+      "previous_word_count": 975,
+      "text": "Fantasy Football 247\n\n29 Jul 2018 23:24\n\nBack to list of posts\n\nB2kKGrHqEOKjYEuc7bWo4BLtht9Y_3-vi.jpg Saturdays in the fall, game days, make Beaver Stadium the 4th biggest city in Pennsylvania. With a…",
+      "url": "http://aubreywalling39.wikidot.com/blog:90",
+      "warcinfo": "isPartOf: CC-MAIN-2022-49\r\npublisher: Common Crawl\r\ndescription: Wide crawl of the web for November/December 2022\r\noperator: Common Crawl Admin (info@commoncrawl.org)\r\nhostname: ip-10-67-67-199\r\nsoftw…",
+      "fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train_prob": 0.037255048751831055
+     },
+     {
+      "bff_contained_ngram_count_before_dedupe": 0,
+      "language_id_whole_page_fasttext": "<dict len=1>",
+      "metadata": "<dict len=12>",
+      "previous_word_count": 696,
+      "text": "﻿ Charity's Place: Your Costume Drama Resource\n\nThe Knick, Season One (2014)    \n\n\nOne of the more interesting costume drama series of recent years, The Knick revolves around events at the turn of the…",
+      "url": "http://charitysplace.com/review/theknickseasonone.htm",
+      "warcinfo": "isPartOf: CC-MAIN-2022-49\r\npublisher: Common Crawl\r\ndescription: Wide crawl of the web for November/December 2022\r\noperator: Common Crawl Admin (info@commoncrawl.org)\r\nhostname: ip-10-67-67-199\r\nsoftw…",
+      "fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train_prob": 0.06941580772399902
+     }
+    ]
+   },
+   "knowledge_longform": {
+    "object": "project_gutenberg-dolma-0014.json.gz",
+    "family": "json_gz",
+    "status": "SUPERSEDED_SCHEMA_EVIDENCE",
+    "declared_bytes": 362929669,
+    "transferred_bytes": 2097152,
+    "whole_object": false,
+    "identity": {
+     "url": "https://huggingface.co/datasets/common-pile/project_gutenberg_filtered/resolve/3cdf6879c807f4e4e063f2ceb23bc268d8c29ab7/project_gutenberg-dolma-0014.json.gz",
+     "status": 206,
+     "requested_range": "0-2097151",
+     "content_range": "bytes 0-2097151/362929669",
+     "total_object_bytes": 362929669,
+     "last_modified": null,
+     "etag": "\"2b60e473aec4b7b4244a4c18e117f368eb1d81e4fc315b4ecd9e51f4517b7f0f\"",
+     "bytes_received": 2097152,
+     "sha256": "c544c60ee58c9242a98f0be567754eaf327ba372a2deff5d9f161695b48bbf9c",
+     "aborted_early": false,
+     "content_length_header": 2097152
+    },
+    "decode": {
+     "family": "json_gz",
+     "prefix_bytes": 2097152,
+     "decompressed_bytes": 5731514,
+     "complete_records": 10,
+     "trailing_partial_bytes": 297364,
+     "ends_on_record_boundary": false
+    },
+    "fields": [
+     "added",
+     "id",
+     "metadata",
+     "source",
+     "text"
+    ],
+    "sample": [
+     {
+      "added": "2024-05-14T13:49:33.129509",
+      "id": "7281",
+      "metadata": "<dict len=5>",
+      "source": "project gutenberg",
+      "text": "Produced by John Edward Heaton\n\n\n\n\n\n\nTOM CRINGLE'S LOG\n\nBy Michael Scott\n\n(1789--1835)\n\n\n\n\nCHAPTER I.--The Launching of the Log.\n\n\nDazzled by the glories of Trafalgar, I, Thomas Cringle, one fine morn…"
+     },
+     {
+      "added": "2024-05-14T13:49:33.281885",
+      "id": "72811",
+      "metadata": "<dict len=5>",
+      "source": "project gutenberg",
+      "text": "Transcriber’s Note\n  Italic text displayed as: _italic_\n\n\n\n\n  A Winter in Retirement\n\n  Or\n\n  Scattered Leaves\n\n  By\n\n  Hannah Blaney Washburn\n\n  [Illustration: Decoration]\n\n  Frank Allaben Genealogic…"
+     }
+    ],
+    "superseded": {
+     "reason": "WRONG_READER_FAMILY",
+     "old_reader": "json_gz",
+     "new_reader": "jsonl_gz",
+     "superseded_by": "batch_7.results.knowledge_longform",
+     "note": "The bytes and the decoded fields were right. The family name was not, and the error only surfaced in the first real stage run: decode_prefix treated json_gz as line-delimited while the production reader parsed it as one whole JSON document, so the evidence agreed with the contract's family string while the two halves of the pipeline disagreed about what that string meant. json_gz is no longer a prefix-decodable family, because a prefix of a single JSON document decodes to nothing."
+    }
+   },
+   "thai_wangchanlion_web": {
+    "object": "chunk_5.jsonl",
+    "family": "jsonl",
+    "status": "SCHEMA_EVIDENCE_READY",
+    "declared_bytes": 26923729643,
+    "transferred_bytes": 2097152,
+    "whole_object": false,
+    "identity": {
+     "url": "https://huggingface.co/datasets/aisingapore/WangchanLION-Web/resolve/db9f1f5914b3c84c8428942334b99099a4f685d5/chunk_5.jsonl",
+     "status": 206,
+     "requested_range": "0-2097151",
+     "content_range": "bytes 0-2097151/26923729643",
+     "total_object_bytes": 26923729643,
+     "last_modified": null,
+     "etag": "\"6f97d1a914f7a278f0a9f767cb2679e80ac8a6398d0e6327a49a3e0ce7fa37fc\"",
+     "bytes_received": 2097152,
+     "sha256": "625117ebb9123ed6baf8cb2f32181f3f0bea594f3a23eda935adf736e841a19a",
+     "aborted_early": false,
+     "content_length_header": 2097152
+    },
+    "decode": {
+     "family": "jsonl",
+     "prefix_bytes": 2097152,
+     "decompressed_bytes": 2097152,
+     "complete_records": 227,
+     "trailing_partial_bytes": 6485,
+     "ends_on_record_boundary": false
+    },
+    "fields": [
+     "id",
+     "text"
+    ],
+    "sample": [
+     {
+      "text": "================================================== -->\nกองกลางคาดนักเตะอย่างกาสเกโร่, บัวเต็ง, มานู, เปโดร เลออน และพาเรโฆ เพลย์เมคเกอร์ จะได้ลงตัวจริง กองหน้าเป็นมิกู จากการที่โรแบร์โต้ โซลดาโด้ ตัวห…",
+      "id": 26763908
+     },
+     {
+      "text": "กรมพัฒนาฝีมือแรงงาน - ปตท. ร่วมพัฒนาฝีมือแรงงานช่างซ่อมรถยนต์ไทย สร้างอาชีพ พร้อมเพิ่มความปลอดภัยแก่ผู้ใช้รถใช้ถนน\nหม่อมหลวงปุณฑริก สมิติ ปลัดกระทรวงแรงงาน เปิดเผยภายหลังเป็นประธานในพิธีลงนามบันทึกข้อ…",
+      "id": 26763909
+     }
+    ]
+   },
+   "_abort_probe": {
+    "allocation": "thai_wangchanlion_web",
+    "object": "chunk_5.jsonl",
+    "declared_bytes": 26923729643,
+    "bytes_read_before_abort": 1048576,
+    "object_bytes_offered": 26923729643,
+    "aborted_early": true,
+    "identity": {
+     "url": "https://huggingface.co/datasets/aisingapore/WangchanLION-Web/resolve/db9f1f5914b3c84c8428942334b99099a4f685d5/chunk_5.jsonl",
+     "status": 200,
+     "requested_range": "(none)",
+     "content_range": null,
+     "total_object_bytes": 26923729643,
+     "last_modified": null,
+     "etag": "\"6f97d1a914f7a278f0a9f767cb2679e80ac8a6398d0e6327a49a3e0ce7fa37fc\"",
+     "bytes_received": 1048576,
+     "sha256": "7a91e1986338ef9560682c66ca65124e062b4f5ba14030e736bb588f9c54a30b",
+     "aborted_early": true,
+     "content_length_header": 26923729643
+    }
+   }
+  }
+ },
+ "batch_4": {
+  "status": "COMPLETE",
+  "ceiling_bytes": 4194304,
+  "transferred_bytes": 3145728,
+  "requests": 2,
+  "results": {
+   "thai_hplt3": {
+    "object": "https://data.hplt-project.org/three/sorted/tha_Thai/10_1.jsonl.zst",
+    "family": "jsonl_zst",
+    "status": "SCHEMA_EVIDENCE_READY",
+    "declared_bytes": 185128088,
+    "transferred_bytes": 3145728,
+    "prefix_scoped_identity": {
+     "kind": "PREFIX_SCOPED_CRYPTOGRAPHIC_IDENTITY",
+     "guarantees": "exact bytes consumed by this bounded acquisition",
+     "does_not_guarantee": [
+      "identity of the unfetched suffix",
+      "identity of the entire 88.3 GB shard"
+     ],
+     "prefix_bytes": 2097152,
+     "prefix_sha256": "e7ad960fd5b08a0456022b4326a620d39ae67e4d3709cc54d55db6e5d5ad8b33",
+     "content_range": "bytes 0-2097151/185128088",
+     "total_object_bytes": 185128088,
+     "last_modified": "Fri, 08 Aug 2025 19:37:30 GMT",
+     "etag": "\"b08d498-63bdfb45cf280\"",
+     "etag_form": "size-mtime; not a content hash"
+    },
+    "decode_1mb": {
+     "family": "jsonl_zst",
+     "prefix_bytes": 1048576,
+     "decompressed_bytes": 11534336,
+     "complete_records": 58,
+     "trailing_partial_bytes": 45608,
+     "ends_on_record_boundary": false
+    },
+    "decode_2mb": {
+     "family": "jsonl_zst",
+     "prefix_bytes": 2097152,
+     "decompressed_bytes": 24641536,
+     "complete_records": 121,
+     "trailing_partial_bytes": 31263,
+     "ends_on_record_boundary": false
+    },
+    "prefix_equivalence_against_source": true,
+    "fields": [
+     "c",
+     "cluster_size",
+     "crawl_id",
+     "de",
+     "doc_scores",
+     "f",
+     "filter",
+     "html_lang",
+     "id",
+     "lang",
+     "o",
+     "pii",
+     "prob",
+     "rs",
+     "s",
+     "seg_langs",
+     "text",
+     "ts",
+     "u",
+     "web-register",
+     "xml"
+    ],
+    "sample": [
+     {
+      "f": "./segments/1512948599156.77/warc/CC-MAIN-20171217230057-20171218012057-00296.warc.gz",
+      "o": 451719017,
+      "s": 36618,
+      "rs": 275719,
+      "u": "http://www.thelovelyair.com/category/knowledge/",
+      "c": "text/html",
+      "ts": "2017-12-17T23:07:35Z",
+      "de": "utf-8",
+      "crawl_id": "CC-MAIN-2017-51",
+      "lang": "<list len=3>",
+      "prob": "<list len=3>",
+      "text": "Knowledge\n-\nลูกเข้าอนุบาลแล้ว จะเรียนทันหรือเปล่า จะเข้ากับเพื่อนได้ไหมนะ? คุณพ่อคุณแม่มือใหม่ที่ไม่เคยมีลูกมาก่อน อาจไม่แน่ใจว่าในตอนนี้ลูกเรามีพัฒนาการเท่าเด็กคนอื่นไหม จะเติบโตช้ากว่าเด็กคนอื่นหรือ…",
+      "xml": "<doc fingerprint=\"ea3367bbf2f8be62\">\n  <main>\n    <head rend=\"h2\">Knowledge</head>\n    <list rend=\"ul\">\n      <item> ลูกเข้าอนุบาลแล้ว จะเรียนทันหรือเปล่า จะเข้ากับเพื่อนได้ไหมนะ? คุณพ่อคุณแม่มือใหม่ท…",
+      "html_lang": "<list len=1>",
+      "cluster_size": 1,
+      "seg_langs": "<list len=25>",
+      "id": "faf80dedea65f4536843140295979f85",
+      "filter": "keep",
+      "pii": "<list len=0>",
+      "doc_scores": "<list len=10>",
+      "web-register": "<dict len=25>"
+     },
+     {
+      "f": "./segments/1512948599156.77/warc/CC-MAIN-20171217230057-20171218012057-00209.warc.gz",
+      "o": 359224377,
+      "s": 24781,
+      "rs": 148194,
+      "u": "http://www.gtrmaxx.com/%E0%B8%97%E0%B8%94%E0%B8%AA%E0%B8%AD%E0%B8%9A%E0%B8%A1%E0%B8%B2%E0%B8%AA%E0%B8%94%E0%B9%89%E0%B8%B23-%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88-%E0%B8%81%E0%B8%B1%E0%B8%9A%E0%B9%80%E0…",
+      "c": "text/html",
+      "ts": "2017-12-17T23:11:23Z",
+      "de": "utf-8",
+      "crawl_id": "CC-MAIN-2017-51",
+      "lang": "<list len=3>",
+      "prob": "<list len=3>",
+      "text": "มาสด้า3 ใหม่ ! สุดยอดกับเทคโนโลยีการขับขี่ G-VECTORING CONTROL\nและ i-ACTIVSENSE ที่คุณหรือใครๆ ก็ขับได้ง่ายและปลอดภัยมากขึ้น\nนับว่าเป็นการทดสอบรถยนต์ที่ทางทีมงานได้ลุยกันตั้งแต่ต้นปีเลยทีเดียวกับเจ้าม…",
+      "xml": "<doc fingerprint=\"80219f4c72ed6e1e\">\n  <main>\n    <head rend=\"h2\">\n      <hi rend=\"#b\">มาสด้า3 ใหม่ ! สุดยอดกับเทคโนโลยีการขับขี่ G-VECTORING CONTROL<lb/> และ i-ACTIVSENSE ที่คุณหรือใครๆ ก็ขับได้ง่ายแ…",
+      "html_lang": "<list len=1>",
+      "cluster_size": 2,
+      "seg_langs": "<list len=29>",
+      "id": "b450d1661cc0c80a04a9ce8b8fa5e94f",
+      "filter": "keep",
+      "pii": "<list len=0>",
+      "doc_scores": "<list len=10>",
+      "web-register": "<dict len=25>"
+     }
+    ]
+   }
+  }
+ },
+ "batch_5": {
+  "status": "COMPLETE",
+  "ceiling_bytes": 524288,
+  "transferred_bytes": 262144,
+  "requests": 1,
+  "results": {
+   "knowledge_pes2o": {
+    "object": "data/v3/valid-0002-of-0060.zst",
+    "family": "jsonl_zst",
+    "status": "SCHEMA_EVIDENCE_READY",
+    "declared_bytes": 5499328,
+    "transferred_bytes": 262144,
+    "whole_object": false,
+    "identity": {
+     "url": "https://huggingface.co/datasets/allenai/peS2o/resolve/636a503e44a3ca1b58e01fb61eab0825cd574de0/data/v3/valid-0002-of-0060.zst",
+     "status": 206,
+     "requested_range": "0-262143",
+     "content_range": "bytes 0-262143/5499328",
+     "total_object_bytes": 5499328,
+     "last_modified": null,
+     "etag": "\"227dc996793a26d54c5f11bdbfa73254032feb6d0789af4533ced08cadc1c103\"",
+     "bytes_received": 262144,
+     "sha256": "183504085f5edda35f1628af9a0eefe604195a20dfc08c3cc85e6d1c7cea0612",
+     "aborted_early": false,
+     "content_length_header": 262144
+    },
+    "decode": {
+     "family": "jsonl_zst",
+     "prefix_bytes": 262144,
+     "decompressed_bytes": 1315910,
+     "complete_records": 367,
+     "trailing_partial_bytes": 2312,
+     "ends_on_record_boundary": false
+    },
+    "fields": [
+     "added",
+     "created",
+     "id",
+     "metadata",
+     "source",
+     "text",
+     "version"
+    ],
+    "sample": [
+     {
+      "id": "271845861",
+      "source": "pes2o/s2ag",
+      "version": "v3-fos-license",
+      "added": "2024-08-12T15:03:18.534Z",
+      "created": "2024-08-10T00:00:00.000",
+      "text": "Determinants and value of corporate social responsibility management: Empirical evidence from the insurance industry\n\nThe aim of this paper is to empirically study corporate social responsibility mana…",
+      "metadata": "<dict len=8>"
+     },
+     {
+      "id": "271887164",
+      "source": "pes2o/s2ag",
+      "version": "v3-fos-license",
+      "added": "2024-08-18T15:02:49.735Z",
+      "created": "2024-08-16T00:00:00.000",
+      "text": "Characterization of energy loss in jet mechanism of a Pelton turbine\n\nPelton turbines are becoming widely used in hydropower generation. However, the internal flow mechanism and energy loss characteri…",
+      "metadata": "<dict len=8>"
+     }
+    ]
+   }
+  }
+ },
+ "batch_6": {
+  "status": "COMPLETE",
+  "ceiling_bytes": 7884193,
+  "transferred_bytes": 7884193,
+  "requests": 2,
+  "results": {
+   "thai_fineweb2_candidate": {
+    "object": "data/tha_Thai/train/000_00000.parquet",
+    "status": "SCHEMA_EVIDENCE_READY",
+    "transferred_bytes": 7884193,
+    "object_bytes": 4839852338,
+    "metadata_length": 7884177,
+    "identity": {
+     "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/tha_Thai/train/000_00000.parquet",
+     "status": 206,
+     "requested_range": "4831968153-4839852337",
+     "content_range": "bytes 4831968153-4839852337/4839852338",
+     "total_object_bytes": 4839852338,
+     "last_modified": null,
+     "etag": "\"269cdea1dd4956b0fd5e669506ef97b7ad6c7a40fba0238e7ffa8108aca64696\"",
+     "bytes_received": 7884185,
+     "sha256": "4783e5636db9e71f8e77db7b1c518ca01ad409fe5babe5e3848d140fd4d6a563",
+     "aborted_early": false,
+     "content_length_header": 7884185
+    },
+    "schema": {
+     "columns": [
+      {
+       "name": "text",
+       "type": "string",
+       "nullable": true
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "nullable": true
+      },
+      {
+       "name": "dump",
+       "type": "string",
+       "nullable": true
+      },
+      {
+       "name": "url",
+       "type": "string",
+       "nullable": true
+      },
+      {
+       "name": "date",
+       "type": "string",
+       "nullable": true
+      },
+      {
+       "name": "file_path",
+       "type": "string",
+       "nullable": true
+      },
+      {
+       "name": "language",
+       "type": "string",
+       "nullable": true
+      },
+      {
+       "name": "language_score",
+       "type": "double",
+       "nullable": true
+      },
+      {
+       "name": "language_script",
+       "type": "string",
+       "nullable": true
+      },
+      {
+       "name": "minhash_cluster_size",
+       "type": "int64",
+       "nullable": true
+      },
+      {
+       "name": "top_langs",
+       "type": "string",
+       "nullable": true
+      }
+     ],
+     "num_columns": 11,
+     "num_rows": 2363000,
+     "num_row_groups": 2363,
+     "created_by": "parquet-cpp-arrow version 18.0.0-SNAPSHOT",
+     "key_value_metadata": {
+      "ARROW:schema": "/////2gCAAAQAAAAAAAKAAwABgAFAAgACgAAAAABBAAMAAAACAAIAAAABAAIAAAABAAAAAsAAAAMAgAA1AEAAKgBAACAAQAAVAEAACQBAAD0AAAAtAAAAIAAAAA0AAAABAAAADD+//8AAAEFEAAAABwAAAAEAAAAAAAAAAkAAAB0b3BfbGFuZ3MAAAAk/v//XP7//wAAAQIQAAAAMAAAAAQAAAAAAAAAFAAAAG1pbmhhc2hfY2x1c3Rlcl9zaXplAAAAAAgADAAIAAcACAAAAAAAAAFAAAAApP7//wAAAQUQAAAAIAAAAAQAAAAAAAAADwAAAGxhbmd1YWdlX3NjcmlwdACc/v//1P7//wAAAQMQAAAAKAAAAAQAAAAAAAAADgAAAGxhbmd1YWdlX3Njb3JlAAAAAAYACAAGAAYAAAAAAAIAEP///wAAAQUQAAAAHAAAAAQAAAAAAAAACAAAAGxhbmd1YWdlAAAAAAT///88////AAABBRAAAAAcAAAABAAAAAAAAAAJAAAAZmlsZV9wYXRoAAAAMP///2j///8AAAEFEAAAABgAAAAEAAAAAAAAAAQAAABkYXRlAAAAAFj///+Q////AAABBRAAAAAUAAAABAAAAAAAAAADAAAAdXJsAHz///+0////AAABBRAAAAAYAAAABAAAAAAAAAAEAAAAZHVtcAAAAACk////3P///wAAAQUQAAAAFAAAAAQAAAAAAAAAAgAAAGlkAADI////EAAUAAgABgAHAAwAAAAQABAAAAAAAAEFEAAAABwAAAAEAAAAAAAAAAQAAAB0ZXh0AAAAAAQABAAEAAAA"
+     }
+    }
+   }
+  }
+ },
+ "batch_7": {
+  "status": "COMPLETE",
+  "ceiling_bytes": 1048576,
+  "transferred_bytes": 1048576,
+  "requests": 1,
+  "results": {
+   "knowledge_longform": {
+    "object": "project_gutenberg-dolma-0014.json.gz",
+    "family": "jsonl_gz",
+    "status": "SCHEMA_EVIDENCE_READY",
+    "declared_bytes": 362929669,
+    "transferred_bytes": 1048576,
+    "whole_object": false,
+    "identity": {
+     "url": "https://huggingface.co/datasets/common-pile/project_gutenberg_filtered/resolve/3cdf6879c807f4e4e063f2ceb23bc268d8c29ab7/project_gutenberg-dolma-0014.json.gz",
+     "status": 206,
+     "requested_range": "0-1048575",
+     "content_range": "bytes 0-1048575/362929669",
+     "total_object_bytes": 362929669,
+     "last_modified": null,
+     "etag": "\"2b60e473aec4b7b4244a4c18e117f368eb1d81e4fc315b4ecd9e51f4517b7f0f\"",
+     "bytes_received": 1048576,
+     "sha256": "78f51b6d230c1e9233f38ee201e702fccfe5bbed3ee10f5843edf4c44dcc92b9",
+     "aborted_early": false,
+     "content_length_header": 1048576
+    },
+    "decode": {
+     "family": "jsonl_gz",
+     "prefix_bytes": 1048576,
+     "decompressed_bytes": 2747560,
+     "complete_records": 4,
+     "trailing_partial_bytes": 116696,
+     "ends_on_record_boundary": false
+    },
+    "fields": [
+     "added",
+     "id",
+     "metadata",
+     "source",
+     "text"
+    ],
+    "sample": [
+     {
+      "added": "2024-05-14T13:49:33.129509",
+      "id": "7281",
+      "metadata": "<dict len=5>",
+      "source": "project gutenberg",
+      "text": "Produced by John Edward Heaton\n\n\n\n\n\n\nTOM CRINGLE'S LOG\n\nBy Michael Scott\n\n(1789--1835)\n\n\n\n\nCHAPTER I.--The Launching of the Log.\n\n\nDazzled by the glories of Trafalgar, I, Thomas Cringle, one fine morn…"
+     },
+     {
+      "added": "2024-05-14T13:49:33.281885",
+      "id": "72811",
+      "metadata": "<dict len=5>",
+      "source": "project gutenberg",
+      "text": "Transcriber’s Note\n  Italic text displayed as: _italic_\n\n\n\n\n  A Winter in Retirement\n\n  Or\n\n  Scattered Leaves\n\n  By\n\n  Hannah Blaney Washburn\n\n  [Illustration: Decoration]\n\n  Frank Allaben Genealogic…"
+     }
+    ]
+   }
+  }
+ }
+}

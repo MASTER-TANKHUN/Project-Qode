@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pqode.local/schemas/pqr-training-record-1.0.json",
+  "title": "PQode execution-grounded PQR training record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "artifact_id",
+    "problem_id",
+    "source",
+    "artifact_meta",
+    "selfcheck_declared",
+    "selfcheck_computed",
+    "calibration",
+    "execution",
+    "segments",
+    "loss_mask_semantics",
+    "text"
+  ],
+  "properties": {
+    "schema_version": {"const": "pqode.egcp.training_record/1.0"},
+    "record_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "artifact_id": {"type": "string", "minLength": 1},
+    "problem_id": {"type": "string", "minLength": 1},
+    "problem_family_id": {"type": ["string", "null"]},
+    "source": {
+      "type": "object",
+      "required": ["file_sha256", "artifact_sha256", "source_ordinal", "contract_sha256"],
+      "properties": {
+        "file_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "source_ordinal": {"type": "integer", "minimum": 0},
+        "contract_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "artifact_meta": {
+      "type": "object",
+      "required": ["execution_grounded", "loss_policy"],
+      "properties": {
+        "execution_grounded": {"const": true},
+        "loss_policy": {
+          "type": "object",
+          "required": ["trainable", "masked", "reason"]
+        }
+      }
+    },
+    "selfcheck_declared": {"type": "object"},
+    "selfcheck_computed": {
+      "type": "object",
+      "required": ["execution_verified", "feedback_accepted", "admission_accepted"],
+      "properties": {
+        "execution_verified": {"const": true},
+        "feedback_accepted": {"const": true},
+        "admission_accepted": {"const": true}
+      }
+    },
+    "calibration": {
+      "type": "object",
+      "required": ["declared_verdict", "declared_confidence", "harness_verdict", "agreement"]
+    },
+    "execution": {
+      "type": "object",
+      "required": ["executor_version", "oracle_version", "sandbox_strength", "case_manifest_sha256", "feedback", "admission"],
+      "properties": {
+        "feedback": {
+          "type": "object",
+          "required": ["verdict", "cases_total", "cases_passed"],
+          "properties": {"verdict": {"const": "ACCEPTED"}}
+        },
+        "admission": {
+          "type": "object",
+          "required": ["verdict", "cases_total", "cases_passed"],
+          "properties": {"verdict": {"const": "ACCEPTED"}}
+        }
+      }
+    },
+    "segments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tag", "speaker", "trainable", "text", "char_start", "char_end"],
+        "properties": {
+          "tag": {"type": "string"},
+          "speaker": {"enum": ["model", "environment"]},
+          "trainable": {"type": "boolean"},
+          "text": {"type": "string"},
+          "char_start": {"type": "integer", "minimum": 0},
+          "char_end": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "loss_mask_semantics": {"type": "string"},
+    "text": {"type": "string", "minLength": 1}
+  }
+}

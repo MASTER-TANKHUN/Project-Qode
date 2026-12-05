@@ -1,0 +1,144 @@
+# PQode M2 canonical checkpoint policy
+#
+# Separates the IMPLEMENTATION DEFAULT (what train/trainer.py uses when nobody
+# says otherwise) from the CANONICAL CADENCE (what an M2 run of a given rung
+# should actually use). They are not the same thing, and conflating them was the
+# review finding this file exists to fix: 1000 steps is ~9 minutes at 40M but
+# grows with step duration across the ladder, so a step-only rule lets the
+# crash-loss window quietly become half an hour at 676M.
+#
+# The rule is OR, not AND:
+#
+#     checkpoint when   steps_since_save >= interval_steps
+#                  OR   wall_seconds_since_save >= interval_seconds
+#
+# Step count keeps the cadence legible against the training curve; the
+# wall-clock ceiling bounds what a crash costs in the unit that matters, and
+# does so identically at every rung.
+
+spec_version: CheckpointPolicyV1
+
+implementation_default:
+  interval_steps: 1000
+  interval_seconds: 900        # 15 min ceiling, rung-independent
+  keep_last: 3
+  keep_every_n_steps: null
+  verify_on_write: true
+  checkpoint_on_interrupt: true
+
+# ---------------------------------------------------------------------------
+# Canonical per-rung cadence.
+#
+# step_seconds are MEASURED for 40M and 100M (results/m2_training_profile.json,
+# best usable configuration on the RTX 4070). 360M and 676M are PROJECTED from
+# the FLOPs ratio at their native context and are not yet profiled -- they must
+# be re-measured before a real run, and this file must be updated when they are.
+# ---------------------------------------------------------------------------
+rungs:
+
+  "40M":
+    step_seconds: 0.37             # MEASURED: 16,384 tok/step at 44,290 tok/s
+    step_seconds_status: MEASURED
+    interval_steps: 1000
+    interval_seconds: 900
+    crash_loss_window_minutes: 6.2  # min(1000 steps, 15 min)
+    checkpoint_bytes: 377602560     # 0.35 GiB
+    keep_last: 3
+
+  "100M":
+    step_seconds: 0.80             # MEASURED: 16,384 tok/step at 20,526 tok/s
+    step_seconds_status: MEASURED
+    interval_steps: 1000
+    interval_seconds: 900
+    crash_loss_window_minutes: 13.3
+    checkpoint_bytes: 1077665280    # 1.00 GiB
+    keep_last: 3
+
+  "360M":
+    step_seconds: null
+    step_seconds_status: NOT_PROFILED
+    interval_steps: 500
+    interval_seconds: 900
+    crash_loss_window_minutes: 15.0  # the wall-clock ceiling governs here
+    checkpoint_bytes: 3876139008     # 3.61 GiB
+    keep_last: 2
+    note: >
+      interval_steps halved because a 360M step at 8K context is expected to be
+      several times a 100M step at 4K; the seconds ceiling is what actually
+      bounds the window until the rung is profiled.
+
+  "676M":
+    step_seconds: null
+    step_seconds_status: NOT_PROFILED
+    interval_steps: 250
+    interval_seconds: 900
+    crash_loss_window_minutes: 15.0
+    checkpoint_bytes: 7110343680     # 6.62 GiB
+    keep_last: 2
+    note: >
+      Not yet profiled, and not yet known to fit: at 100M/mb=4 this card is
+      already TIGHT at 4K. A 676M run needs a VRAM plan (§9A.6) before a cadence
+      plan means anything.
+
+  "p138m":
+    step_seconds: null
+    step_seconds_status: NOT_PROFILED
+    interval_steps: 500
+    interval_seconds: 1800           # Colab: checkpoints go to Google Drive
+    crash_loss_window_minutes: 30.0
+    checkpoint_bytes: 1812347904     # 1.69 GiB at the ladder's 32,768 vocab
+    keep_last: 2
+    note: >
+      Trained on QTok-16k, where the same formula gives 1,661,352,960 bytes
+      (1.55 GiB). Runs on Colab A100 time; the run directory lives on Google
+      Drive so a reclaimed VM loses at most one interval.
+
+# ---------------------------------------------------------------------------
+# Storage.
+#
+# checkpoint_bytes above = params * 12:
+#     model.pt      params * 4   fp32 weights
+#     optimizer.pt  params * 8   two fp32 Adam moments
+#     everything else is metadata, well under 1 MB
+#
+# Derived from the ACTUAL (GQA) parameter count, not the MHA accounting
+# convention the ladder quotes against §7 -- using the MHA figure overstates
+# 676M by ~14%. Verified against a real 40M checkpoint: predicted 120.04 MB /
+# 240.07 MB, measured 120.07 MB / 240.16 MB (0.03%).
+# tests/test_m2_checkpoint_gate.py asserts the formula against a live save.
+# ---------------------------------------------------------------------------
+storage:
+  formula: params_actual * 12 bytes
+  classes:
+    rolling:
+      purpose: crash recovery; a crash costs minutes, not hours
+      keep_last: 2-3
+      pruned: automatically, only after a newer checkpoint is verified+promoted
+    milestone:
+      purpose: reproducibility of a reported result
+      retention: permanent until deliberately pruned
+      configure_with: keep_every_n_steps
+    best:
+      purpose: metric winners for downstream selection
+      retention: keep selected; not automated yet
+    emergency:
+      purpose: interrupt / session-limit saves
+      retention: treated as rolling
+
+  # One 676M run, rolling only, at the default keep_last=3: ~19.9 GiB.
+  # With milestones every 10k steps over a 100k-step run: +66 GiB.
+  # Across 3 seeds and an experimental branch this reaches several hundred GiB,
+  # which is why keep_every_n_steps defaults to null rather than to a number.
+  warnings:
+    - Do not retain every 1000-step checkpoint permanently.
+    - Milestone retention is opt-in per run, not a default.
+    - Budget disk at 3x model size per checkpoint, not 1x.
+
+# ---------------------------------------------------------------------------
+# What this policy does NOT cover, recorded so it is not mistaken for complete.
+# ---------------------------------------------------------------------------
+not_covered:
+  - size-based or age-based retention (retention is count-based)
+  - multi-device / sharded optimizer state (single-device only per hardware.yaml)
+  - automatic promotion of "best" checkpoints by a validation metric
+  - offsite or redundant copies

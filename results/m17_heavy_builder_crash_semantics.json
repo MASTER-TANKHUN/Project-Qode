@@ -1,0 +1,131 @@
+{
+  "all_completed_runs_match_frozen_oracle": true,
+  "family": "CodeContests",
+  "frozen_sidecar_sha256": "303cf8fee72c717f61b054dcbcc6eb4758cb3ba1746cfcadbfaff4c1f15440fa",
+  "measurement": "m17_heavy_builder_crash_semantics_real_data",
+  "schema_version": "1.0",
+  "steps": [
+    {
+      "committed_units": 130,
+      "counts": {
+        "exact_hashes": 14771982,
+        "normalized_hashes": 28773656,
+        "records": 13610
+      },
+      "error": null,
+      "faults": {
+        "worker_crash_after_fsync": [
+          23
+        ],
+        "worker_crash_before_close": [
+          7
+        ],
+        "worker_crash_before_started": [
+          61
+        ]
+      },
+      "frozen_sidecar_match": true,
+      "identity_sha256": "81b2b56e8f782161dfc5624bd31d35d0e98188269a8d6aa908967b1a488b3a73",
+      "observability": {
+        "computed_units": 130,
+        "discarded_duplicate_results": 5,
+        "max_in_flight": 10,
+        "peak_completed_buffer": 2,
+        "peak_in_flight": 10,
+        "recomputed_after_worker_death": 8,
+        "recovery_budget": 268,
+        "resumed_units": 0,
+        "worker_seconds": 955.9602563004009,
+        "workers": 5
+      },
+      "out_of_order_commits": 69,
+      "phase_seconds": {
+        "bloom_population": 89.57031840016134,
+        "feature_extraction": 206.0538737999741,
+        "inventory": 20.53017869987525,
+        "known_positive_verification": 69.11821250012144,
+        "negative_verification": 0.8162996000610292,
+        "serialization": 2.9913457001093775,
+        "total": 389.2374666999094
+      },
+      "seconds": 389.31258419994265,
+      "sidecar_sha256": "303cf8fee72c717f61b054dcbcc6eb4758cb3ba1746cfcadbfaff4c1f15440fa",
+      "step": "A-worker-crashes",
+      "verification": {
+        "independent_negative_queries": 500000,
+        "known_positive_false_negatives": 0,
+        "known_positive_queries": 43545638,
+        "observed_false_positives": 0
+      },
+      "workers": 5
+    },
+    {
+      "committed_units": 4,
+      "error": "injected failure after artifact publication",
+      "faults": {
+        "fail_after_publication": [
+          4
+        ]
+      },
+      "seconds": 43.62978239986114,
+      "step": "B-crash-after-publication",
+      "workers": 3
+    },
+    {
+      "committed_units": 10,
+      "error": "injected failure after SQLite commit",
+      "faults": {
+        "fail_after_commit": [
+          9
+        ]
+      },
+      "seconds": 45.64649570011534,
+      "step": "B-crash-after-commit",
+      "workers": 2
+    },
+    {
+      "committed_units": 130,
+      "counts": {
+        "exact_hashes": 14771982,
+        "normalized_hashes": 28773656,
+        "records": 13610
+      },
+      "error": null,
+      "faults": {},
+      "frozen_sidecar_match": true,
+      "identity_sha256": "81b2b56e8f782161dfc5624bd31d35d0e98188269a8d6aa908967b1a488b3a73",
+      "observability": {
+        "computed_units": 130,
+        "discarded_duplicate_results": 0,
+        "max_in_flight": 10,
+        "peak_completed_buffer": 2,
+        "peak_in_flight": 10,
+        "recomputed_after_worker_death": 0,
+        "recovery_budget": 268,
+        "resumed_units": 0,
+        "worker_seconds": 968.0057542007416,
+        "workers": 5
+      },
+      "out_of_order_commits": 71,
+      "phase_seconds": {
+        "bloom_population": 93.52478310000151,
+        "feature_extraction": 197.5021200000774,
+        "inventory": 1.8743118001148105,
+        "known_positive_verification": 68.99577359994873,
+        "negative_verification": 0.8026215999852866,
+        "serialization": 2.8165818001143634,
+        "total": 365.5747605001088
+      },
+      "seconds": 365.6443689998705,
+      "sidecar_sha256": "303cf8fee72c717f61b054dcbcc6eb4758cb3ba1746cfcadbfaff4c1f15440fa",
+      "step": "B-resume-wider",
+      "verification": {
+        "independent_negative_queries": 500000,
+        "known_positive_false_negatives": 0,
+        "known_positive_queries": 43545638,
+        "observed_false_positives": 0
+      },
+      "workers": 5
+    }
+  ]
+}

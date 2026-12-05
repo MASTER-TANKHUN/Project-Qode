@@ -1,0 +1,28 @@
+{
+  "allocation_id": "repair_swe_gym",
+  "artifact": {
+    "artifact": "data/train-00000-of-00001.parquet",
+    "expected_size_bytes": 43644473,
+    "individual_artifact_limit_bytes": 536870912,
+    "purpose": "bounded exact-revision SWE-Gym restricted-field safe-yield measurement",
+    "repository": "SWE-Gym/SWE-Gym",
+    "revision": "bb94ed9e39bbeb96a7fcbfb533b80f25a7fd59cb",
+    "sha256": "60569cea74bb281f7a5579467436a2bc1932c6e0c5f2f7fa0d084392abd9ad97",
+    "status": "DOWNLOADED_SHA256_VERIFIED",
+    "task_payload_limit_bytes": 2147483648
+  },
+  "evidence_path": "D:\\PQode\\M17Pilot\\raw_cache\\external_closure_evidence\\swe_gym_safe_yield\\acquisition-manifest.json",
+  "evidence_sha256": "f60484db74c5016b54ad8a84c812b44b29b5c4f55b02d9455e5ead72d45905ca",
+  "locator": "https://huggingface.co/datasets/SWE-Gym/SWE-Gym/tree/bb94ed9e39bbeb96a7fcbfb533b80f25a7fd59cb",
+  "manifest_kind": "verified_local_artifact",
+  "metadata_only": true,
+  "payload_expected_sha256": "60569cea74bb281f7a5579467436a2bc1932c6e0c5f2f7fa0d084392abd9ad97",
+  "payload_expected_size": 43644473,
+  "payload_path": "D:\\PQode\\M17Pilot\\raw_cache\\external_closure_evidence\\swe_gym_safe_yield\\payload\\data\\train-00000-of-00001.parquet",
+  "schema_version": "1.0",
+  "selection": {
+    "target_raw_bytes": 100000000
+  },
+  "source_dataset": "swe_gym_training_partition",
+  "source_revision": "bb94ed9e39bbeb96a7fcbfb533b80f25a7fd59cb"
+}

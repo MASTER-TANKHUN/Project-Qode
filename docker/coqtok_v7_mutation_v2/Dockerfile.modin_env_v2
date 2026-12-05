@@ -1,0 +1,20 @@
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+
+# Frozen Modin's test bootstrap imports the AWS and notebook stacks before test
+# selection.  Pin the smallest compatible closure instead of enabling network
+# or skipping its conftest.
+RUN python -m pip install --no-cache-dir --disable-pip-version-check \
+    --force-reinstall \
+    numpy==1.26.4 \
+    boto3==1.43.56 \
+    botocore==1.43.56 \
+    moto==5.0.5 \
+    nbformat==5.10.4 \
+    pytest-benchmark==4.0.0
+
+COPY --chmod=0555 strict_phase_runner.py /opt/pqode_strict_phase_runner.py
+
+LABEL org.pqode.environment.closure="modin-test-bootstrap-numpy1-v4"
+
+ENTRYPOINT ["python", "/opt/pqode_strict_phase_runner.py"]

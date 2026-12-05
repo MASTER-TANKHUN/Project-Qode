@@ -1,0 +1,153 @@
+# PQode M2 corpus mixture v1 — target token shares for the packed training set.
+#
+# The shares are a *sampling distribution over the deduplicated stream*, not a
+# statement about how many raw bytes were downloaded. dataset_lang.md is explicit
+# about this: "One Thai page duplicated across FineWeb2, Mangosteen and HPLT must
+# contribute approximately once, not three times."
+#
+# Provenance of the numbers:
+#   dataset_lang.md      QUALITY-FIRST recipe, 45% Thai / 55% English
+#   dataset_knowledge.md Recipe A, math 7% / code 5% / synthetic <=10%
+#   Gate-D partition V1  thai / english / code three-way split, already frozen
+#
+# Deviation from QUALITY-FIRST, stated rather than hidden: this is a Thai +
+# English + **code** model, and dataset_lang.md's 45:55 is a split of *prose*
+# only. Code takes 18% here, so the prose split is what should be compared:
+#   thai prose 35 / (35 + 38) = 48%   english prose 52%
+# which lands next to QUALITY-FIRST's 45:55 rather than drifting toward the
+# SCALE-FIRST 25:75.
+#
+# Two components of QUALITY-FIRST have no source and are recorded as missing
+# rather than silently reallocated:
+#   conversation / dialogue  10%  — Wangchan YouTube subset not acquired
+#   gov / legal / news       12%  — partially inside J02 (Royal Gazette et al.)
+
+version: 1
+name: PQODE_M2_MIX_V1
+sequence_length: 2048
+target_total_tokens: 8_000_000_000
+validation_fraction: 0.0025          # carved from train, never from lm_held
+seed: 20260822
+
+# Sources are named by acquisition job, or by role inside the frozen Gate-D pack.
+# `weight` is the share of target_total_tokens. `epochs_max` caps how many times
+# a source may be revisited when it is smaller than its share — dataset_
+# knowledge.md cites ~4 epochs as the experimental ceiling for reuse.
+components:
+
+  # ---- Thai --------------------------------------------------------------
+  - id: thai_web
+    source: J08
+    lang: th
+    domain: web
+    weight: 0.20
+    epochs_max: 1
+    note: WangchanLION-Web chunk_0. dataset_lang.md ranks this S-tier for Thai.
+
+  - id: thai_curated
+    source: J02
+    lang: th
+    domain: curated
+    weight: 0.08
+    epochs_max: 2
+    note: WangchanLION-Curated, NC/ND rows dropped at extraction.
+
+  - id: thai_wikipedia
+    source: GATE_D:thai
+    lang: th
+    domain: encyclopedic
+    weight: 0.07
+    epochs_max: 2
+    note: th.wikipedia 20260801, already stripped and frozen at 700,019,778 B.
+
+  # ---- English -----------------------------------------------------------
+  - id: english_web
+    source: J01
+    lang: en
+    domain: web
+    weight: 0.17
+    epochs_max: 1
+    note: FineWeb-Edu sample-10BT. The single largest gap being closed.
+
+  - id: english_wikipedia
+    source: J06
+    lang: en
+    domain: encyclopedic
+    weight: 0.05
+    epochs_max: 1
+
+  - id: english_academic
+    source: J04
+    lang: en
+    domain: academic
+    weight: 0.06
+    epochs_max: 1
+    note: peS2o v3.
+
+  - id: english_books
+    source: GATE_D:english
+    lang: en
+    domain: books
+    weight: 0.05
+    epochs_max: 2
+    note: Project Gutenberg. Was 100% of English; now 13% of it.
+
+  - id: english_synthetic
+    source: J05
+    lang: en
+    domain: synthetic
+    weight: 0.05
+    epochs_max: 1
+    note: >
+      Cosmopedia non-web subsets only. dataset_knowledge.md caps synthetic at
+      ~10% for a first run and says sweep 10/20/30 later; 5% + reasoning 2%
+      keeps this run at 7%.
+
+  # ---- Quantitative ------------------------------------------------------
+  - id: math
+    source: J03
+    lang: en
+    domain: math
+    weight: 0.07
+    epochs_max: 1
+    note: FineMath-4+. Recipe A asks for 7%; on disk today there is 0%.
+
+  - id: reasoning
+    source: J07
+    lang: en
+    domain: reasoning
+    weight: 0.02
+    epochs_max: 1
+
+  # ---- Code --------------------------------------------------------------
+  - id: code_repos
+    source: GATE_D:code
+    lang: code
+    domain: code
+    weight: 0.15
+    epochs_max: 2
+    note: The frozen 56-repo selection.
+
+  - id: code_typescript
+    source: J09
+    lang: code
+    domain: code
+    weight: 0.03
+    epochs_max: 2
+    note: TypeScript/modern-web. Was literally 0% of the code corpus.
+
+# Components the recipe calls for and this build does NOT have. Listed so the
+# mixture cannot be read as complete.
+missing:
+  - component: conversation_dialogue
+    recipe_share: 0.10
+    reason: Wangchan YouTube subset not acquired; subtitle rights unresolved.
+  - component: thai_gov_legal_standalone
+    recipe_share: 0.06
+    reason: partially present inside thai_curated, not separable by weight here.
+
+forbidden_roles:
+  - lm_held
+  - final_untouched
+  - calibration
+  - builder

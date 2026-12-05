@@ -1,0 +1,23 @@
+{
+  "schema_version": "m2-code-codenet-admission-policy-v1",
+  "policy_version": "m2-code-codenet-problem-holdout-gate-v1",
+  "status": "FROZEN",
+  "source_id": "code_project_codenet_source_manifest",
+  "dataset_license": "CDLA-Permissive-2.0",
+  "required_evidence": [
+    "exact_frozen_archive_sha256",
+    "exact_frozen_member_manifest_sha256",
+    "dataset-level license exception",
+    "problem_id holdout manifest frozen before any derived view",
+    "submission_hash_dedup",
+    "no_problem_cross_split",
+    "protected-evaluation exclusion active"
+  ],
+  "fail_closed": {
+    "missing_problem_holdout_manifest": "BLOCKED_PROTECTED_EVAL_HOLDOUT_UNRESOLVED",
+    "archive_hash_mismatch": "BLOCKED_RAW_INTEGRITY",
+    "member_manifest_hash_mismatch": "BLOCKED_RAW_INTEGRITY",
+    "license_evidence_missing": "BLOCKED_LICENSE"
+  },
+  "training_mixture_created": false
+}

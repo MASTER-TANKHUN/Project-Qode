@@ -1,0 +1,12 @@
+schema_version: "1.0"
+policy_id: CORRECTED_PROTECTED_EVAL_FAIL_CLOSED
+static_repository_denylist: [django, psf/requests, scikit-learn, matplotlib, sympy, pallets/flask, pytest, sphinx, pylint, astropy, xarray, seaborn]
+benchmark_repository_sets: [SWE-bench-Full, SWE-bench-Verified, SWE-bench-Multimodal, SWE-bench-Multilingual, SWE-Gym, SWE-bench-extra]
+dynamic_resolution: required_at_dry_run
+unresolved_action: abort_run
+package_deny_patterns: [leetcode*, human-eval*, mbpp*, swe-bench*, codecontests*, advent-of-code*]
+exercism:
+  status: CONDITIONAL
+  protected_slug_denylist: REQUIRED_AT_DRY_RUN
+  unresolved_action: drop_S20_and_record_budget_reallocation
+contamination_methods: [exact_sha256, normalized_hash, minhash_13gram, lcs]

@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pqode.local/schemas/corpus-record-2.0.0.json",
+  "title": "PQode unified language-knowledge-code corpus record",
+  "description": "Fields may be null when the source cannot supply them, but must never be guessed. One of content, text, or code must be present.",
+  "type": "object",
+  "required": [
+    "document_id",
+    "record_type",
+    "source_dataset",
+    "source_family",
+    "source_revision",
+    "dataset_license",
+    "content_license",
+    "commercial_allowed",
+    "redistribution_allowed",
+    "provenance_chain",
+    "synthetic",
+    "domain",
+    "subdomain",
+    "split",
+    "benchmark_overlap_flags",
+    "schema_version"
+  ],
+  "anyOf": [
+    {"required": ["content"], "properties": {"content": {"type": "string", "minLength": 1}}},
+    {"required": ["text"], "properties": {"text": {"type": "string", "minLength": 1}}},
+    {"required": ["code"], "properties": {"code": {"type": "string", "minLength": 1}}}
+  ],
+  "properties": {
+    "schema_version": {"const": "2.0.0"},
+    "document_id": {"type": "string", "minLength": 1},
+    "record_type": {
+      "enum": [
+        "natural_text", "knowledge_text", "academic", "math", "source_code",
+        "repository_pack", "test", "documentation", "config_build", "commit_diff",
+        "issue_pr_review", "repair", "algorithm", "execution_trace", "synthetic_text",
+        "synthetic_code", "structured_fact"
+      ]
+    },
+    "content": {"type": ["string", "null"]},
+    "text": {"type": ["string", "null"]},
+    "code": {"type": ["string", "null"]},
+    "content_format": {"type": ["string", "null"]},
+    "language": {"type": ["string", "null"], "description": "BCP-47 or ISO language tag; use mul for genuine mixed-language records."},
+    "language_probabilities": {
+      "type": "object",
+      "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}
+    },
+    "thai_script_ratio": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "latin_script_ratio": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "code_switch_score": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "programming_language": {"type": ["string", "null"]},
+    "repository_id": {"type": ["string", "null"]},
+    "file_path": {"type": ["string", "null"]},
+    "source_dataset": {"type": "string"},
+    "source_family": {"type": "string"},
+    "source_revision": {"type": "string"},
+    "source_url": {"type": ["string", "null"]},
+    "source_timestamp": {"type": ["string", "null"], "format": "date-time"},
+    "publication_timestamp": {"type": ["string", "null"], "format": "date-time"},
+    "content_license": {"type": ["string", "null"]},
+    "dataset_license": {"type": ["string", "null"]},
+    "commercial_allowed": {"type": ["boolean", "null"]},
+    "redistribution_allowed": {"type": ["boolean", "null"]},
+    "attribution": {"type": ["string", "null"]},
+    "attribution_required": {"type": ["boolean", "null"]},
+    "license_policy": {"enum": ["ALLOW", "ALLOW_WITH_ATTRIBUTION", "ALLOW_NO_REDISTRIBUTION", "QUARANTINE", "BLOCK", "MANIFEST_GOVERNED", "UNKNOWN"]},
+    "rights_policy": {"enum": ["UNKNOWN", "natural_or_knowledge", "source_file_code", "repository_change_code", "issue_pr_user_prose", "synthetic_derived_code", "execution_derived"]},
+    "license_detector_version": {"type": ["string", "null"]},
+    "license_confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "license_provenance": {"type": ["object", "null"], "additionalProperties": true},
+    "provenance_chain": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "synthetic": {"type": "boolean"},
+    "generator_model": {"type": ["string", "null"]},
+    "generator_revision": {"type": ["string", "null"]},
+    "generator_prompt_hash": {"type": ["string", "null"]},
+    "seed_document_ids": {"type": "array", "items": {"type": "string"}},
+    "verification": {"$ref": "#/$defs/verification"},
+    "quality_scores": {
+      "type": "object",
+      "additionalProperties": {"type": ["number", "boolean", "string", "null"]}
+    },
+    "content_hash": {"type": ["string", "null"]},
+    "normalized_hash": {"type": ["string", "null"]},
+    "minhash": {"type": ["array", "null"], "items": {"type": "integer"}},
+    "dedup_cluster": {"type": ["string", "null"]},
+    "dedup_relation": {"enum": ["canonical", "exact_duplicate", "normalized_duplicate", "identity_duplicate", "near_duplicate", "fork_duplicate", "translation_pair", "unknown", null]},
+    "benchmark_overlap_flags": {"type": "array", "items": {"$ref": "#/$defs/benchmarkFlag"}},
+    "domain": {"enum": ["language", "knowledge", "code", "specialized_synthetic"]},
+    "subdomain": {"type": "string"},
+    "split": {"enum": ["train", "validation", "holdout", "quarantine", "blocked", "unassigned", "measurement"]},
+    "rejected": {"type": "boolean", "description": "Explicit rejection state; split=unassigned means no split assignment, not blocked."},
+    "fim_eligibility": {"type": ["boolean", "null"]},
+    "fim_policy": {"enum": ["none", "psm", "spm", "candidate", null]},
+    "execution_metadata": {"$ref": "#/$defs/executionMetadata"},
+    "commit_metadata": {"$ref": "#/$defs/commitMetadata"},
+    "issue_pr_metadata": {"$ref": "#/$defs/issueMetadata"},
+    "test_metadata": {"$ref": "#/$defs/testMetadata"},
+    "repository_metadata": {"$ref": "#/$defs/repositoryMetadata"},
+    "identity_metadata": {"$ref": "#/$defs/identityMetadata"},
+    "ocr_metadata": {"type": ["object", "null"], "additionalProperties": true},
+    "machine_translation_score": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "pii_flags": {"type": "array", "items": {"type": "string"}},
+    "safety_flags": {"type": "array", "items": {"type": "string"}},
+    "sampling_weight": {"type": ["number", "null"], "minimum": 0},
+    "rejection_reason": {"type": ["string", "null"]},
+    "pipeline_revision": {"type": ["string", "null"]}
+  },
+  "$defs": {
+    "identityMetadata": {
+      "type": ["object", "null"],
+      "properties": {
+        "canonical_url": {"type": ["string", "null"]},
+        "wikimedia_page_id": {"type": ["string", "null"]},
+        "wikimedia_revision_id": {"type": ["string", "null"]},
+        "doi": {"type": ["string", "null"]},
+        "pmcid": {"type": ["string", "null"]},
+        "arxiv_id": {"type": ["string", "null"]},
+        "repository_id": {"type": ["string", "null"]},
+        "commit_id": {"type": ["string", "null"]},
+        "issue_id": {"type": ["string", "null"]},
+        "pull_request_id": {"type": ["string", "null"]},
+        "programming_problem_id": {"type": ["string", "null"]},
+        "upstream_document_id": {"type": ["string", "null"]},
+        "file_identity": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "verification": {
+      "type": ["object", "null"],
+      "properties": {
+        "method": {"type": ["string", "null"]},
+        "verifier": {"type": ["string", "null"]},
+        "verifier_revision": {"type": ["string", "null"]},
+        "passed": {"type": ["boolean", "null"]},
+        "score": {"type": ["number", "null"]},
+        "evidence_ids": {"type": "array", "items": {"type": "string"}},
+        "executed": {"type": ["boolean", "null"]},
+        "retrieval_grounded": {"type": ["boolean", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "benchmarkFlag": {
+      "type": "object",
+      "required": ["benchmark", "match_type", "action"],
+      "properties": {
+        "benchmark": {"type": "string"},
+        "task_id": {"type": ["string", "null"]},
+        "match_type": {"enum": ["exact", "normalized", "ngram", "minhash", "semantic", "ast", "source_url", "repository_id", "commit_sha", "issue_id", "pull_request_id", "problem_id", "wikimedia_page_id", "wikimedia_revision_id", "doi", "pmcid", "arxiv_id", "repository", "commit", "issue", "problem", "temporal"]},
+        "score": {"type": ["number", "null"]},
+        "action": {"enum": ["block", "quarantine", "review", "allow"]}
+      },
+      "additionalProperties": true
+    },
+    "executionMetadata": {
+      "type": ["object", "null"],
+      "properties": {
+        "environment_image": {"type": ["string", "null"]},
+        "compiler_interpreter": {"type": ["string", "null"]},
+        "compiler_version": {"type": ["string", "null"]},
+        "build_command_hash": {"type": ["string", "null"]},
+        "exit_code": {"type": ["integer", "null"]},
+        "normalized_diagnostics": {"type": ["string", "null"]},
+        "stdout_hash": {"type": ["string", "null"]},
+        "stderr_hash": {"type": ["string", "null"]},
+        "runtime_ms": {"type": ["number", "null"]},
+        "peak_memory_bytes": {"type": ["integer", "null"]},
+        "sandboxed": {"type": ["boolean", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "commitMetadata": {
+      "type": ["object", "null"],
+      "properties": {
+        "commit_sha": {"type": ["string", "null"]},
+        "parent_commits": {"type": "array", "items": {"type": "string"}},
+        "author_timestamp": {"type": ["string", "null"], "format": "date-time"},
+        "committer_timestamp": {"type": ["string", "null"], "format": "date-time"},
+        "path_before": {"type": ["string", "null"]},
+        "path_after": {"type": ["string", "null"]},
+        "before_hash": {"type": ["string", "null"]},
+        "after_hash": {"type": ["string", "null"]},
+        "diff_hash": {"type": ["string", "null"]},
+        "commit_message": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "issueMetadata": {
+      "type": ["object", "null"],
+      "properties": {
+        "issue_id": {"type": ["string", "null"]},
+        "pull_request_id": {"type": ["string", "null"]},
+        "opened_at": {"type": ["string", "null"], "format": "date-time"},
+        "closed_at": {"type": ["string", "null"], "format": "date-time"},
+        "base_commit": {"type": ["string", "null"]},
+        "fix_commit": {"type": ["string", "null"]},
+        "input_cutoff_timestamp": {"type": ["string", "null"], "format": "date-time"},
+        "review_state": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "testMetadata": {
+      "type": ["object", "null"],
+      "properties": {
+        "framework": {"type": ["string", "null"]},
+        "test_names": {"type": "array", "items": {"type": "string"}},
+        "target_paths": {"type": "array", "items": {"type": "string"}},
+        "pre_patch_status": {"type": ["string", "null"]},
+        "post_patch_status": {"type": ["string", "null"]},
+        "test_hashes": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "repositoryMetadata": {
+      "type": ["object", "null"],
+      "properties": {
+        "origin_url": {"type": ["string", "null"]},
+        "swhid": {"type": ["string", "null"]},
+        "snapshot_commit": {"type": ["string", "null"]},
+        "repo_license_spdx": {"type": ["string", "null"]},
+        "nearest_path_license_spdx": {"type": ["string", "null"]},
+        "nearest_license_file": {"type": ["string", "null"]},
+        "file_header_license_spdx": {"type": ["string", "null"]},
+        "file_header_absence_high_confidence": {"type": ["boolean", "null"]},
+        "source_access_allowed": {"type": ["boolean", "null"]},
+        "is_vendor": {"type": ["boolean", "null"]},
+        "is_generated": {"type": ["boolean", "null"]},
+        "is_minified": {"type": ["boolean", "null"]},
+        "is_copied": {"type": ["boolean", "null"]},
+        "is_third_party": {"type": ["boolean", "null"]}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

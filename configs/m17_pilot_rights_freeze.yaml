@@ -1,0 +1,175 @@
+schema_version: "1.0"
+freeze_name: M17_PILOT_RIGHTS_FREEZE
+engineering_freeze_sha: 54bde3b596330e0a881a5728056ea2ebd62d3715
+purpose: measurement_only
+legal_disclaimer: engineering_policy_snapshot_not_legal_advice
+pilot_config_path: configs/m17_pilot_16gb.yaml
+source_provenance_path: configs/m17_pilot_source_provenance.yaml
+source_provenance_sha256: 66fe85a42f247840617930bb4722a5bb0fc9604134212cfa29a460c372c903dc
+autonomous_closure_path: configs/m17_pilot_autonomous_closure.yaml
+autonomous_closure_sha256: ae8086ac8a5033e5ce6b4e0cfead4bcd613e0530c08f7796269a49dcb830bf4c
+
+operator_access_observation:
+  verified_at_utc: "2026-08-09T15:32:17Z"
+  mechanism: authenticated_huggingface_hub_metadata_only
+  token_value_read_or_logged: false
+  mathpile_commercial_gate: VERIFIED
+  nemotron_cc_math_v1_4plus: VERIFIED
+  stack_v2_full_hf: VERIFIED
+  stack_v2_train_smol_ids_hf: VERIFIED
+  stack_v2_swh_bulk_credentials: ABSENT
+  starcoder2data_extras_issues: VERIFIED
+  gpqa_hf_gate: VERIFIED
+  hle_hf_gate: VERIFIED
+
+code_policy:
+  name: CODE_STRICT_V1
+  strict_allow:
+    - MIT
+    - Apache-2.0
+    - BSD-2-Clause
+    - BSD-3-Clause
+    - ISC
+  optional_permissive_review:
+    - 0BSD
+    - Zlib
+    - BSL-1.0
+    - CC0-1.0
+  quarantine:
+    - GPL-*
+    - AGPL-*
+    - LGPL-*
+    - MPL-*
+    - EPL-*
+    - CDDL-*
+  block:
+    - NOASSERTION
+    - no-license
+    - custom
+    - source-available
+    - mixed-unresolved
+  file_admission_requires:
+    - strict repo SPDX
+    - compatible nearest-path license
+    - compatible file-header license or high-confidence absence
+    - source access permission
+    - no vendor/third-party/generated/minified/copied marker
+  repository_root_license_is_not_file_authority: true
+
+measurement_statuses:
+  APPROVED: allowed_after_record_gates
+  PILOT_ONLY: measurement_only_after_immutable_provenance
+  LICENSE_REVIEW: measurement_only_after_immutable_provenance
+  BLOCKED: never_acquire
+  BLOCKED_PRE_PILOT: never_acquire_until_blocker_resolved
+
+trusted_dataset_exceptions:
+  project_codenet:
+    dataset_identity: project_codenet
+    exact_approved_license: CDLA-Permissive-2.0
+    source_access_allowed: true
+    authority: operator_controlled_freeze
+    row_metadata_may_authorize: false
+    note: Dataset-level exception only; it does not license unrelated repository files.
+  runbugrun_v2_codenet_pairs:
+    dataset_identity: giganticode/run_bug_run@v2
+    exact_approved_license: CDLA-Permissive-2.0_via_exact_frozen_Project_CodeNet_lineage_only
+    source_access_allowed: true
+    row_metadata_may_authorize: false
+    exact_release_commit: bbac70b7ae7331d87892e861356cf133476bc938
+    exact_asset_sha256: c46225277296add83a862e47c0bc0fb18c5d26ef8b6980bd41e5ef737f93896c
+    authority: operator_approved_narrow_lineage_exception
+    covered:
+      - buggy_code and fixed_code only when both submission IDs join to the frozen Project CodeNet lineage
+      - factual pair metadata and locally reproduced execution outcomes
+      - tests only when their origin has independent authority under the frozen CodeNet exception
+    blocked:
+      - problem descriptions and translations
+      - tests with unknown, manual, CodeContests, AtCoder, or otherwise unapproved origin
+      - rows without an exact frozen CodeNet identity join
+      - protected-evaluation identities and held-out problem families
+      - every unrelated CodeNet-derived dataset or later RunBugRun release
+    blanket_derivative_permission: false
+
+measurement_source_decisions:
+  common_pile_english_v1:
+    status: APPROVED
+    measurement_allowed: true
+    conditions: per-record explicit license/public-domain evidence and provenance retention
+  common_pile_gutenberg_v1:
+    status: LICENSE_REVIEW
+    measurement_allowed: true
+    conditions: work/edition identity, territory flag, attribution and no silent promotion
+  government_legal_economic_v1:
+    status: APPROVED
+    measurement_allowed: true
+    conditions: component-specific public-domain/Open-Parliament evidence retained
+  pmc_oa_cc0_by_v1:
+    status: APPROVED
+    measurement_allowed: true
+    conditions: exact CC0 or CC-BY article metadata, retracted=no, object checksum present
+  approved_repository_neighborhoods_v1:
+    status: APPROVED
+    measurement_allowed: true
+    conditions: CODE_STRICT_V1 record resolver; root license cannot authorize each file
+  mathpile_commercial:
+    status: PILOT_ONLY
+    measurement_allowed: true
+    conditions: only ProofWiki, StackExchange, Wikipedia, and affirmative-commercial-license arXiv records may enter; Common Crawl and ambiguous textbooks remain blocked; retain component/record provenance and attribution
+  nemotron_math_4plus:
+    status: PILOT_ONLY
+    measurement_allowed: true
+    conditions: exact v1 4plus revision and manifest frozen; retain accepted NVIDIA terms, WEB_NO_REDISTRIBUTION, FineMath/MathPile dedup and benchmark scans
+  stack_v2_swh:
+    status: BLOCKED_PRE_PILOT
+    measurement_allowed: false
+    conditions: strict selection, expected identities, provenance manifest and removal-sync mechanisms are frozen; after SWH grants bulk access, user must provide credentials locally and authorize the authoritative removal-sync baseline
+  codesearchnet:
+    status: PILOT_ONLY
+    measurement_allowed: true
+    conditions: repo/path/sha/url identity mandatory; resolve repository and nearest-path/file license authority at row sha; CODE_STRICT_V1 fail-closed quarantine; Stack-overlap key is repo/sha/path
+  commitpack:
+    status: PILOT_ONLY
+    measurement_allowed: true
+    conditions: exact CommitPack/CommitPackMeta revisions and join frozen; row license is a claim only; resolve repository license at commit and quarantine missing/ambiguous joins
+  starcoder2_issues:
+    status: REPLACED_NOT_ACQUIRED
+    measurement_allowed: false
+    conditions: D1 is applied in the recipe; issue/PR prose is excluded and its 150 MB allocation is a non-overlapping strict CommitPack replacement tranche
+  runbugrun:
+    status: APPROVED
+    measurement_allowed: true
+    conditions: exact v2 frozen CodeNet-derived code-pair exception only; problem prose, unapproved test origins, non-joining rows, protected identities and unrelated derivatives remain blocked
+  project_codenet:
+    status: APPROVED
+    measurement_allowed: true
+    conditions: exact frozen Project CodeNet initial archive SHA-256 and streaming per-file member manifest are verified; the existing narrow operator exception remains unchanged
+    archive_sha256: 7e96620307f874269a62cc0225f2a5a13d2de2b3c368cf61319c87ec276620fb
+    member_manifest_sha256: c394d64f7314477e7363dacce8d55cda45374d00eb61d53517edeb10ad7d4028
+  swe_gym:
+    status: PILOT_ONLY
+    measurement_allowed: true
+    conditions: D3 keeps only independently licensed patches, tests, repository and execution fields; exact selective path/file license audit admits 193903899 raw bytes for a 100 MB pre-global-dedup budget; cross-source loss is a staged-pilot measurement and cannot be a pre-pilot prerequisite; all issue/PR prose and derivatives remain excluded; any shortfall is reported without automatic borrowing
+  r2e_gym:
+    status: REPLACED_NOT_ACQUIRED
+    measurement_allowed: false
+    conditions: D4 is applied in the recipe; generated task text remains excluded and the 100 MB allocation is replaced by the separately namespaced deterministic repair_r2e_replacement tranche
+  deterministic_synthetic_v1:
+    status: APPROVED
+    measurement_allowed: true
+    conditions: most-restrictive seed rights, generator/verifier hashes and pre/post contamination scans
+
+product_boundaries:
+  internal_train_only_candidate:
+    arbitrary_web_allowed_for_measurement: true
+    cleaned_corpus_redistribution: false
+  redistributable_open_candidate:
+    affirmative_redistribution_permission_required_per_record: true
+    arbitrary_web_allowed: false
+
+blocked_acquisition_classes:
+  - current_openstax_without_separate_permission
+  - current_stackexchange_no_llm_download_flow
+  - opensubtitles_wholesale
+  - protected_evaluation_payloads_for_training
+  - nc_or_nd_commercial_corpus_records

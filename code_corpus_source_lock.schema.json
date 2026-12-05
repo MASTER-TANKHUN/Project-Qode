@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema_version", "plan_sha256", "stage", "sources"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "plan_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "stage": {"enum": ["dry_run", "metadata_verification", "tiny_smoke", "pilot_1gb", "full_acquisition"]},
+    "sources": {"type": "array", "items": {"type": "object", "required": ["id", "status"], "properties": {"id": {"type": "string"}, "status": {"enum": ["locked", "degraded", "dropped", "fallback_active", "unresolved"]}, "commit": {"type": "string"}, "sha256": {"type": "string"}}}}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,123 @@
+{
+  "stage": "M1.6 scale-safe real-corpus reconnaissance",
+  "tag": "2shard",
+  "fingerprint": "704615062521013108",
+  "source": {
+    "dataset": "codeparrot/github-code",
+    "revision": "b5661e6b17396364b2bcf8e68977b0d28e1ebd19",
+    "shards": [
+      "data/train-00000-of-01126.parquet",
+      "data/train-00001-of-01126.parquet"
+    ],
+    "limits": {
+      "max_bytes": 2500000000,
+      "max_records": 400000,
+      "max_shards": 2,
+      "max_repositories": null,
+      "sample_rate": 1.0,
+      "max_file_bytes": 1048576
+    }
+  },
+  "filtering": {
+    "seen": 204418,
+    "accepted": 119236,
+    "rejected": 85182,
+    "acceptance_rate": 0.5832950131593109,
+    "bytes_seen": 1665132966,
+    "bytes_accepted": 745749515,
+    "bytes_rejected": 919383451,
+    "rejection_reasons": {
+      "license_incompatible": 65838,
+      "vendor_or_generated_dir": 11145,
+      "generated_marker": 4895,
+      "non_ascii_heavy": 864,
+      "too_small": 801,
+      "repetitive_boilerplate": 482,
+      "blob_dominated": 351,
+      "minified": 283,
+      "invalid_encoding": 133,
+      "secret:assigned_credential": 132,
+      "low_alnum": 96,
+      "pii:credit_card": 89,
+      "secret:google_api_key": 42,
+      "secret:private_key_block": 16,
+      "pii:us_ssn": 12,
+      "secret:aws_access_key": 1,
+      "binary_or_corrupt": 1,
+      "low_entropy": 1
+    },
+    "bytes_by_reason": {
+      "license_incompatible": 683709393,
+      "vendor_or_generated_dir": 117304174,
+      "generated_marker": 53008507,
+      "repetitive_boilerplate": 36961300,
+      "non_ascii_heavy": 6098037,
+      "low_alnum": 4689417,
+      "pii:credit_card": 4302616,
+      "invalid_encoding": 3974712,
+      "minified": 3163654,
+      "blob_dominated": 2713594,
+      "secret:assigned_credential": 1409455,
+      "pii:us_ssn": 936017,
+      "secret:google_api_key": 599052,
+      "secret:private_key_block": 398776,
+      "binary_or_corrupt": 66908,
+      "low_entropy": 16794,
+      "too_small": 16792,
+      "secret:aws_access_key": 14253
+    }
+  },
+  "dedup": {
+    "total": 204418,
+    "unique": 201085,
+    "exact_duplicates": 0,
+    "near_duplicates": 3333,
+    "exact_duplicate_rate": 0.0,
+    "near_duplicate_rate": 0.01630482638515199,
+    "near_dup_eligible_documents": 98107,
+    "near_dup_eligibility_rate": 0.47993327397782976,
+    "near_duplicate_rate_among_eligible": 0.03397311099106078,
+    "too_short_for_near_dup": 21129,
+    "skipped_already_rejected": 85182,
+    "near_dup_clusters": 1096,
+    "bytes_exact_removed": 0,
+    "bytes_near_removed": 41523643,
+    "lsh": {
+      "buckets": 0,
+      "candidate_pairs": 149176,
+      "jaccard_comparisons": 85809,
+      "candidates_below_threshold": 82476,
+      "peak_bucket_size": 283,
+      "candidates_per_eligible_record": {
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "mean_candidates_per_eligible_record": 1.52054389595034
+    }
+  },
+  "split": {
+    "train_records": 110517,
+    "validation_records": 5386,
+    "excluded_records": 0,
+    "train_repositories": 76627,
+    "validation_repositories": 4026,
+    "train_lineages": 76627,
+    "validation_lineages": 4026,
+    "train_bytes": 670153049,
+    "validation_bytes": 34072823,
+    "validation_record_fraction": 0.04646989292770679,
+    "repository_overlap": [],
+    "exclusion_reasons": {}
+  },
+  "runtime": {
+    "ingest_seconds": 233.709,
+    "filter_seconds": 0.0,
+    "dedup_seconds": 687.082,
+    "split_seconds": 7.652,
+    "total_seconds": 928.442,
+    "peak_rss_bytes": 3067654144,
+    "peak_rss_gib": 2.857
+  }
+}

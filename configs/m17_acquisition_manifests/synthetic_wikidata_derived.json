@@ -1,0 +1,26 @@
+{
+  "allocation_id": "synthetic_wikidata_derived",
+  "generator_config": {
+    "immutable_revision": "sha256:058e095d76d8f7964559274e1d96674af78dfceb9150d988451dcce09729f766",
+    "prompt_template_sha256": "a455c6ffae162674cd67bce087ec57dd6605a46b83f8ac1848cbe5aa88ec4d0a",
+    "rights_inheritance": "retain Wikidata entity IDs, CC0 source status, and generated provenance",
+    "target_raw_bytes": 100000000,
+    "verifier": "exact_structured_field_reconstruction",
+    "verifier_revision": "sha256:6084e4ff88e31403a38791f3c22d0b672b48fd39dfd088568ffa62dc664045d0"
+  },
+  "generator_revision": "sha256:6084e4ff88e31403a38791f3c22d0b672b48fd39dfd088568ffa62dc664045d0",
+  "inputs": [
+    {
+      "dataset": "wikidata_snapshot",
+      "license": "CC0-1.0",
+      "revision": "wikidata-20260805-all-json"
+    }
+  ],
+  "locator": "configs/m17_pilot_synthetic_freeze.yaml#wikidata_derived",
+  "manifest_kind": "generated_materialization_plan",
+  "materializer": "data_pipeline.m17_execution.materialize_generated",
+  "metadata_only": true,
+  "schema_version": "1.0",
+  "source_dataset": "internally_generated_verified_derivatives",
+  "source_revision": "sha256:058e095d76d8f7964559274e1d96674af78dfceb9150d988451dcce09729f766"
+}

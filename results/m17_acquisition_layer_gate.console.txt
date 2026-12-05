@@ -1,0 +1,72 @@
+ACQUISITION_LAYER_READY: YES
+READ_LAYER_READY: NO (25/34 payload readers)
+STAGE_RUNNER_READY: YES (m17-stage-runner-v1)
+SEMANTIC_CONTRACTS_READY: NO (9/34 frozen)
+PHYSICAL_ENVELOPE_READY: NO (23/34 known, 9/34 with declared ceilings)
+E2E_READY: NO (9/34)
+100MB_STAGE_ADMISSIBLE: YES
+
+STAGE_PLAN_EXECUTES: 9/34 -> change_commitpack, english_dclm, knowledge_longform, knowledge_pes2o, math_finemath_4plus, thai_fineweb2_candidate, thai_hplt3, thai_wangchanlion_curated, thai_wangchanlion_web
+STAGE_PLAN_DEFERRED_WITH_ACCEPTED_REASON: 25/34
+  change_commitpack_replacement: DEFERRED_PENDING_EVIDENCE
+  change_custom_histories: DEFERRED_READER_UNAVAILABLE
+  code_additional_repo_neighborhoods: DEFERRED_READER_UNAVAILABLE
+  code_codesearchnet: DEFERRED_READER_UNAVAILABLE
+  code_project_codenet_source_manifest: DEFERRED_READER_UNAVAILABLE
+  english_common_pile_prose: DEFERRED_READER_UNAVAILABLE
+  english_gneissweb: DEFERRED_CORPUS_POLICY
+  knowledge_government_legal_economic: DEFERRED_READER_UNAVAILABLE
+  knowledge_pmc_oa: DEFERRED_PENDING_EVIDENCE
+  knowledge_wikidata: DEFERRED_READER_UNAVAILABLE
+  knowledge_wikipedia_th_en: DEFERRED_READER_UNAVAILABLE
+  math_mathlib4: DEFERRED_READER_UNAVAILABLE
+  math_mathpile_commercial: DEFERRED_GATED_TERMS
+  math_nemotron_probe: DEFERRED_GATED_TERMS
+  repair_project_codenet: DEFERRED_READER_UNAVAILABLE
+  repair_runbugrun: DEFERRED_READER_UNAVAILABLE
+  repair_swe_gym: DEFERRED_PENDING_EVIDENCE
+  repair_synthetic_code_mutation_repair: DEFERRED_READER_UNAVAILABLE
+  repo_config_build_ci: DEFERRED_READER_UNAVAILABLE
+  repo_docs: DEFERRED_READER_UNAVAILABLE
+  repo_tests: DEFERRED_READER_UNAVAILABLE
+  synthetic_code_mutation_repair: DEFERRED_READER_UNAVAILABLE
+  synthetic_grounded_bilingual: DEFERRED_READER_UNAVAILABLE
+  synthetic_verified_math: DEFERRED_READER_UNAVAILABLE
+  synthetic_wikidata_derived: DEFERRED_READER_UNAVAILABLE
+STAGE_PLAN_FLOOR: 8
+STAGE_PLAN_COVERAGE[distinct_reader_or_acquisition_families]: 4/3 -> jsonl, jsonl_gz, jsonl_zst, parquet
+STAGE_PLAN_COVERAGE[semantic_groups]: 5/4 -> change_discussion, english, knowledge, math_stem, thai
+BOUNDEDNESS_MODEL: m17-boundedness-v2, implemented: B1_BYTE_PREFIX_BOUNDED, B2_STRUCTURALLY_ADDRESSABLE
+  B1_BYTE_PREFIX_BOUNDED: 10 candidate(s), implemented
+  B2_STRUCTURALLY_ADDRESSABLE: 5 candidate(s), implemented
+  B3_LOCAL_BOUNDED_TRANSFORM: 6 candidate(s), NOT IMPLEMENTED
+  B4_GENERATED_BOUNDED: 5 candidate(s), NOT IMPLEMENTED
+  COMPOSITE_DERIVED: 7 candidate(s), NOT IMPLEMENTED
+  UNCLASSIFIED: 1 candidate(s), NOT IMPLEMENTED
+STAGE_PLAN_BLOCKERS: 0
+
+EXECUTABLE_ADAPTERS: 34/34
+ACQUISITION_PREFLIGHT: PASS
+ALLOW_DOWNLOAD_GATE: PASS
+STAGE_TARGET_ADMITTED_BYTES: 100,000,000
+LOGICAL_SELECTED_BYTES: 71,584,963,103
+COLD_CACHE_TRANSFER_MIN: 1,146,151,435
+COLD_CACHE_TRANSFER_MAX: UNKNOWN
+COLD_CACHE_TRANSFER_KNOWN: NO
+EXPECTED_NETWORK_IF_CURRENT_CACHE: UNMEASURED (requires stage runner)
+NEW_MATERIALIZED_BYTES_MIN: 1,646,151,435
+EXISTING_LOCAL_INPUT_BYTES: 8,507,283,744 (3 distinct artifact(s), deduplicated)
+TEMP_WORKING_BYTES: UNKNOWN (requires stage runner)
+ENVELOPE_KNOWN_ALLOCATIONS: 23/34
+ENVELOPE_UNKNOWN_ALLOCATIONS: change_custom_histories, code_additional_repo_neighborhoods, code_codesearchnet, english_common_pile_prose, knowledge_government_legal_economic, knowledge_wikidata, knowledge_wikipedia_th_en, math_mathlib4, repo_config_build_ci, repo_docs, repo_tests
+ALLOCATIONS_IN_RECIPE: 34
+ALLOCATIONS_RUNNABLE_E2E: 9/34
+ALLOCATIONS_ELIGIBLE_FOR_100MB: 9/34
+DEFERRED[ACQUISITION_ENVELOPE_UNKNOWN]: 11 -> change_custom_histories, code_additional_repo_neighborhoods, code_codesearchnet, english_common_pile_prose, knowledge_government_legal_economic, knowledge_wikidata, knowledge_wikipedia_th_en, math_mathlib4, repo_config_build_ci, repo_docs, repo_tests
+DEFERRED[BLOCKED_GATED_PENDING_MANUAL_TERMS_REVIEW]: 2 -> math_mathpile_commercial, math_nemotron_probe
+DEFERRED[BLOCKED_PENDING_REPIN]: 1 -> english_gneissweb
+DEFERRED[PAYLOAD_READER_NOT_IMPLEMENTED]: 9 -> change_custom_histories, code_additional_repo_neighborhoods, english_common_pile_prose, english_gneissweb, knowledge_government_legal_economic, repair_runbugrun, repo_config_build_ci, repo_docs, repo_tests
+DEFERRED[READ_CONTRACT_NOT_FROZEN]: 22 -> change_commitpack_replacement, change_custom_histories, code_additional_repo_neighborhoods, code_codesearchnet, code_project_codenet_source_manifest, english_common_pile_prose, knowledge_government_legal_economic, knowledge_pmc_oa, knowledge_wikidata, knowledge_wikipedia_th_en, math_mathlib4, repair_project_codenet, repair_runbugrun, repair_swe_gym, repair_synthetic_code_mutation_repair, repo_config_build_ci, repo_docs, repo_tests, synthetic_code_mutation_repair, synthetic_grounded_bilingual, synthetic_verified_math, synthetic_wikidata_derived
+DEFERRED[STAGE_CEILINGS_NOT_DECLARED]: 25 -> change_commitpack_replacement, change_custom_histories, code_additional_repo_neighborhoods, code_codesearchnet, code_project_codenet_source_manifest, english_common_pile_prose, english_gneissweb, knowledge_government_legal_economic, knowledge_pmc_oa, knowledge_wikidata, knowledge_wikipedia_th_en, math_mathlib4, math_mathpile_commercial, math_nemotron_probe, repair_project_codenet, repair_runbugrun, repair_swe_gym, repair_synthetic_code_mutation_repair, repo_config_build_ci, repo_docs, repo_tests, synthetic_code_mutation_repair, synthetic_grounded_bilingual, synthetic_verified_math, synthetic_wikidata_derived
+DEFERRED[UNBOUNDED_FOR_STAGE]: 25 -> change_commitpack_replacement, change_custom_histories, code_additional_repo_neighborhoods, code_codesearchnet, code_project_codenet_source_manifest, english_common_pile_prose, english_gneissweb, knowledge_government_legal_economic, knowledge_pmc_oa, knowledge_wikidata, knowledge_wikipedia_th_en, math_mathlib4, math_mathpile_commercial, math_nemotron_probe, repair_project_codenet, repair_runbugrun, repair_swe_gym, repair_synthetic_code_mutation_repair, repo_config_build_ci, repo_docs, repo_tests, synthetic_code_mutation_repair, synthetic_grounded_bilingual, synthetic_verified_math, synthetic_wikidata_derived
+NOTE: per-unit byte sizes are not pinned for 7 allocation(s), so their transfer envelope is unknown rather than merely large: change_custom_histories, code_additional_repo_neighborhoods, knowledge_wikidata, knowledge_wikipedia_th_en, repo_config_build_ci, repo_docs, repo_tests

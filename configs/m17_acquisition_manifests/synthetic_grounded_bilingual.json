@@ -1,0 +1,31 @@
+{
+  "allocation_id": "synthetic_grounded_bilingual",
+  "generator_config": {
+    "immutable_revision": "sha256:c9207d094424f7f5051efdded2d6646af9680411df44b288fe291e36bf634bde",
+    "prompt_template_sha256": "260e3cad649bc04a818da88153d83b94b9073f04831d47b8ab0dba5219f46ef7",
+    "rights_inheritance": "most restrictive seed rights; retain source IDs and attribution",
+    "target_raw_bytes": 100000000,
+    "verifier": "source_bound_bilingual_field_check",
+    "verifier_revision": "sha256:6084e4ff88e31403a38791f3c22d0b672b48fd39dfd088568ffa62dc664045d0"
+  },
+  "generator_revision": "sha256:6084e4ff88e31403a38791f3c22d0b672b48fd39dfd088568ffa62dc664045d0",
+  "inputs": [
+    {
+      "dataset": "wikimedia_wikipedia_wikisource_direct",
+      "revision": "wikimedia-dump-20260801",
+      "status": "APPROVED"
+    },
+    {
+      "dataset": "wangchanlion_curated_commercial",
+      "revision": "276e70700fa713c5ea124a826c7b4ccb22876208",
+      "status": "APPROVED"
+    }
+  ],
+  "locator": "configs/m17_pilot_synthetic_freeze.yaml#grounded_bilingual",
+  "manifest_kind": "generated_materialization_plan",
+  "materializer": "data_pipeline.m17_execution.materialize_generated",
+  "metadata_only": true,
+  "schema_version": "1.0",
+  "source_dataset": "internally_generated_verified_derivatives",
+  "source_revision": "sha256:c9207d094424f7f5051efdded2d6646af9680411df44b288fe291e36bf634bde"
+}

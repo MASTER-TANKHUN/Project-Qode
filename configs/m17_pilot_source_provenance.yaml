@@ -1,0 +1,191 @@
+schema_version: "1.0"
+freeze_name: M17_PILOT_SOURCE_PROVENANCE
+engineering_freeze_sha: 54bde3b596330e0a881a5728056ea2ebd62d3715
+generated_at_utc: "2026-08-09T15:32:17Z"
+purpose: pre_pilot_freeze_with_authorized_heavy_evidence
+corpus_payload_downloaded: true
+manifest_hash_rule: sha256_of_canonical_json_sorted_file_entries
+
+bounded_external_evidence:
+  payload_bytes_downloaded_this_pass: 13399704137
+  payload_bytes_downloaded_all_closure_passes: 13846832363
+  artifact_count: 141
+  cache_root: D:/PQode/M17Pilot/raw_cache/external_closure_evidence
+  repository_manifest_path: configs/m17_external_evidence_manifest.json
+  repository_manifest_sha256: b03c66dee0e5ce5f2cd86fa7c548726aafcae99915572880e792e3fb0f992eec
+  protected_eval_gpqa_hle:
+    repositories:
+      Idavidrein/gpqa: 633f5ee89ab8ad4522a9f850766b73f62147ffdd
+      cais/hle: 5a81a4c7271a2a2a312b9a690f0c2fde837e4c29
+    payload_bytes: 282981955
+    acquisition_manifest_sha256: 0bfa1eed5a5f026018add1ee7027e30328ef2b0bb712ec5501a32d240e1d2218
+    fingerprint_supplement_sha256: e0f0767dbadf4becf88e17a19781d04adb0b87a955ac74d3fb875cc2fa6d3d14
+  runbugrun_v2:
+    artifact: runbugrun.sql.lrz
+    immutable_release: giganticode/run_bug_run@v2
+    release_commit: bbac70b7ae7331d87892e861356cf133476bc938
+    size_bytes: 120501798
+    sha256: c46225277296add83a862e47c0bc0fb18c5d26ef8b6980bd41e5ef737f93896c
+    evidence_manifest_sha256: 0ecf15f8088ac794b0f223870490215565333a0d8e3a30873a1ddc2edd101f8c
+    unpacked: false
+  swe_gym_safe_yield:
+    repository: SWE-Gym/SWE-Gym
+    revision: bb94ed9e39bbeb96a7fcbfb533b80f25a7fd59cb
+    artifact_bytes: 43644473
+    artifact_sha256: 60569cea74bb281f7a5579467436a2bc1932c6e0c5f2f7fa0d084392abd9ad97
+    acquisition_manifest_sha256: f60484db74c5016b54ad8a84c812b44b29b5c4f55b02d9455e5ead72d45905ca
+    measurement_result: results/m17_swe_gym_safe_yield.json
+    measurement_result_sha256: e9f7e66277dcedf0b587f89dfcd3531e13628c35e170af43c570fc83d7104a7c
+    exact_license_audit: results/m17_swe_gym_license_audit.json
+    exact_license_audit_sha256: 543b1e681e39fbae94e101505590b209e06683ce213d4be9ae6cbb74f75eb35f
+    path_audit_sha256: c78efaac5684c28f61532d6c4ac1feb287255a00d553e1fac1b23b8ca02742cc
+  authorized_heavy_evidence:
+    reusable_verified_payload_bytes: 13399704137
+    project_codenet: {bytes: 8343137473, sha256: 7e96620307f874269a62cc0225f2a5a13d2de2b3c368cf61319c87ec276620fb, member_manifest_sha256: c394d64f7314477e7363dacce8d55cda45374d00eb61d53517edeb10ad7d4028, member_count: 14028302, regular_file_count: 13965130, unsafe_member_paths: 0, duplicate_member_paths: 0}
+    triviaqa: {bytes: 632549060, sha256: 7f0c94207fd0a1eb7bba3d52cdfe0735c98de850b9e5aa4e75f2776ef9a531d0}
+    apps: {bytes: 1399538125, revision: 21e74ddf8de1a21436da12e3e653065c5213e9d1}
+    codecontests: {bytes: 3024479479, objects: 130, revision: 802411c3010cb00d1b05bad57ca77365a3c699d6}
+    naturalquestions: {status: RESOLVED_CONTENT_FINGERPRINTED, repository: google-research-datasets/natural_questions, revision: e8103d566bef4154c2c12b17c6095ec5275840cc, projected_shards: 287, records: 307373, source_inventory_sha256: da1cca14bbe594f1b909546dd18412fe90f3587b130192623c8ad9bb04678357, bloom_sha256: 4d850e40803b35ed7b9b75b1caaa25783ca7c567825641b611d7b51a19c176ae, substitution_used: false}
+
+autonomous_metadata_closure:
+  path: configs/m17_pilot_autonomous_closure.yaml
+  sha256: ae8086ac8a5033e5ce6b4e0cfead4bcd613e0530c08f7796269a49dcb830bf4c
+  corpus_payload_bytes_downloaded: 0
+  existing_protected_payload_rebuild_performed: false
+  math_fingerprint_supplement_built: true
+  engineering_or_metadata_defects_remaining: 0
+
+component_manifests:
+  common_pile_english_v1:
+    aggregate_sha256: b6dfc7093bc1a24578cd1fa6f7a4f6590ebc64e05bb1b297d1445ccaf283aff4
+    components:
+      - dataset: common-pile/news_filtered
+        revision: 59aaa8f104e189e6fb8033f0ed319c5c343a03b1
+        target_raw_bytes: 280000000
+        file_count: 1
+        repository_bytes: 98092770
+        file_manifest_sha256: 60691801c3e14805608f52fbf2f16286c86b51c561a1efb32efe705fe7ffbb51
+        rights: per-record explicit license metadata; retain record-level gate
+      - dataset: common-pile/youtube_filtered
+        revision: dff8c8a54e98bce64c2e7ce9a8466c144c1cddd6
+        target_raw_bytes: 210000000
+        file_count: 9
+        repository_bytes: 6930553989
+        file_manifest_sha256: c49ecf9a6f67d7475c8516010cde17626909584832df33b26dcdbac83d82485d
+        rights: curated CC-BY channels; retain laundering/manual-audit risk flag
+      - dataset: common-pile/ubuntu_irc_filtered
+        revision: 84f88c986584f11d672befab542fa4d5123f3e8f
+        target_raw_bytes: 210000000
+        file_count: 3
+        repository_bytes: 1843930664
+        file_manifest_sha256: b0136e0f16e9f24c8e982e14960a53513340b2221c54cb5dba0980a1ac826b24
+        rights: upstream declares archived Ubuntu IRC logs public domain
+
+  common_pile_gutenberg_v1:
+    dataset: common-pile/project_gutenberg_filtered
+    revision: 3cdf6879c807f4e4e063f2ceb23bc268d8c29ab7
+    target_raw_bytes: 300000000
+    file_count: 15
+    repository_bytes: 7628670080
+    file_manifest_sha256: e2fc42245625fdf848163a403f3d85514bc79653b38a6feefda80f916ba931ce
+    rights: English works marked public domain by upstream; retain work/edition identity and LICENSE_REVIEW territory flag
+
+  government_legal_economic_v1:
+    aggregate_sha256: b7c8ed4f5f058452e4a956f5fa6ca3886998986ceaf0d66fcc4daba080ce2162
+    components:
+      - {dataset: common-pile/usgpo_filtered, revision: b150cc22211de4d57f1b7f570097a00e65042424, target_raw_bytes: 100000000, file_count: 19, file_manifest_sha256: 0cc930090098dd04147b3eeefa12d3d45ea2cccaa2db62fd532299c53466ce57, rights: US government/public-domain record gate}
+      - {dataset: common-pile/regulations_filtered, revision: 3327364490dfc7929009226ad667eceb2441d93a, target_raw_bytes: 50000000, file_count: 2, file_manifest_sha256: ff5ad54b73fbc1d83679222b8bdf7e89709408eb9074471b4067880854109ee2, rights: per-record public-domain metadata required}
+      - {dataset: common-pile/caselaw_access_project_filtered, revision: 50e1961a5ed8fdddcee64c9e66e1338de8953b63, target_raw_bytes: 60000000, file_count: 27, file_manifest_sha256: 382850df44d105bc3ed93439bb0ab965bc9b96daa4f7bff8110cd1361a406974, rights: upstream public-domain-only selection}
+      - {dataset: common-pile/uk_hansard_filtered, revision: c88adc44309aa255a41b51cef93ba783f775fe23, target_raw_bytes: 40000000, file_count: 4, file_manifest_sha256: 65e35147a6ed79629d33e119fb83e853b5fbbfd335829e55f02ab87b35e7cadc, rights: Open Parliament Licence with attribution/provenance retention}
+
+  pmc_oa_cc0_by_v1:
+    inventory_revision: pmc-oa-inventory-2026-08-08T01-00Z
+    manifest_url: https://pmc-oa-opendata.s3.amazonaws.com/inventory-reports/pmc-oa-opendata/metadata/2026-08-08T01-00Z/manifest.json
+    manifest_sha256: a28e2cef5e72649d6d0a6f992581ea59a2d923a715fa6974a1b9af1f1305ae1b
+    manifest_etag_md5: 78c171787e0988a21ac18ae9376c7957
+    inventory_files:
+      - {key: inventory-reports/pmc-oa-opendata/metadata/data/1f66fe26-99e0-4dd2-903f-155d7fc00f89.csv.gz, size: 79917254, md5: c2c7e4c61647af8d4cafffc7d4c1f0fc}
+      - {key: inventory-reports/pmc-oa-opendata/metadata/data/b6438fdc-59f4-4a7f-a646-8505dfa45a3d.csv.gz, size: 26644773, md5: dc28a2ea82f2368319cb101755388303}
+      - {key: inventory-reports/pmc-oa-opendata/metadata/data/db9693ab-a5bf-47c9-9a39-20cc661680b4.csv.gz, size: 79220801, md5: 45c11cbefc058054d91f6ad718823330}
+      - {key: inventory-reports/pmc-oa-opendata/metadata/data/0e380e13-39a8-4f33-83be-55d5e7116597.csv.gz, size: 26593000, md5: 2e655a2e3ad24d2a558b80cf5c56305c}
+      - {key: inventory-reports/pmc-oa-opendata/metadata/data/1944d4e7-0d10-482e-8ad2-15f80d1020fc.csv.gz, size: 32405903, md5: 641073ecfda382d6aede7411db657a78}
+    admission: metadata license exactly CC0 or CC BY; retracted=no; object checksum required
+
+approved_repository_neighborhoods_v1:
+  aggregate_sha256: 36d8e21864f118d9748237ba7d0d00e616fde82fec1484eaee6d18f60b38f68d
+  record_policy: root license is evidence only; nearest-path/header resolver and vendor/generated exclusions remain mandatory
+  mutually_exclusive_roles: [source, test, documentation, config_build, commit_event]
+  repositories:
+    - {repository: rust-lang/rust, commit: 153ecc4f74035b709bb3e1eb9546f1d934865042, licenses: [MIT, Apache-2.0], license_files: {LICENSE-MIT: b71bd43a069ca0641a9ecfe585ca7b3c53b5cc1608f8b68321168698e28b5ea1, LICENSE-APACHE: 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a}}
+    - {repository: microsoft/vscode, commit: add9a5100c11e5ddb1f48196a8bd191eb9aa4fe1, licenses: [MIT], license_files: {LICENSE.txt: 9480271317925265e806a9a196aaa33410a962fa9d4d1e248a4a5187bc8c9df9}}
+    - {repository: kubernetes/kubernetes, commit: 94c136764292cc5fac976c0de6587daaea56410f, licenses: [Apache-2.0], license_files: {LICENSE: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30}}
+    - {repository: pallets/flask, commit: 6a2f545bfd8ed31e19066a299296917e034aca58, licenses: [BSD-3-Clause], license_files: {LICENSE.txt: 489a8e1108509ed98a37bb983e11e0f7e1d31f0bd8f99a79c8448e7ff37d07ea}}
+    - {repository: encode/httpx, commit: b5addb64f0161ff6bfe94c124ef76f6a1fba5254, licenses: [BSD-3-Clause], license_files: {LICENSE.md: 4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d}}
+    - {repository: psf/requests, commit: 1f6589ec3a1ee910f9a65cc3ceac60b26677bc0e, licenses: [Apache-2.0], license_files: {LICENSE: 09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b}}
+
+operator_access_observations:
+  verified_at_utc: "2026-08-09T14:31:30Z"
+  mechanism: authenticated_huggingface_hub_metadata_only
+  token_value_read_or_logged: false
+  mathpile_commercial:
+    repository: GAIR/MathPile_Commercial
+    revision: 7d97387880ffca4f70bad1b75c9a1ff87aa90104
+    repository_file_count: 45
+    probe_file: train/arXiv/math_arXiv_v0.2_chunk_1.jsonl.gz
+    probe_size_bytes: 1702944876
+    probe_etag_sha256: b1d240d46ef0c225f85fafe1348d4a3ded5200c02bb55915975752ff91e16b48
+    status: ACCESS_VERIFIED_METADATA_ONLY
+  nemotron_frozen:
+    repository: nvidia/Nemotron-CC-Math-v1
+    revision: 397a2502f2028c659ba411a6c4935b464a7f03aa
+    requested_config: 4plus
+    selected_file_count: 46
+    probe_file: 4plus/part_000000.parquet
+    probe_size_bytes: 1139076682
+    probe_etag_sha256: d5b639927bb50b5f49f5a3841d21fd16c96f290175d387f8ed0c3574f9c568d6
+    status: ACCESS_VERIFIED_METADATA_ONLY
+    mismatch_note: nvidia/Nemotron-Math-v2 is a different public dataset and is not substituted
+  stack_v2:
+    viewed_repository: bigcode/the-stack-v2
+    viewed_revision: e565caa3a78c2423bd374333a472b049eb090e47
+    viewed_status: ACCESS_VERIFIED_METADATA_ONLY
+    frozen_repository: bigcode/the-stack-v2-train-smol-ids
+    frozen_revision: d54939b9c178ca392f68fae3612ab20c15c673ac
+    frozen_selected_file_count: 64
+    frozen_probe_file: data/train-00000-of-00064.parquet
+    frozen_probe_size_bytes: 519064872
+    frozen_probe_etag_sha256: d2081c54873907937600746c208d7381983cca97bf2d89c6b38f77705556191b
+    frozen_status: ACCESS_VERIFIED_METADATA_ONLY
+    swh_bulk_credentials_present: false
+    swh_removal_sync_frozen: false
+  starcoder2_issues:
+    repository: bigcode/starcoder2data-extras
+    revision: 1ba0d4f31e4c3b6d8586505669841432a19b8c16
+    repository_file_count: 192
+    probe_file: issues/train-00000-of-00016.parquet
+    probe_size_bytes: 1029274784
+    probe_etag_sha256: 88f4f05ed04f3836589b29f930829aa2773a191623558b9121d2bdeeb5a98cee
+    status: ACCESS_VERIFIED_METADATA_ONLY
+
+still_blocked_metadata:
+  stack_v2: {classification: OPTIONAL_AB_EXPERIMENT, revision: d54939b9c178ca392f68fae3612ab20c15c673ac, file_manifest_sha256: c88671671bc5c1087388719773209c56fbf0ca398041b694eb6c138c55f1377f, reason: Stack v2/SWH is independent of the corrected physical plan and cannot block acquisition; any later probe requires matched-policy novelty, loss, contamination, and provenance evidence}
+
+applied_recipe_decisions:
+  code_stack_v2_source: {classification: RETIRED_NOT_ACQUIRED, decision: R1_REPLACE_WITH_PROJECT_CODENET_SOURCE_MANIFEST_SLICE, replacement_allocation: code_project_codenet_source_manifest, bytes: 2700000000, disjointness: problem_group_exclusion_from_repair_project_codenet, archive_sha256: 7e96620307f874269a62cc0225f2a5a13d2de2b3c368cf61319c87ec276620fb, member_manifest_sha256: c394d64f7314477e7363dacce8d55cda45374d00eb61d53517edeb10ad7d4028, reason: Stack_v2_is_avoid_optional_in_current_recipe}
+  starcoder2_issues: {classification: REPLACED_NOT_ACQUIRED, decision: D1_REPLACE_WITH_CHANGE_COMMITPACK, replacement_allocation: change_commitpack_replacement, bytes: 150000000, disjointness: event identities selected after the primary 500 MB CommitPack window, reason: issue and PR prose remain excluded}
+  swe_gym: {classification: PILOT_ONLY_READY, data_revision: bb94ed9e39bbeb96a7fcbfb533b80f25a7fd59cb, data_file_sha256: 60569cea74bb281f7a5579467436a2bc1932c6e0c5f2f7fa0d084392abd9ad97, measured_candidate_raw_bytes: 193903899, expected_post_internal_dedup_bytes: 154730411, exact_path_file_license_audit_complete: true, target_pre_global_dedup_bytes: 100000000, disposition: cross-source overlap is measured during staged pilot and any shortfall is reported without automatic borrowing}
+  r2e_gym: {classification: REPLACED_NOT_ACQUIRED, decision: D4_REPLACE_WITH_SYNTHETIC_CODE_MUTATION_REPAIR, replacement_allocation: repair_synthetic_code_mutation_repair, bytes: 100000000, generation_namespace: repair_r2e_replacement_v1, reason: generated R2E task text remains excluded}
+
+resolved_autonomously:
+  project_codenet: exact_frozen_archive_sha256_and_streaming_member_manifest_verified
+  code_project_codenet_source_manifest: verified_manifest_backed_pilot_slice_with_problem_group_disjointness_from_repair_slice
+  mathpile_commercial: component_inventory_and_fail_closed_component_record_policy
+  codesearchnet: immutable_upstream_and_runtime_revision_path_license_audit
+  commitpack: immutable_commitpack_meta_join_and_strict_runtime_repo_authority
+  starcoder2_lhq_exclusion: config_name_must_equal_issues
+  stack_v2_selection_and_removal_mechanism: prepared_without_SWH_content_fetch
+  swe_gym_identity_repository_image_and_exclusion_metadata: complete
+  r2e_gym_identity_seed_image_verifier_and_exclusion_metadata: complete
+  runbugrun_v2_policy: exact_narrow_codenet_pair_exception_approved
+  aime_policy: AIME_I_II_2020_2026_fail_closed_identity_scope
+  heavy_protected_definitions: TriviaQA_APPS_CodeContests_NaturalQuestions_content_fingerprinted

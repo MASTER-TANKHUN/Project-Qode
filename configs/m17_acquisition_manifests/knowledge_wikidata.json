@@ -1,0 +1,26 @@
+{
+  "allocation_id": "knowledge_wikidata",
+  "locator": "https://dumps.wikimedia.org/wikidatawiki/entities/20260803/wikidata-20260805-all.json.bz2",
+  "manifest_kind": "http_object_manifest",
+  "metadata_only": true,
+  "object_count": 2,
+  "objects": [
+    {
+      "name": "wikidata-20260805-all.json.gz",
+      "sha1": "9922d61dccd4f05628474e2a92edde670b537606",
+      "url": "https://dumps.wikimedia.org/wikidatawiki/entities/20260803/wikidata-20260805-all.json.gz"
+    },
+    {
+      "name": "wikidata-20260805-all.json.bz2",
+      "sha1": "dde8ff4332cfff2a5f973c3dff335c03972b4fc9",
+      "url": "https://dumps.wikimedia.org/wikidatawiki/entities/20260803/wikidata-20260805-all.json.bz2"
+    }
+  ],
+  "schema_version": "1.0",
+  "selection": {
+    "rank_rule": "sha256(name)",
+    "target_raw_bytes": 150000000
+  },
+  "source_dataset": "wikidata_snapshot",
+  "source_revision": "wikidata-20260805-all-json"
+}

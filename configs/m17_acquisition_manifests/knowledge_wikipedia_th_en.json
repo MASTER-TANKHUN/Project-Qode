@@ -1,0 +1,1804 @@
+{
+  "allocation_id": "knowledge_wikipedia_th_en",
+  "locator": "https://dumps.wikimedia.org/",
+  "manifest_kind": "http_object_manifest",
+  "metadata_only": true,
+  "object_count": 298,
+  "objects": [
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-site_stats.sql.gz",
+      "sha1": "af4172744bd8782272eeb0e2aaf4ed60f49e7632",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-site_stats.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-image.sql.gz",
+      "sha1": "2911cc644281c41376c4cf696b6eac9a485a82e1",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-image.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pagelinks.sql.gz",
+      "sha1": "2980639f6422fd8979d30b42265582785299c0f8",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pagelinks.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-categorylinks.sql.gz",
+      "sha1": "7b4f943073f71c930a16d4b70f873e59bfbd7461",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-categorylinks.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-imagelinks.sql.gz",
+      "sha1": "3d958648bf80a4ccaa593f3fb16fa140f87d2dea",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-imagelinks.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-templatelinks.sql.gz",
+      "sha1": "8a0e9ae3a83a37b8c29391677a2e39ac098716fb",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-templatelinks.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-linktarget.sql.gz",
+      "sha1": "430cd0ac6adbad6360d90732f9b15372b45e2acb",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-linktarget.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-externallinks.sql.gz",
+      "sha1": "d9dae73439736e8d9e9defc5b90c220e751a22db",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-externallinks.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-langlinks.sql.gz",
+      "sha1": "2bbe952bd34358f362547267096278f0c8844ac3",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-langlinks.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-user_groups.sql.gz",
+      "sha1": "7d24013a138f2303d59d6a69227c80e216055870",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-user_groups.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-user_former_groups.sql.gz",
+      "sha1": "6e8dca09b7b7acf045555f2b3f0a5e74dbede188",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-user_former_groups.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-category.sql.gz",
+      "sha1": "0d26d2f880c6d34d55f5384dba296be069c76fc2",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-category.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-page.sql.gz",
+      "sha1": "da4f34b75de78746c32538a70ec0010654328acf",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-page.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-page_restrictions.sql.gz",
+      "sha1": "91bbe0e2aa41aa0a9c25fb8f518d66391e12e40b",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-page_restrictions.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-page_props.sql.gz",
+      "sha1": "b62ea400d0b6aa187fdc274cd4e98cdc8658e463",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-page_props.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-protected_titles.sql.gz",
+      "sha1": "9e10020064ed06a009806de6a71b419d3b3e7141",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-protected_titles.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-redirect.sql.gz",
+      "sha1": "448446698ab5edbe756ca92c39b217790e4bfb56",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-redirect.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-iwlinks.sql.gz",
+      "sha1": "773e75b015a8a61af4f3bc8b9e4dea683128f259",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-iwlinks.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-geo_tags.sql.gz",
+      "sha1": "653a7d9bea5ec31ce22e61354ba15e51b9f22129",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-geo_tags.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-change_tag.sql.gz",
+      "sha1": "8edddf23cd8767f4409f9c0587f280d16b129b42",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-change_tag.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-change_tag_def.sql.gz",
+      "sha1": "1be15d937c4c6847e9db6696e1a9b3dfc80cfcdc",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-change_tag_def.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-flaggedpages.sql.gz",
+      "sha1": "a89ff2103e45c29c266b0333bfa9e616320bd7fa",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-flaggedpages.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-flaggedrevs.sql.gz",
+      "sha1": "85830d21a4f4491d849be924a58f619940dc9d1c",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-flaggedrevs.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-flaggedpage_config.sql.gz",
+      "sha1": "27022fbe409eb07b4e94ce578e7f9c7bb085b81f",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-flaggedpage_config.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-flaggedrevs_promote.sql.gz",
+      "sha1": "2fe370efce03a30b01a878462ba4314f738e6000",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-flaggedrevs_promote.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-flaggedrevs_statistics.sql.gz",
+      "sha1": "9cab206e649e899404ae332cc1a2ecc9f4279250",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-flaggedrevs_statistics.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-sites.sql.gz",
+      "sha1": "7b201fa9171e082d20edec039295f172fef3bb5d",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-sites.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-wbc_entity_usage.sql.gz",
+      "sha1": "2499f2e37f6f119a97cf009aa704fa454db956cc",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-wbc_entity_usage.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-babel.sql.gz",
+      "sha1": "6f556bf193015d0d6382225460011c5f3f3ddd0b",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-babel.sql.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-siteinfo-namespaces.json.gz",
+      "sha1": "4d66efa288c305351643a098a28eb395359306d7",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-siteinfo-namespaces.json.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-siteinfo2-namespacesv2.json.gz",
+      "sha1": "25475288d85fe1f7f82b5de31a822ae29679e3b2",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-siteinfo2-namespacesv2.json.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-all-titles-in-ns0.gz",
+      "sha1": "0013e319cb62a7169dbf3531e46bf0932e7d50ec",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-all-titles-in-ns0.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-all-titles.gz",
+      "sha1": "70cde468040d54a3f3bfe0df3f4a92edc760cf5b",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-all-titles.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history1.xml.gz",
+      "sha1": "00a096fdc818065a93385bdda78ea3618dcb8d17",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history1.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history2.xml.gz",
+      "sha1": "a68fbd506233c1624d97d97dd5ade938fefa0577",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history2.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history3.xml.gz",
+      "sha1": "d73bda1b04215c6831924640ced8b60277ad03d8",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history3.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history4.xml.gz",
+      "sha1": "920983f15cdfdd4aeab3dde2ff0d4dbb61ffe0ce",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history4.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history5.xml.gz",
+      "sha1": "6f0a10e9a1ea623d1b722f3ce49771a2f4627280",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history5.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history6.xml.gz",
+      "sha1": "97fdd1b0c7ae8f015983a7007ea541939a0a5f05",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history6.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history7.xml.gz",
+      "sha1": "3adabb8594c440638b3cad8826e0b79d717d8891",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history7.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history8.xml.gz",
+      "sha1": "5a12437c3ee2e9ea16aaf9650523eb25ad16d429",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history8.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history9.xml.gz",
+      "sha1": "6a7fb0192a7d5ad33e86b1fa3640c2eac0bbc246",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history9.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history10.xml.gz",
+      "sha1": "f379d0a0a52f7441a2b48d902ede49051c18e515",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history10.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history11.xml.gz",
+      "sha1": "9891093232af4bf887a061dd43837cc899e68f31",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history11.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history12.xml.gz",
+      "sha1": "c09850da48f7e45dd3f217385d3a97ad030f0e01",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history12.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history13.xml.gz",
+      "sha1": "f4af13fad2cd0a8efb7e25a692624482509289fc",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history13.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history14.xml.gz",
+      "sha1": "21f0a61eb1a9e748e6a7be9fcb3c4bfb82fca7c0",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history14.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history15.xml.gz",
+      "sha1": "148b2354de877172699859a88eea1a041d962dd1",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history15.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history16.xml.gz",
+      "sha1": "dab580befb32916f638605d01e2f5a5706ad7eae",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history16.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history17.xml.gz",
+      "sha1": "551f78134fb091b1eb9291c82c268209c21175a0",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history17.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history18.xml.gz",
+      "sha1": "4fc597fe98270585484cf63a6ce7cff0ed4f278d",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history18.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history19.xml.gz",
+      "sha1": "ec3b4459ce5c28fcdb8f868e098f487015eade9c",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history19.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history20.xml.gz",
+      "sha1": "c968fbb6967094596461ef6b2331f703d7ecbc95",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history20.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history21.xml.gz",
+      "sha1": "6bae52b9faeed120813cb9de8f348f7a5daec713",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history21.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history22.xml.gz",
+      "sha1": "7191778cf55bef3c3aa1c13cd417e4e138757360",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history22.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history23.xml.gz",
+      "sha1": "0de3050aead6cd738dd9d5b858dd213916558a5f",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history23.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history24.xml.gz",
+      "sha1": "6f5f2c588231bdcf7c7fdaa651c019cdd500e477",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history24.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history25.xml.gz",
+      "sha1": "afb34debbb2ff9b329b009a19e6c8bbd09c468fc",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history25.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history26.xml.gz",
+      "sha1": "b09c389ce07b18e4984772d5e4fce99a16e581f1",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history26.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history27.xml.gz",
+      "sha1": "f23d38360960f92aa78de8218ca91236879702a8",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history27.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current1.xml.gz",
+      "sha1": "f00a3ee14e2a61826aae2f02e2c0a684888dd9cb",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current1.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current2.xml.gz",
+      "sha1": "1792305da440178929df9a3c696a773b449c30c9",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current2.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current3.xml.gz",
+      "sha1": "3dd92d2a8a395616cf20801af0320ffb12b07c96",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current3.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current4.xml.gz",
+      "sha1": "ad7cab693dc55e16fc7d7f63444f60b7e3356792",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current4.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current5.xml.gz",
+      "sha1": "d3c0e404b8be2b37f690940029ee6abc2d0b3799",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current5.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current6.xml.gz",
+      "sha1": "91e89714b143898c05457fac5a91ccf8d5ee0b9c",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current6.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current7.xml.gz",
+      "sha1": "59db96da015b94b1f5ed60011294fa840f3b6be1",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current7.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current8.xml.gz",
+      "sha1": "3607fb7f2b7b143f1bd1261712d21d6d2117756d",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current8.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current9.xml.gz",
+      "sha1": "a6f3b6adf9c183ff331f15f7f1a80e7cbd60df7c",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current9.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current10.xml.gz",
+      "sha1": "3c628a38099561d661671ca018c4cef1ac77fbdb",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current10.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current11.xml.gz",
+      "sha1": "2e66abced0cef781f9d1b107120e1ded22d569ef",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current11.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current12.xml.gz",
+      "sha1": "5606058d46369ac3ba00fe18ac950a88a053335c",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current12.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current13.xml.gz",
+      "sha1": "d78509f808b8818a91a72baa4f778094375ab403",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current13.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current14.xml.gz",
+      "sha1": "1e64e04203e4dd8ba70e6284c8430a6c0f3b3abf",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current14.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current15.xml.gz",
+      "sha1": "10f7dba4a93786274058f41c8906ddd47bcd0cea",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current15.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current16.xml.gz",
+      "sha1": "5358e301a6b569c96dd3e3680b876b642ed862d3",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current16.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current17.xml.gz",
+      "sha1": "4d1c973f98df5ec5a1cf8f4f908d2dc1047ad398",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current17.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current18.xml.gz",
+      "sha1": "1f12d800f30a4b8cffabbac2c9074752255779ee",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current18.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current19.xml.gz",
+      "sha1": "f122585c7056c60615f981b08615acfa5d867c46",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current19.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current20.xml.gz",
+      "sha1": "57c857ef4a244f6ecd52d6c12ea1b5132b96c189",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current20.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current21.xml.gz",
+      "sha1": "7c3903d58943392cdf523abf801f73a0192f72db",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current21.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current22.xml.gz",
+      "sha1": "a8efb3058ff6922b26f9fd3d4ecc744774c346b7",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current22.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current23.xml.gz",
+      "sha1": "9f949e078eddcd378e97d60718e8ee24925a046c",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current23.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current24.xml.gz",
+      "sha1": "291a0281eb4c730eddbdf9ed5445062878b7a29c",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current24.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current25.xml.gz",
+      "sha1": "5a32e89a83b336b4373495d7586393d0894f6b7d",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current25.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current26.xml.gz",
+      "sha1": "f39e1f0f8a77ddc46998c7593dea029d827b7268",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current26.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current27.xml.gz",
+      "sha1": "c102c3f995897cb09664ab2e1b559d500163192b",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current27.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles1.xml.gz",
+      "sha1": "5a862e0485eaaf685a763a1d0cd15030892540e4",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles1.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles2.xml.gz",
+      "sha1": "76d1e46604178765d731ca81ff76c98d1070b61c",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles2.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles3.xml.gz",
+      "sha1": "41fb094aa1d4a700cc92534870dff100a365a0ca",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles3.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles4.xml.gz",
+      "sha1": "25eb0660477e2fb1cabe81300c95a96bb9da2092",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles4.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles5.xml.gz",
+      "sha1": "8a7210914b54e0e94676c01407f80c100db9070d",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles5.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles6.xml.gz",
+      "sha1": "45028a1360e24e34bbbfec3a67b83dc5adb6defa",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles6.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles7.xml.gz",
+      "sha1": "7c47dbf7b37fa9902ece6fe257382770af4b25bf",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles7.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles8.xml.gz",
+      "sha1": "d1a2c4fe64508335c682b07bde9081f08df1605a",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles8.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles9.xml.gz",
+      "sha1": "08f95a813aac517d1e5134bb9ba852adad46f8f9",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles9.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles10.xml.gz",
+      "sha1": "7c3067dd3070d7f259960f250fa9644ba0e98bc7",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles10.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles11.xml.gz",
+      "sha1": "2cb01bccd0456e5ec70307130ceb4925c635beac",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles11.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles12.xml.gz",
+      "sha1": "ab844f0aab0f587c470f92f871ab3003204090f1",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles12.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles13.xml.gz",
+      "sha1": "ac82bbd29980f1547fc3e436fb330c2cf3b9a7e2",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles13.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles14.xml.gz",
+      "sha1": "d3cb677123475ab74bdfc09d13c6856c0244ec43",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles14.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles15.xml.gz",
+      "sha1": "a528441b7fcb6bd7a5f7fcc16e0d36f89dbdfe20",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles15.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles16.xml.gz",
+      "sha1": "c9cb27d1bbea9086b307d736e065acdc03397cf7",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles16.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles17.xml.gz",
+      "sha1": "ddd8da1f0e3e86edbc8fe9a98ee2d6154ca8de22",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles17.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles18.xml.gz",
+      "sha1": "22c9afb1e79bb4fb2c0b5f70fd440286b2196709",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles18.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles19.xml.gz",
+      "sha1": "bbb3612c8d03a42b616ff575a702b4ac45d97192",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles19.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles20.xml.gz",
+      "sha1": "9d910983fbdc91877b5497ec6f6334facff58d5b",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles20.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles21.xml.gz",
+      "sha1": "d0a67105c0e4984552172ce6ef64ba5564c2aeb2",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles21.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles22.xml.gz",
+      "sha1": "a904e0ea390f3263f6015ed548369faef300b0bd",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles22.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles23.xml.gz",
+      "sha1": "ecf69c0e18d08c1f87720aca54fbf1e5f715f117",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles23.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles24.xml.gz",
+      "sha1": "d484a1cc1476218c24da9aa66d27889cdd84f874",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles24.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles25.xml.gz",
+      "sha1": "2ab0097b4b33d71a0438b25bc4636b8060484fc7",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles25.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles26.xml.gz",
+      "sha1": "c1c651b9c6bd70e680bcb2b69cdeb81aa1accac7",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles26.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles27.xml.gz",
+      "sha1": "263fe1287ce63401a1ea810e4791841d27f74caa",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles27.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-history.xml.gz",
+      "sha1": "15e5589525fa0a98c14cc3ea13430609698e3b46",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-history.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-meta-current.xml.gz",
+      "sha1": "abe9db6cd6c8520edb936cbcaa80089ead3be038",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-meta-current.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-stub-articles.xml.gz",
+      "sha1": "6e281bc262665459728265fe84761c6615ee8d0e",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-stub-articles.xml.gz"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles1.xml-p1p41242.bz2",
+      "sha1": "97ea1ad5a871e951ddadaaf199f69b1ddf121b34",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles1.xml-p1p41242.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles2.xml-p41243p151573.bz2",
+      "sha1": "fd7491dab04a88ecefb09365d26618409412bba4",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles2.xml-p41243p151573.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles3.xml-p151574p311329.bz2",
+      "sha1": "c0a09da8514cc635a6962dff90169dd149735d28",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles3.xml-p151574p311329.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles4.xml-p311330p558391.bz2",
+      "sha1": "a46170b8ca36b95acf090c7c25f2ad9e71a2597d",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles4.xml-p311330p558391.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles5.xml-p558392p958045.bz2",
+      "sha1": "94279d4c2e1c6d00f1843e7be2deb82d9f5300c2",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles5.xml-p558392p958045.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles6.xml-p958046p1483661.bz2",
+      "sha1": "c8b6d725dd974c3e941039c695e971f6ec76e1d6",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles6.xml-p958046p1483661.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles7.xml-p1483662p2134111.bz2",
+      "sha1": "1d005853cf2c22a03e8cd06781513f361689f33f",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles7.xml-p1483662p2134111.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles8.xml-p2134112p2936260.bz2",
+      "sha1": "1677c262c1059729eb1b25d0c0666c6f0982b624",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles8.xml-p2134112p2936260.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles9.xml-p2936261p4045402.bz2",
+      "sha1": "389ebb0e45336dd02ebdff5199a17c0d057b9a26",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles9.xml-p2936261p4045402.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles10.xml-p4045403p5399366.bz2",
+      "sha1": "8a833ce4a3f176128da2ae934f2df95079b9cc87",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles10.xml-p4045403p5399366.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles11.xml-p5399367p6899366.bz2",
+      "sha1": "dac56e1c29791964ddc6d2529d53c353df6b76f5",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles11.xml-p5399367p6899366.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles11.xml-p6899367p7054859.bz2",
+      "sha1": "973627d9b13974afeb5ebc3e07de80f87900c906",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles11.xml-p6899367p7054859.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles12.xml-p7054860p8554859.bz2",
+      "sha1": "5088c0cd2cee6f9069b41022d4f8f400f1743718",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles12.xml-p7054860p8554859.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles12.xml-p8554860p9172788.bz2",
+      "sha1": "a80aa4fe7dcc74928b3149091dbb160a603792cb",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles12.xml-p8554860p9172788.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles13.xml-p9172789p10672788.bz2",
+      "sha1": "2be375d0887f7d587f6c5ddd93a44ecb10b9cb6d",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles13.xml-p9172789p10672788.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles13.xml-p10672789p11659682.bz2",
+      "sha1": "130ae48f202a07ff24a61d1527a83f04ce623498",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles13.xml-p10672789p11659682.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles14.xml-p11659683p13159682.bz2",
+      "sha1": "b94e11471220917ea4151542c2239efb742639b3",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles14.xml-p11659683p13159682.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles14.xml-p13159683p14324602.bz2",
+      "sha1": "d453694a44f0e380d139b92786545d3df628098a",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles14.xml-p13159683p14324602.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles15.xml-p14324603p15824602.bz2",
+      "sha1": "2459b8b97f69732836dfaaa4624f3dfc191dfe25",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles15.xml-p14324603p15824602.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles15.xml-p15824603p17324602.bz2",
+      "sha1": "99b263e8e39b6e121527339e5334ed388f38dbad",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles15.xml-p15824603p17324602.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles15.xml-p17324603p17460152.bz2",
+      "sha1": "c85734dd554f356b5b5957b168fd4abbba2a9804",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles15.xml-p17324603p17460152.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles16.xml-p17460153p18960152.bz2",
+      "sha1": "549db3d1a323595f96fc7691e45d6ff7322711fb",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles16.xml-p17460153p18960152.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles16.xml-p18960153p20460152.bz2",
+      "sha1": "965b5ab5e5635b7aaf706d3ea3ffb5e084e21c67",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles16.xml-p18960153p20460152.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles16.xml-p20460153p20570392.bz2",
+      "sha1": "928d59d52b0eb2667cc1ad5951b467435df0a2e3",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles16.xml-p20460153p20570392.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles17.xml-p20570393p22070392.bz2",
+      "sha1": "cc73768a38a0f14cc91a86774021a34885c4829c",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles17.xml-p20570393p22070392.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles17.xml-p22070393p23570392.bz2",
+      "sha1": "e964676fea635cfa293df646737d202b111a0b8b",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles17.xml-p22070393p23570392.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles17.xml-p23570393p23716197.bz2",
+      "sha1": "d464207d572bd26e68abadfcdefd32fd0b7774ba",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles17.xml-p23570393p23716197.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles18.xml-p23716198p25216197.bz2",
+      "sha1": "c936067a2e6dc0f1a631a04483edd181395eb729",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles18.xml-p23716198p25216197.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles18.xml-p25216198p26716197.bz2",
+      "sha1": "f6a5f07f74f18989c8b93300eef0f241acb3aeee",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles18.xml-p25216198p26716197.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles18.xml-p26716198p27121850.bz2",
+      "sha1": "6bb3a36207dd189dc36b555493a9afe1148e0eb2",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles18.xml-p26716198p27121850.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles19.xml-p27121851p28621850.bz2",
+      "sha1": "5bb1de0575e68171c2701de5ce5f1ea6c58c7c05",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles19.xml-p27121851p28621850.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles19.xml-p28621851p30121850.bz2",
+      "sha1": "7623e95a12c17f0c557f8ae58cb90bc8ded3010d",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles19.xml-p28621851p30121850.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles19.xml-p30121851p31308442.bz2",
+      "sha1": "f6e12522d63f7e4126a14532058a7c86badc04eb",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles19.xml-p30121851p31308442.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles20.xml-p31308443p32808442.bz2",
+      "sha1": "fe6b33701da054314ecfcd0f0f12a1247bbc38ac",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles20.xml-p31308443p32808442.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles20.xml-p32808443p34308442.bz2",
+      "sha1": "0aa273e00faf765a4b12a2c32207e2d89ba0a161",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles20.xml-p32808443p34308442.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles20.xml-p34308443p35522432.bz2",
+      "sha1": "d64b8e2af1a0ed74ffa59cf5b5af230ac2b2e078",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles20.xml-p34308443p35522432.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles21.xml-p35522433p37022432.bz2",
+      "sha1": "53e26241fafeda277e540bab0aaa8fa7e294275a",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles21.xml-p35522433p37022432.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles21.xml-p37022433p38522432.bz2",
+      "sha1": "f8511a9fed20cf2ae8eedd1704a1ff0a21199907",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles21.xml-p37022433p38522432.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles21.xml-p38522433p39996245.bz2",
+      "sha1": "181719421e0eea7320809956b89c4413be00b492",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles21.xml-p38522433p39996245.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles22.xml-p39996246p41496245.bz2",
+      "sha1": "98289d3f8325a77d79073206d7622208c84f0926",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles22.xml-p39996246p41496245.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles22.xml-p41496246p42996245.bz2",
+      "sha1": "d2b6a69fb9df63666e916f1cc057bc7f6a5e8ee8",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles22.xml-p41496246p42996245.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles22.xml-p42996246p44496245.bz2",
+      "sha1": "14b37d6a85be49f8059e4a4e6cd45db14890debd",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles22.xml-p42996246p44496245.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles22.xml-p44496246p44788941.bz2",
+      "sha1": "045b4232671bebf08add6df2cb35302595f350de",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles22.xml-p44496246p44788941.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles23.xml-p44788942p46288941.bz2",
+      "sha1": "a4d9abc1b368043e18597134b697c461b559d04c",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles23.xml-p44788942p46288941.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles23.xml-p46288942p47788941.bz2",
+      "sha1": "601221866232afd745c6402c79959adb584dcbb9",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles23.xml-p46288942p47788941.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles23.xml-p47788942p49288941.bz2",
+      "sha1": "84c394494506f7f9c5d6cc3dd8dc9c63696ae1db",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles23.xml-p47788942p49288941.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles23.xml-p49288942p50564553.bz2",
+      "sha1": "df8a1fd41e2b975f1f7c1eddadc9e6b18b702379",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles23.xml-p49288942p50564553.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles24.xml-p50564554p52064553.bz2",
+      "sha1": "0c49203743c0dd2dac8ab53c638564239e897200",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles24.xml-p50564554p52064553.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles24.xml-p52064554p53564553.bz2",
+      "sha1": "147205ade4323ea2574391f7b7019b6dd13415b8",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles24.xml-p52064554p53564553.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles24.xml-p53564554p55064553.bz2",
+      "sha1": "e96037a35c11c9b979dfc843d1dcc5e5e279f3aa",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles24.xml-p53564554p55064553.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles24.xml-p55064554p56564553.bz2",
+      "sha1": "c24f74113486b502d15f0e937f93f7f2b3506ce9",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles24.xml-p55064554p56564553.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles24.xml-p56564554p57025655.bz2",
+      "sha1": "8ebb6212826a73a95cf2cea6b61aa997b626e5d7",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles24.xml-p56564554p57025655.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles25.xml-p57025656p58525655.bz2",
+      "sha1": "36e8c6000ccb15c0dac394bb316c4a9078260cbf",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles25.xml-p57025656p58525655.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles25.xml-p58525656p60025655.bz2",
+      "sha1": "a6cb04caa35ca2cf8507836b56b5a7e435d9a604",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles25.xml-p58525656p60025655.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles25.xml-p60025656p61525655.bz2",
+      "sha1": "fd7ca49ecfa06a6804dd509daef1aa4c1617fc1b",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles25.xml-p60025656p61525655.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles25.xml-p61525656p62585850.bz2",
+      "sha1": "ea06a85d7c62cfeb8cf765d5e89bcc4899db1f76",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles25.xml-p61525656p62585850.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles26.xml-p62585851p63975909.bz2",
+      "sha1": "32e0f039f306f3f721e964e8247490555e42cc8b",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles26.xml-p62585851p63975909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles27.xml-p63975910p65475909.bz2",
+      "sha1": "05ca7057e9678ff6833d72e20ceecad48ba810d6",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles27.xml-p63975910p65475909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles27.xml-p65475910p66975909.bz2",
+      "sha1": "7f5e2159c7f4b507258a2951e2b764d7e1d20ee8",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles27.xml-p65475910p66975909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles27.xml-p66975910p68475909.bz2",
+      "sha1": "d098569589e42be4f0e91924b7d24839e63d983b",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles27.xml-p66975910p68475909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles27.xml-p68475910p69975909.bz2",
+      "sha1": "74b4de2f36106de5a587c531d38d1c3529cadd60",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles27.xml-p68475910p69975909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles27.xml-p69975910p71475909.bz2",
+      "sha1": "e71a75cae0e1917518ce1390c03a456e6d298689",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles27.xml-p69975910p71475909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles27.xml-p71475910p72975909.bz2",
+      "sha1": "11e04c41b767ee6c8e7e69015b5493b0875638ec",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles27.xml-p71475910p72975909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles27.xml-p72975910p74475909.bz2",
+      "sha1": "39f92f2b34674f64a62a43f9f1cecfd2eec5cb03",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles27.xml-p72975910p74475909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles27.xml-p74475910p75975909.bz2",
+      "sha1": "525874744a7dc897268439a796e30706c3b1327d",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles27.xml-p74475910p75975909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles27.xml-p75975910p77475909.bz2",
+      "sha1": "9f280a1cd30e3c0890a3cc8a6e0d9829668f2ea9",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles27.xml-p75975910p77475909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles27.xml-p77475910p78975909.bz2",
+      "sha1": "c824ef0e348428f1f486609964bec317258f1ad4",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles27.xml-p77475910p78975909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles27.xml-p78975910p80475909.bz2",
+      "sha1": "26fa89e673f5c3e2d554678ccda7d76b98c4a60d",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles27.xml-p78975910p80475909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles27.xml-p80475910p81975909.bz2",
+      "sha1": "64113a562b80ca561adc7e17a1e8e70966ae771e",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles27.xml-p80475910p81975909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles27.xml-p81975910p83475909.bz2",
+      "sha1": "a1e3d4eaa46cab25e202c0b85c31ad07ee5b5c03",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles27.xml-p81975910p83475909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles27.xml-p83475910p83869629.bz2",
+      "sha1": "5218532e404a1ee14d99e247d47aba92eff99c31",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles27.xml-p83475910p83869629.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-articles.xml.bz2",
+      "sha1": "41654af3b2cb8eddc0433293de2964ac4598397b",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-articles.xml.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current1.xml-p1p41242.bz2",
+      "sha1": "475ae348aedaee78851d0ec29d6213cf256486ac",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current1.xml-p1p41242.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current2.xml-p41243p151573.bz2",
+      "sha1": "a35fac683089303e18f06bee07da5496e7c5e086",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current2.xml-p41243p151573.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current3.xml-p151574p311329.bz2",
+      "sha1": "6ed7bcccf9b2b7281fc62f31a9f1007d9bf9fd6e",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current3.xml-p151574p311329.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current4.xml-p311330p558391.bz2",
+      "sha1": "21bdf5c2f1511ed445daa4242ec5ff86aa6e3262",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current4.xml-p311330p558391.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current5.xml-p558392p958045.bz2",
+      "sha1": "840e6cea2431729591221b2cd2ad62b61f7090aa",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current5.xml-p558392p958045.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current6.xml-p958046p1483661.bz2",
+      "sha1": "e6ed6441ccf160dd7a073801bae95e6bb330a30c",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current6.xml-p958046p1483661.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current7.xml-p1483662p2134111.bz2",
+      "sha1": "ae99c94669ee3246f7e58342656b5b1f426e987c",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current7.xml-p1483662p2134111.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current8.xml-p2134112p2936260.bz2",
+      "sha1": "b3d37bcdf4191bc4d388c042de3c4b8026cb541e",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current8.xml-p2134112p2936260.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current9.xml-p2936261p4045402.bz2",
+      "sha1": "0e640f2167527901ed26a0fe82ff26cd70dfbbcd",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current9.xml-p2936261p4045402.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current10.xml-p4045403p5399366.bz2",
+      "sha1": "ec75583871c2d4eec572c17b9e42c29aa0e93c04",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current10.xml-p4045403p5399366.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current11.xml-p5399367p6899366.bz2",
+      "sha1": "5a420fa1d1c2701e74b321702134359d4ce88619",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current11.xml-p5399367p6899366.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current11.xml-p6899367p7054859.bz2",
+      "sha1": "e536591a4fd09ccfa4d15e239b939e5dbc6932ac",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current11.xml-p6899367p7054859.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current12.xml-p7054860p8554859.bz2",
+      "sha1": "e04d8af985654f289480bec5300ae4334568deb7",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current12.xml-p7054860p8554859.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current12.xml-p8554860p9172788.bz2",
+      "sha1": "3eb68af4a9c3961c050a901dbb5bae672bc457de",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current12.xml-p8554860p9172788.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current13.xml-p9172789p10672788.bz2",
+      "sha1": "0f1eb649cc77deed540189185413116d38330d9e",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current13.xml-p9172789p10672788.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current13.xml-p10672789p11659682.bz2",
+      "sha1": "bfb00f024c40754fadd9a587828f35fac8993431",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current13.xml-p10672789p11659682.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current14.xml-p11659683p13159682.bz2",
+      "sha1": "18b733940b0da2eb92376a84d4a3dd07112f48c4",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current14.xml-p11659683p13159682.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current14.xml-p13159683p14324602.bz2",
+      "sha1": "1fb90109a99fdd4201a8e17ac77200e86976f7a7",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current14.xml-p13159683p14324602.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current15.xml-p14324603p15824602.bz2",
+      "sha1": "84818043891c7b75b45bea259840512a42988d66",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current15.xml-p14324603p15824602.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current15.xml-p15824603p17324602.bz2",
+      "sha1": "82553acaab4b88c2148e556954b0cf80ccac4e1b",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current15.xml-p15824603p17324602.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current15.xml-p17324603p17460152.bz2",
+      "sha1": "27ae8f0e3ba41392a85275c2b2971732997d5301",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current15.xml-p17324603p17460152.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current16.xml-p17460153p18960152.bz2",
+      "sha1": "31e3ee0c69dcd510439c94e8dfd8f85433b05509",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current16.xml-p17460153p18960152.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current16.xml-p18960153p20460152.bz2",
+      "sha1": "2b473fee20c71e6c3c30a77125ecd8a955dfb153",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current16.xml-p18960153p20460152.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current16.xml-p20460153p20570392.bz2",
+      "sha1": "bd4eb044f84125f6144b3a188f6cf1f6546fc277",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current16.xml-p20460153p20570392.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current17.xml-p20570393p22070392.bz2",
+      "sha1": "26021954d0c01ef88ff1a32a707deba80e53c14a",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current17.xml-p20570393p22070392.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current17.xml-p22070393p23570392.bz2",
+      "sha1": "46def1dced4ddf55fb230f716756425208f46bf6",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current17.xml-p22070393p23570392.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current17.xml-p23570393p23716197.bz2",
+      "sha1": "62c401424b3aaa9d9df881575fcc1f1f4eb957f9",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current17.xml-p23570393p23716197.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current18.xml-p23716198p25216197.bz2",
+      "sha1": "baaa9c8eba38e8f5e4986999030ac1d66a65281f",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current18.xml-p23716198p25216197.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current18.xml-p25216198p26716197.bz2",
+      "sha1": "2019178761eadb750da1f3cd9f048a5151821026",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current18.xml-p25216198p26716197.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current18.xml-p26716198p27121850.bz2",
+      "sha1": "91d12b829c0a3a7291a8738d173c69df4284bc56",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current18.xml-p26716198p27121850.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current19.xml-p27121851p28621850.bz2",
+      "sha1": "5d2e335cec19634c4814624962291f6526c2681d",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current19.xml-p27121851p28621850.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current19.xml-p28621851p30121850.bz2",
+      "sha1": "949a1a03e6e1f82083184cd23e4c6a53b870c378",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current19.xml-p28621851p30121850.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current19.xml-p30121851p31308442.bz2",
+      "sha1": "a04365fe502a8ac7cc312b9ef362875bcaf9fa70",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current19.xml-p30121851p31308442.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current20.xml-p31308443p32808442.bz2",
+      "sha1": "edc171a3226a0687e42a7003241cdace9c43d44b",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current20.xml-p31308443p32808442.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current20.xml-p32808443p34308442.bz2",
+      "sha1": "b7fdbf27f790b3223678bcec93d9722a07acc070",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current20.xml-p32808443p34308442.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current20.xml-p34308443p35522432.bz2",
+      "sha1": "4638e574044790b2a0b5946ce91820bb9494fd32",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current20.xml-p34308443p35522432.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current21.xml-p35522433p37022432.bz2",
+      "sha1": "b285a0b4c48e949f1d805d3009dcd837aa33c847",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current21.xml-p35522433p37022432.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current21.xml-p37022433p38522432.bz2",
+      "sha1": "ba06be73c881d8e79012c1c6ebe5f550a7819466",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current21.xml-p37022433p38522432.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current21.xml-p38522433p39996245.bz2",
+      "sha1": "b1b7b84b929a32e8d3ddfff9906a8c42c1ab99db",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current21.xml-p38522433p39996245.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current22.xml-p39996246p41496245.bz2",
+      "sha1": "31ca2b8b82e99158ae711a312ceb5114fe58b8a6",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current22.xml-p39996246p41496245.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current22.xml-p41496246p42996245.bz2",
+      "sha1": "e22755650d55af3458ad47cc4cee4de767b45a8f",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current22.xml-p41496246p42996245.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current22.xml-p42996246p44496245.bz2",
+      "sha1": "75442743e63da476a9a0fb04ae898397eba1c2be",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current22.xml-p42996246p44496245.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current22.xml-p44496246p44788941.bz2",
+      "sha1": "2ce73a672ec644d6b817d870528e1a44a260db0c",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current22.xml-p44496246p44788941.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current23.xml-p44788942p46288941.bz2",
+      "sha1": "499ef2520d7e637c926c8c1901b8cbe92bd29266",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current23.xml-p44788942p46288941.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current23.xml-p46288942p47788941.bz2",
+      "sha1": "e6a28b11279b7bdda695ff24e93961b963ec9cc6",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current23.xml-p46288942p47788941.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current23.xml-p47788942p49288941.bz2",
+      "sha1": "92555f219d4c3586fcbf1c27ba4061f748a371b5",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current23.xml-p47788942p49288941.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current23.xml-p49288942p50564553.bz2",
+      "sha1": "1109be29cef3358358440293438e2d024ba898d5",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current23.xml-p49288942p50564553.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current24.xml-p50564554p52064553.bz2",
+      "sha1": "81054a9125c4229b6217a35eb5a41474d04bc007",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current24.xml-p50564554p52064553.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current24.xml-p52064554p53564553.bz2",
+      "sha1": "7b4404f807300e308b980c44464658ce7d14866a",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current24.xml-p52064554p53564553.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current24.xml-p53564554p55064553.bz2",
+      "sha1": "18b2ce1c4f9aadb2441c808435d8e7b836afa136",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current24.xml-p53564554p55064553.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current24.xml-p55064554p56564553.bz2",
+      "sha1": "293a2386f3465ceaf4943c3fe13337e533491d35",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current24.xml-p55064554p56564553.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current24.xml-p56564554p57025655.bz2",
+      "sha1": "0d848f6b50b5e6f774ca13027b62a305d1780e99",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current24.xml-p56564554p57025655.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current25.xml-p57025656p58525655.bz2",
+      "sha1": "47165adb29ffade71e3a626e4e6fd48b64c7b867",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current25.xml-p57025656p58525655.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current25.xml-p58525656p60025655.bz2",
+      "sha1": "215c6c6b93f047bdcdd4ec1a919404b54dd535f6",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current25.xml-p58525656p60025655.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current25.xml-p60025656p61525655.bz2",
+      "sha1": "453f832137476e963138d7c9dcf7dd178cf2e01d",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current25.xml-p60025656p61525655.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current25.xml-p61525656p62585850.bz2",
+      "sha1": "ee7437a7cf77ba5df20fc0e59c7f8408812f7deb",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current25.xml-p61525656p62585850.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current26.xml-p62585851p63975909.bz2",
+      "sha1": "2d682a528d311d96b42dc7ae3612821bf627a78c",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current26.xml-p62585851p63975909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current27.xml-p63975910p65475909.bz2",
+      "sha1": "56dd40c765447517a06c070b44b489e58d88fd93",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current27.xml-p63975910p65475909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current27.xml-p65475910p66975909.bz2",
+      "sha1": "6b47d6857350d0eac1ca65f08199d6d8c6a35b96",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current27.xml-p65475910p66975909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current27.xml-p66975910p68475909.bz2",
+      "sha1": "3ba3befc596ad71e145e6795cae503729eeeec45",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current27.xml-p66975910p68475909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current27.xml-p68475910p69975909.bz2",
+      "sha1": "344bd15d6190d95305c3df13296608e4da1211dd",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current27.xml-p68475910p69975909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current27.xml-p69975910p71475909.bz2",
+      "sha1": "92eb81fef7943b24b3f19eaddd28786c28154fc5",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current27.xml-p69975910p71475909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current27.xml-p71475910p72975909.bz2",
+      "sha1": "a0567847effef1ecb16f22ecc87734cd0a4bc8d1",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current27.xml-p71475910p72975909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current27.xml-p72975910p74475909.bz2",
+      "sha1": "3da841a0dc6cca315959b9998502fed63e464cb1",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current27.xml-p72975910p74475909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current27.xml-p74475910p75975909.bz2",
+      "sha1": "7ac9b64ba20060626fcbad17ca14cf36232346f5",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current27.xml-p74475910p75975909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current27.xml-p75975910p77475909.bz2",
+      "sha1": "ae60645418d544fdae41a186e061922ddc295564",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current27.xml-p75975910p77475909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current27.xml-p77475910p78975909.bz2",
+      "sha1": "97412c0f1b7f8b509f29a00ccc75abd54802c050",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current27.xml-p77475910p78975909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current27.xml-p78975910p80475909.bz2",
+      "sha1": "ad3bd27510dc4ac2afb1a87e5df8f0ff468a415b",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current27.xml-p78975910p80475909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current27.xml-p80475910p81975909.bz2",
+      "sha1": "e41a11ddf7da1323702d21c2a158682b8089f500",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current27.xml-p80475910p81975909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current27.xml-p81975910p83475909.bz2",
+      "sha1": "dd21591dbec6ea9312c5e3ad035979024f25226a",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current27.xml-p81975910p83475909.bz2"
+    },
+    {
+      "family": "enwiki",
+      "name": "enwiki-20260801-pages-meta-current27.xml-p83475910p83869629.bz2",
+      "sha1": "a2d3246f8241d0115e460b8ed69e862de9c268ab",
+      "url": "https://dumps.wikimedia.org/enwiki/20260801/enwiki-20260801-pages-meta-current27.xml-p83475910p83869629.bz2"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-site_stats.sql.gz",
+      "sha1": "2fce9591ef95c7c7357d0ebbe1d953ff983cb870",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-site_stats.sql.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-image.sql.gz",
+      "sha1": "8054c6a00cf188dc4fb3371920357d680a0af7b9",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-image.sql.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-pagelinks.sql.gz",
+      "sha1": "955c3dfb1933d39994300c82c156e2101960fda8",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-pagelinks.sql.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-categorylinks.sql.gz",
+      "sha1": "60391d7538910c30e2f0255fc127920752e0fb9f",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-categorylinks.sql.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-imagelinks.sql.gz",
+      "sha1": "b769108f70408a0f739056e74b39a911cbfbc2a0",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-imagelinks.sql.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-templatelinks.sql.gz",
+      "sha1": "9439e757d024255fa7148ba0581400ea7adb973b",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-templatelinks.sql.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-linktarget.sql.gz",
+      "sha1": "740b20944d980b9acf45618cfb4e23d976add46a",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-linktarget.sql.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-externallinks.sql.gz",
+      "sha1": "6617a20c051f70fac136718fd9ba93cf6cbfc529",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-externallinks.sql.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-langlinks.sql.gz",
+      "sha1": "2da7184747b4d21b23562f53adbcd6a552816f98",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-langlinks.sql.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-user_groups.sql.gz",
+      "sha1": "404ca79e5d7095d1ce5a827f4ecc9765881b93cf",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-user_groups.sql.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-user_former_groups.sql.gz",
+      "sha1": "8db1d69ba7c319bc6077c7629283b91be7c6eb78",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-user_former_groups.sql.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-category.sql.gz",
+      "sha1": "de20e8fed3e21a4c198c6e81a78e804f89c90954",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-category.sql.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-page.sql.gz",
+      "sha1": "ca9c9f982fd184c54746d7743d365be6f4036f7e",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-page.sql.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-page_restrictions.sql.gz",
+      "sha1": "963f81ab521ea47e313b495b67ae55737b6ccf68",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-page_restrictions.sql.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-page_props.sql.gz",
+      "sha1": "02d6881f765c94bafbbf87a3f3f5e27bdcd2bae4",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-page_props.sql.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-protected_titles.sql.gz",
+      "sha1": "09a531a65b5011fc735d39e520614ff06572bae4",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-protected_titles.sql.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-redirect.sql.gz",
+      "sha1": "f4e5c181923b65396dd3deef3f80122cb078f1d2",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-redirect.sql.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-iwlinks.sql.gz",
+      "sha1": "fbac88fb5099eec534669ae40df1d26cc51b9a2a",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-iwlinks.sql.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-geo_tags.sql.gz",
+      "sha1": "93182e9b4bf91603f70219044e6f74a0f5e92186",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-geo_tags.sql.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-change_tag.sql.gz",
+      "sha1": "0108cc09d880193b8a0e4e74f8e5f959674fa263",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-change_tag.sql.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-change_tag_def.sql.gz",
+      "sha1": "7c27272a99ebb02ca0878bbf7e8096293cfa92f2",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-change_tag_def.sql.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-sites.sql.gz",
+      "sha1": "f9128e3bb078ab4c590dc6ba8f039bddeba37896",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-sites.sql.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-wbc_entity_usage.sql.gz",
+      "sha1": "ac98b42a1828644f4f7337a445342a8f63dcb6f6",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-wbc_entity_usage.sql.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-babel.sql.gz",
+      "sha1": "08b54b0ad9609b625c0b860be5f7d14ae8e281e6",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-babel.sql.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-siteinfo-namespaces.json.gz",
+      "sha1": "b1c66953e09f9550fef34d20d1e315511f9c4d5e",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-siteinfo-namespaces.json.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-siteinfo2-namespacesv2.json.gz",
+      "sha1": "a244661f986905001ea8d07183fa966a38cc3b62",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-siteinfo2-namespacesv2.json.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-all-titles-in-ns0.gz",
+      "sha1": "a4e2947ee6c20742e862ba4a990580138c72bcb8",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-all-titles-in-ns0.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-all-titles.gz",
+      "sha1": "5ec5ed50448444b22b887e79703300b6cbae4f9c",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-all-titles.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-stub-meta-history.xml.gz",
+      "sha1": "1355bfa84bb273f9e5995496328809b77572beb6",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-stub-meta-history.xml.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-stub-meta-current.xml.gz",
+      "sha1": "926fe5419c3db3ed80207876ef8ed3ce18626904",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-stub-meta-current.xml.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-stub-articles.xml.gz",
+      "sha1": "93da89714bb53a09522198a2010ac29180ac25e1",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-stub-articles.xml.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-pages-articles.xml.bz2",
+      "sha1": "35d4e91a2940ce098e1c3eca8eb97b0a6b00b80c",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-pages-articles.xml.bz2"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-pages-meta-current.xml.bz2",
+      "sha1": "995676c7e1f0d6fa4eb89afcaac61a8c26918d90",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-pages-meta-current.xml.bz2"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-pages-logging.xml.gz",
+      "sha1": "2ebe2b6590434fc3b6abc1f4b260f17c422e11f9",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-pages-logging.xml.gz"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-pages-meta-history.xml.bz2",
+      "sha1": "0f6d08278fcfaae9c0251968365059b798ba84a8",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-pages-meta-history.xml.bz2"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-pages-meta-history.xml.7z",
+      "sha1": "09fce81b32847563e7415cea0078986fe2882973",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-pages-meta-history.xml.7z"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-pages-articles-multistream.xml.bz2",
+      "sha1": "b87f12203396173442b2fed56099ff39902fdf09",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-pages-articles-multistream.xml.bz2"
+    },
+    {
+      "family": "thwiki",
+      "name": "thwiki-20260801-pages-articles-multistream-index.txt.bz2",
+      "sha1": "fad143ac38d8204a76ff494292ecf6b55cdb00b4",
+      "url": "https://dumps.wikimedia.org/thwiki/20260801/thwiki-20260801-pages-articles-multistream-index.txt.bz2"
+    }
+  ],
+  "schema_version": "1.0",
+  "selection": {
+    "rank_rule": "sha256(family\\0name)",
+    "target_raw_bytes": 550000000
+  },
+  "source_dataset": "wikimedia_wikipedia_wikisource_direct",
+  "source_revision": "wikimedia-dump-20260801"
+}

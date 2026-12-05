@@ -1,0 +1,11 @@
+schema_version: "1.0"
+policy_id: CODE_STRICT_V1_CORRECTED_CORPUS
+confidence_threshold: 0.90
+allow: [MIT, MIT-0, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, 0BSD, Unlicense, CC0-1.0, Zlib, BSL-1.0, NCSA, PostgreSQL, PSF-2.0, Python-2.0, curl, blessing, Ruby, Artistic-2.0]
+review_tier_default: deny
+review_tier: [MPL-2.0, EPL-1.0, EPL-2.0]
+deny: [GPL, GPL-2.0, GPL-3.0, AGPL, LGPL, SSPL, RSAL, BUSL, Elastic, NOASSERTION, UNKNOWN, custom, no-license]
+resolution_order: [file_spdx, nearest_ancestor_license, package_metadata, repository_root]
+conflict_action: reject_and_quarantine
+redis_requirement: BSD-3-Clause_7.2.x_or_valkey_fallback
+generated_vendor_action: reject_and_quarantine

@@ -1,0 +1,27 @@
+{
+  "command": [
+    "C:\\Users\\OS\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\scripts\\run_benchmarks.py",
+    "--arms",
+    "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\results\\m2_2arm_40m\\runs",
+    "--baselines",
+    "--only",
+    "hellaswag",
+    "arc_challenge",
+    "piqa",
+    "winogrande",
+    "mmlu",
+    "gsm8k",
+    "lambada",
+    "--device",
+    "cuda",
+    "--out",
+    "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\results\\m2_benchmarks\\two_arm_40m_final\\unified_benchmark_table.json",
+    "--resume"
+  ],
+  "expected_step": 4226,
+  "schema": "PQodePosttrainBenchmarkWorkflowV1",
+  "started_utc": "2026-08-22T12:22:35Z",
+  "status": "STARTED",
+  "wait_pid": 46028
+}

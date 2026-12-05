@@ -1,0 +1,9 @@
+schema_version: "1.0"
+mix_id: corrected-2.7gb
+unique_admitted_bytes: 2700000000
+physical_sources_only: true
+derived_channels_are_zero_bytes: true
+logical_channels: [S21, S22, S23]
+dominance_caps: {single_repository: 0.06, single_organization: 0.12, single_source: 0.18, single_registry_artifact: 0.004}
+split: {policy: repository_or_package_disjoint, validation_fraction: 0.02, seed: 20260810}
+status: NOT_RUN

@@ -1,0 +1,45 @@
+{
+  "dataset": "codeparrot/github-code@b5661e6b",
+  "shards": [
+    "data/train-00000-of-01126.parquet"
+  ],
+  "files_scanned": 102209,
+  "credit_card": {
+    "files": 44,
+    "luhn_valid_files": 16,
+    "matches": 123,
+    "luhn_valid_matches": 34,
+    "luhn_valid_file_fraction": 0.3636,
+    "note": "the shipped pattern does not check Luhn; files without any Luhn-valid match are almost certainly false positives"
+  },
+  "minified": {
+    "files": 151,
+    "by_extension": {
+      ".js": 114,
+      ".css": 26,
+      ".html": 11
+    },
+    "name_rule_non_js_css": 11,
+    "note": "'.min.' anywhere in the filename also matches files named after functions such as which.min"
+  },
+  "non_ascii_heavy": {
+    "files": 452,
+    "dominant_script": {
+      "han": 220,
+      "cyrillic": 89,
+      "other_letter": 69,
+      "kana": 30,
+      "hangul": 20,
+      "arabic": 9,
+      "other_symbol": 8,
+      "thai": 7
+    },
+    "with_replacement_char": 0,
+    "note": "files without a replacement character are clean non-Latin text, not decode damage"
+  },
+  "low_alnum": {
+    "files": 58,
+    "comment_or_decoration_heavy": 22,
+    "mean_alnum": 0.206
+  }
+}

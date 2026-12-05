@@ -1,0 +1,25 @@
+FROM python@sha256:afc139a0a640942491ec481ad8dda10f2c5b753f5c969393b12480155fe15a63
+
+RUN python -m pip install --no-cache-dir --disable-pip-version-check \
+    antlr4-python3-runtime==4.9.3 \
+    iniconfig==2.0.0 \
+    omegaconf==2.3.0 \
+    packaging==24.2 \
+    pluggy==1.5.0 \
+    pygments==2.19.1 \
+    pytest==8.3.5 \
+    pytest-benchmark==4.0.0 \
+    pyyaml==6.0.2 \
+    setuptools==75.8.0
+
+COPY --chmod=0555 phase_runner.py /opt/pqode_phase_runner.py
+COPY --chmod=0555 repo_overlay /opt/repo_overlay
+
+ENV PQODE_PYTEST_PLUGINS="pytest_benchmark.plugin,hydra.extra.pytest_plugin"
+
+LABEL org.pqode.purpose="CoQTok-v7 Hydra mutation hard sandbox" \
+      org.pqode.repo="facebookresearch_hydra" \
+      org.pqode.environment="frozen-source-plus-generated-antlr-4.9.3" \
+      org.pqode.base.digest="sha256:afc139a0a640942491ec481ad8dda10f2c5b753f5c969393b12480155fe15a63"
+
+ENTRYPOINT ["python", "/opt/pqode_phase_runner.py"]

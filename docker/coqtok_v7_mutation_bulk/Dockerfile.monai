@@ -1,0 +1,34 @@
+FROM python@sha256:afc139a0a640942491ec481ad8dda10f2c5b753f5c969393b12480155fe15a63
+
+RUN python -m pip install --no-cache-dir --disable-pip-version-check \
+    torch torchvision --index-url https://download.pytorch.org/whl/cpu \
+    && python -m pip install --no-cache-dir --disable-pip-version-check \
+    numpy \
+    scipy \
+    nibabel \
+    pillow \
+    tensorboard \
+    scikit-image \
+    tqdm \
+    lmdb \
+    ninja \
+    psutil \
+    tifffile \
+    pandas \
+    requests \
+    einops \
+    matplotlib \
+    parameterized \
+    pytest \
+    pytest-cov
+
+COPY --chmod=0555 phase_runner.py /opt/pqode_phase_runner.py
+
+ENV PQODE_PYTEST_PLUGINS="pytest_cov.plugin"
+
+LABEL org.pqode.purpose="CoQTok-v7 MONAI mutation hard sandbox" \
+      org.pqode.repo="Project-MONAI_MONAI" \
+      org.pqode.environment="monai-pinned-tests" \
+      org.pqode.base.digest="sha256:afc139a0a640942491ec481ad8dda10f2c5b753f5c969393b12480155fe15a63"
+
+ENTRYPOINT ["python", "/opt/pqode_phase_runner.py"]

@@ -1,0 +1,53 @@
+schema_version: "1.0"
+plan_id: code-corpus-40m-stackv2-independent-corrected
+plan_document: CODE_CORPUS_ACQUISITION_FINAL_CORRECTED.md
+plan_sha256: 5468d3ca5072a4d42d9f982ef24e4e45bd381cea4fb0fee44beb72201eebc289
+stack_v2_dependency: none
+targets:
+  unique_admitted_bytes: 2700000000
+  filtered_bytes_estimate: 4390000000
+  raw_fetch_bytes_estimate: 13190000000
+  token_count: MEASURE_WITH_FROZEN_TOKENIZER
+  logical_channels_physical_bytes: 0
+storage:
+  bulk_raw_root: D:\corpus\raw
+  archive_root: D:\corpus\archives
+  quarantine_root: D:\corpus\quarantine
+  work_root: F:\corpus\work
+  dedup_index_root: F:\corpus\index
+  staging_root: F:\corpus\staging
+  admitted_root: F:\corpus\admitted
+  repository_root: C:\code-corpus
+  minimum_free_bytes: {D: 30000000000, F: 45000000000, C: 2000000000}
+execution_order: [dry_run, metadata_verification, tiny_smoke, pilot_1gb, full_acquisition, mix_and_shard, final_audit]
+gates:
+  dry_run: {blocking: true, command: "python scripts/validate_code_corpus_plan.py --stage dry-run"}
+  metadata_verification: {blocking: true, command: "python scripts/validate_code_corpus_plan.py --stage metadata-verification"}
+  tiny_smoke: {blocking: true, raw_cap_bytes: 200000000, status: NOT_RUN}
+  pilot_1gb: {blocking: true, raw_bytes: 1000000000, requires: tiny_smoke_pass, status: NOT_RUN}
+  full_acquisition: {blocking: true, requires: pilot_pass, status: NOT_RUN}
+fail_closed_rules:
+  unknown_license: drop_and_quarantine
+  license_confidence_below: 0.90
+  protected_eval_uncertain: drop_and_quarantine
+  unresolved_revision: abort_source
+  revision_moved_since_lock: abort_run
+  checksum_mismatch: abort_source
+  registry_artifact_yanked: skip_and_log
+  disk_below_min_free: abort_run
+pipeline:
+  stages: [fetch, verify_checksums, extract, path_filter, binary_encoding_filter, license_resolve, generated_vendor_detect, language_detect, parse_validate, secret_pii_scan, exact_dedup, near_dedup, decontaminate, quality_filter, channel_extract, mix, shard]
+  dedup: {num_perm: 128, shingle_size: 5, jaccard_threshold: 0.80, lsh_bands: 16, lsh_rows: 8}
+  determinism: {seed: 20260810, sort_before_shard: true, record_per_file_provenance: true}
+dominance_caps: {single_repository_fraction: 0.06, single_organization_fraction: 0.12, single_source_fraction: 0.18, single_registry_artifact_fraction: 0.004}
+logical_channels:
+  S21_docs_markdown: {parent_material: admitted_files, physical_byte_target: 0}
+  S22_shell_build_ci: {parent_material: admitted_files, physical_byte_target: 0}
+  S23_sql: {parent_material: admitted_files, physical_byte_target: 0}
+protected_eval_policy: configs/code_corpus_protected_eval.yaml
+license_policy: configs/code_corpus_license_policy.yaml
+source_manifest: configs/code_corpus_sources.yaml
+source_lock: locks/code_corpus_source_lock.json
+pilot_config: configs/code_corpus_pilot_1gb.yaml
+mix_config: configs/code_corpus_mix_2_7gb.yaml
+status: PRE_PILOT_BLOCKED_METADATA_ONLY

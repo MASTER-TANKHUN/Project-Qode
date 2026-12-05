@@ -1,0 +1,35 @@
+{
+  "schema_version": "m2-regression-invariants-v1",
+  "status": "FROZEN",
+  "purpose": "Guard the authoritative bounded inventory counts against silent parser or policy drift.",
+  "wikibooks": {
+    "TOTAL_CANONICAL_DOCS": 1493,
+    "RIGHTS_UNKNOWN": 1,
+    "ATTRIBUTION_REVIEW_REQUIRED": 1,
+    "EXCLUDED_NON_THAI": 12,
+    "TRAIN_ADMITTED_INTERNAL": 1479,
+    "AUTO_RIGHTS_PASS": 1492,
+    "AUTO_RIGHTS_BLOCKED": 0
+  },
+  "oer_metadata_probe": {
+    "detail_pages_probed": 50,
+    "NON_TEXT_IMAGE_CANDIDATE": 44,
+    "PAYLOAD_TYPE_UNKNOWN": 4,
+    "TEXT_BEARING_LICENSE_CANDIDATE_NOT_TRAIN_ADMITTED": 2
+  },
+  "oer_pdf_item_policy": {
+    "ITEMS_TOTAL": 2,
+    "TRAIN_ADMITTED_INTERNAL": 2,
+    "BLOCKED": 0,
+    "QUARANTINE_RIGHTS_UNKNOWN": 0,
+    "portal_status": "DISCOVERY_ACTIVE"
+  },
+  "code_codenet": {
+    "status": "CODENET_GATE_D_SUPPLY_INSUFFICIENT",
+    "technical_gate": "PASS",
+    "scientific_admission_gate": "PASS_SEMANTIC_SCOPE_V2",
+    "train_admitted_docs": 0,
+    "archive_sha256": "7e96620307f874269a62cc0225f2a5a13d2de2b3c368cf61319c87ec276620fb",
+    "member_manifest_sha256": "c394d64f7314477e7363dacce8d55cda45374d00eb61d53517edeb10ad7d4028"
+  }
+}

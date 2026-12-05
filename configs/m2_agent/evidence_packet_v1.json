@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pqode.local/schemas/m2/evidence-packet-v1.json",
+  "spec_version": "EvidencePacketV1",
+  "description": "What the isolated Web Reader returns to Main Context. Master plan R2 sec 3.2.2. Compact extraction for efficiency PLUS source spans for auditability: a prose summary alone is not an acceptable packet, because it would replace the source instead of pointing at it.",
+  "type": "object",
+  "required": [
+    "source_id",
+    "focus",
+    "facts",
+    "relevant_spans",
+    "conflicts",
+    "unanswered",
+    "reader_confidence",
+    "page_digest",
+    "reader_model",
+    "reader_protocol_version"
+  ],
+  "properties": {
+    "source_id": {"type": "string", "minLength": 1},
+    "focus": {"type": "string", "minLength": 1},
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim", "supporting_span_ids"],
+        "properties": {
+          "claim": {"type": "string", "minLength": 1},
+          "supporting_span_ids": {
+            "type": "array",
+            "items": {"type": "string", "minLength": 1},
+            "minItems": 1,
+            "description": "minItems 1 enforces sec 3.2.2 mechanically: an unsupported claim cannot be expressed in this schema."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "relevant_spans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["span_id", "text"],
+        "properties": {
+          "span_id": {"type": "string", "minLength": 1},
+          "text": {"type": "string", "minLength": 1},
+          "section": {"type": ["string", "null"]},
+          "position": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["description", "span_ids"],
+        "properties": {
+          "description": {"type": "string"},
+          "span_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "unanswered": {"type": "array", "items": {"type": "string"}},
+    "reader_confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "page_digest": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Handle for the raw page held outside Main Context (sec 3.2.7). The user-inspection path in sec 3.2.6 resolves through this."
+    },
+    "reader_model": {"type": "string", "minLength": 1},
+    "reader_protocol_version": {"const": "WebReaderV1"},
+    "truncated_by_budget": {
+      "type": "boolean",
+      "description": "sec 3.2.5 — set when evidence exceeded the budget and was stored externally with reference IDs instead of returned inline."
+    },
+    "external_evidence_refs": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false,
+
+  "budget_parameters": {
+    "status": "NOT_FROZEN",
+    "reason": "sec 3.2.5 explicitly defers these numbers until real benchmarking; sec Dependencies also lists CONTEXT_LENGTH as an unresolved M2 architecture parameter.",
+    "main_evidence_budget": null,
+    "per_source_evidence_budget": null,
+    "max_reader_returns": null
+  },
+
+  "span_integrity_rule": {
+    "severity": "ERROR",
+    "rule": "Every span_id referenced by facts[].supporting_span_ids or conflicts[].span_ids must exist in relevant_spans. JSON Schema cannot express this cross-field constraint; it is enforced in the validator."
+  }
+}

@@ -29,6 +29,11 @@ from __future__ import annotations
 import torch
 import torch.nn.functional as F
 
+try:  # Triton-fused linear CE; same loss, z-loss and ignore_index, bf16-level gradient differences.
+    from liger_kernel.transformers import LigerFusedLinearCrossEntropyLoss
+except ImportError:  # Windows (no triton) and CPU tests use the chunked path below
+    LigerFusedLinearCrossEntropyLoss = None
+
 
 class _ChunkedCrossEntropy(torch.autograd.Function):
     @staticmethod
@@ -41,6 +46,13 @@ class _ChunkedCrossEntropy(torch.autograd.Function):
 
         loss_sum = torch.zeros((), device=hidden.device, dtype=torch.float32)
         z_sum = torch.zeros((), device=hidden.device, dtype=torch.float32)
+        # Autocast commonly gives the MTP head bf16 hidden states while the
+        # tied embedding remains an fp32 master parameter.  Custom autograd
+        # backward runs outside the surrounding autocast context, so relying
+        # on implicit casting here makes forward work and backward crash.  Use
+        # the activation dtype explicitly in both passes; this is the matmul
+        # autocast would have selected on CUDA.
+        weight_compute = weight if weight.dtype == hidden.dtype else weight.to(hidden.dtype)
 
         for start in range(0, n_tokens, chunk_size):
             end = min(start + chunk_size, n_tokens)
@@ -48,7 +60,7 @@ class _ChunkedCrossEntropy(torch.autograd.Function):
             t_c = targets[start:end]
             mask_c = valid[start:end]
 
-            logits = (h_c @ weight.t()).float()
+            logits = (h_c @ weight_compute.t()).float()
             lse = torch.logsumexp(logits, dim=-1)
             safe_t = t_c.masked_fill(~mask_c, 0)
             tgt = logits.gather(1, safe_t.unsqueeze(1)).squeeze(1)
@@ -81,7 +93,7 @@ class _ChunkedCrossEntropy(torch.autograd.Function):
         d_weight = torch.zeros(weight.shape, device=weight.device, dtype=torch.float32) if needs_w else None
 
         scale = (grad_out / n_valid).float()
-        w_f32 = weight.float()
+        weight_compute = weight if weight.dtype == hidden.dtype else weight.to(hidden.dtype)
 
         for start in range(0, n_tokens, chunk_size):
             end = min(start + chunk_size, n_tokens)
@@ -90,7 +102,7 @@ class _ChunkedCrossEntropy(torch.autograd.Function):
             mask_c = (t_c != ignore_index)
 
             # recompute -- this is the memory saving
-            logits = (h_c @ weight.t()).float()
+            logits = (h_c @ weight_compute.t()).float()
             lse = torch.logsumexp(logits, dim=-1, keepdim=True)
             logits = torch.exp(logits - lse)  # now p, in place
 
@@ -105,10 +117,15 @@ class _ChunkedCrossEntropy(torch.autograd.Function):
             dlogits *= mask_c.unsqueeze(1)
             dlogits *= scale
 
+            # Both gradient matmuls run in the activation dtype, as autocast's
+            # own linear backward would: fp32 here ran them on CUDA cores at
+            # 1/16 of the bf16 tensor-core rate. The softmax above and the
+            # cross-chunk sum into d_weight stay fp32.
+            dlogits = dlogits.to(hidden.dtype)
             if needs_h:
-                d_hidden[start:end] = (dlogits @ w_f32).to(hidden.dtype)
+                d_hidden[start:end] = dlogits @ weight_compute
             if needs_w:
-                d_weight += dlogits.t() @ h_c.float()
+                d_weight += (dlogits.t() @ h_c).float()
 
         return (
             d_hidden,
@@ -148,6 +165,10 @@ def chunked_cross_entropy(
         raise ValueError(
             f"token count mismatch: hidden {hidden.shape[0]} vs targets {targets.shape[0]}"
         )
+    if LigerFusedLinearCrossEntropyLoss is not None and hidden.is_cuda and torch.is_grad_enabled():
+        # 3.4-4.6x faster than the chunked path at 16k tokens x 16k vocab on a 4070 (2026-10-22).
+        loss_fn = LigerFusedLinearCrossEntropyLoss(ignore_index=ignore_index, lse_square_scale=z_loss_coeff)
+        return loss_fn(weight.to(hidden.dtype), hidden, targets)
     return _ChunkedCrossEntropy.apply(
         hidden, weight, targets, chunk_size, ignore_index, z_loss_coeff
     )

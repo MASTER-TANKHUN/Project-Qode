@@ -1,0 +1,34 @@
+{
+ "pqr_file": "C:/Users/OS/3D Objects/Project Qode/pqode/md for extra m2/PQR-Code/PQR-Train.production.execution-gated.v5.jsonl",
+ "problems": 500,
+ "records": 1000,
+ "ngram": 13,
+ "flagged": [
+  {
+   "problem_id": "P-22D5DC48",
+   "url": "https://atcoder.jp/contests/abc154/tasks/abc154_e",
+   "id_match": false,
+   "best": [
+    [
+     "LCB",
+     "atcoder:abc360_e"
+    ],
+    3
+   ],
+   "n_grams": 39
+  },
+  {
+   "problem_id": "P-6D77B060",
+   "url": "https://codeforces.com/problemset/problem/1443/E",
+   "id_match": false,
+   "best": [
+    [
+     "LCB",
+     "leetcode:2785"
+    ],
+    7
+   ],
+   "n_grams": 31
+  }
+ ]
+}

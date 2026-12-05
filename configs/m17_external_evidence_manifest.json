@@ -1,0 +1,81 @@
+{
+  "artifacts": {
+    "gpqa_hle_protected_eval": {
+      "acquisition_manifest_sha256": "0bfa1eed5a5f026018add1ee7027e30328ef2b0bb712ec5501a32d240e1d2218",
+      "cache_path": "D:/PQode/M17Pilot/raw_cache/external_closure_evidence/protected_eval_gpqa_hle/payload",
+      "payload_bytes": 282981955,
+      "purpose": "bounded protected-eval definition acquisition; payload text not committed",
+      "repositories": {
+        "Idavidrein/gpqa": "633f5ee89ab8ad4522a9f850766b73f62147ffdd",
+        "cais/hle": "5a81a4c7271a2a2a312b9a690f0c2fde837e4c29"
+      },
+      "supplement_sha256": "e0f0767dbadf4becf88e17a19781d04adb0b87a955ac74d3fb875cc2fa6d3d14"
+    },
+    "runbugrun_v2": {
+      "asset_id": 257432678,
+      "cache_path": "D:/PQode/M17Pilot/raw_cache/external_closure_evidence/runbugrun/v2/runbugrun.sql.lrz",
+      "etag": "\"0x8DD99F1C682FF65\"",
+      "expected_size_bytes": 120501798,
+      "last_modified": "Fri, 23 May 2025 12:03:05 GMT",
+      "name": "runbugrun.sql.lrz",
+      "published_digest": null,
+      "purpose": "bounded official release artifact identity evidence; not pilot corpus acquisition",
+      "release": "v2",
+      "release_commit": "bbac70b7ae7331d87892e861356cf133476bc938",
+      "release_id": 220625776,
+      "repository": "giganticode/run_bug_run",
+      "sha256": "c46225277296add83a862e47c0bc0fb18c5d26ef8b6980bd41e5ef737f93896c",
+      "size_bytes": 120501798,
+      "source_url": "https://github.com/giganticode/run_bug_run/releases/download/v2/runbugrun.sql.lrz",
+      "unpacked": false
+    },
+    "swe_gym_safe_yield": {
+      "acquisition_manifest_sha256": "f60484db74c5016b54ad8a84c812b44b29b5c4f55b02d9455e5ead72d45905ca",
+      "artifact_sha256": "60569cea74bb281f7a5579467436a2bc1932c6e0c5f2f7fa0d084392abd9ad97",
+      "cache_path": "D:/PQode/M17Pilot/raw_cache/external_closure_evidence/swe_gym_safe_yield/payload/data/train-00000-of-00001.parquet",
+      "payload_bytes": 43644473,
+      "purpose": "bounded restricted-field safe-yield measurement; payload text not committed",
+      "repository": "SWE-Gym/SWE-Gym",
+      "revision": "bb94ed9e39bbeb96a7fcbfb533b80f25a7fd59cb",
+      "result_sha256": "e9f7e66277dcedf0b587f89dfcd3531e13628c35e170af43c570fc83d7104a7c",
+      "license_audit_result_sha256": "543b1e681e39fbae94e101505590b209e06683ce213d4be9ae6cbb74f75eb35f",
+      "path_license_audit_sha256": "c78efaac5684c28f61532d6c4ac1feb287255a00d553e1fac1b23b8ca02742cc"
+    },
+    "authorized_heavy_pre_pilot_evidence": {
+      "cache_path": "D:/PQode/M17Pilot/raw_cache/external_closure_evidence/heavy_acquisition",
+      "purpose": "operator-authorized reusable pre-pilot evidence; no real pilot acquisition",
+      "reusable_verified_payload_bytes": 13399704137,
+      "project_codenet": {
+        "bytes": 8343137473,
+        "sha256": "7e96620307f874269a62cc0225f2a5a13d2de2b3c368cf61319c87ec276620fb",
+        "member_manifest_sha256": "c394d64f7314477e7363dacce8d55cda45374d00eb61d53517edeb10ad7d4028",
+        "member_count": 14028302,
+        "regular_file_count": 13965130,
+        "unsafe_member_paths": 0,
+        "duplicate_member_paths": 0
+      },
+      "triviaqa": {
+        "bytes": 632549060,
+        "sha256": "7f0c94207fd0a1eb7bba3d52cdfe0735c98de850b9e5aa4e75f2776ef9a531d0"
+      },
+      "apps": {
+        "bytes": 1399538125,
+        "revision": "21e74ddf8de1a21436da12e3e653065c5213e9d1"
+      },
+      "codecontests": {
+        "bytes": 3024479479,
+        "object_count": 130,
+        "revision": "802411c3010cb00d1b05bad57ca77365a3c699d6"
+      },
+      "naturalquestions": {
+        "status": "EXACT_CANONICAL_ACCESS_BLOCKED_HTTP_403",
+        "substitution_used": false
+      }
+    }
+  },
+  "individual_artifact_limit_bytes": 536870912,
+  "payload_bytes_downloaded_this_pass": 13399704137,
+  "payload_bytes_downloaded_all_closure_passes": 13846832363,
+  "schema_version": "1.0",
+  "task_payload_limit_bytes": 2147483648
+}

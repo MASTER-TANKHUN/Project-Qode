@@ -1,0 +1,25 @@
+# Template for machine-local corpus locations.
+#
+#   copy to:  configs/corpus_paths.yaml     (git-ignored -- never commit it)
+#
+# Absolute paths, credentials, and anything identifying your machine belong
+# here and only here. Nothing in this file is read by the public test suite.
+
+sources:
+  # A directory of repositories:
+  #   <root>/<repository_id>/<files...>
+  - adapter: local_dir
+    name: local_corpus
+    root: "D:/corpora/code"        # <-- your path
+    license: null                  # set when the whole tree shares one license
+    flat: false                    # true = treat `root` itself as one repository
+
+  # Second example: a single project you want ingested as one repository.
+  # - adapter: local_dir
+  #   name: my_project
+  #   root: "C:/src/my_project"
+  #   license: mit
+  #   flat: true
+
+output_dir: "data/processed/local"
+tokenizer_dir: "data/processed/tokenizer"

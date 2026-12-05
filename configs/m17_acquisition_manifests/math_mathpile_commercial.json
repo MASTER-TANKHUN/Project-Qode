@@ -1,0 +1,291 @@
+{
+  "allocation_id": "math_mathpile_commercial",
+  "file_count": 45,
+  "files": [
+    {
+      "blob_id": "28df5f900b358436f0267334b3e3e9af33f917ba",
+      "path": ".gitattributes",
+      "sha256": null,
+      "size": 2307
+    },
+    {
+      "blob_id": "5fe4acdb65d0df1d705ecaacafe107b0a67ae683",
+      "path": "README.md",
+      "sha256": null,
+      "size": 9457
+    },
+    {
+      "blob_id": "8475d81522f34574fb63ac200c8ca4752bbf46d6",
+      "path": "imgs/mathpile-key-features.png",
+      "sha256": "5d0ac2e2901c94a67c48b7fed3647647efefc59c25d606e1dace506df86d3f3e",
+      "size": 102688
+    },
+    {
+      "blob_id": "0442250dbc5fdae5e072b5f4815f73e1c95b1dcb",
+      "path": "imgs/mathpile-overview.png",
+      "sha256": "41744ad0a5c02b4e53402f6834f242d0dbedc0621d3190e70fa2e87b4e92567b",
+      "size": 149374
+    },
+    {
+      "blob_id": "2a0f6829aa8728de2a967054767246b423174ad8",
+      "path": "train/arXiv/math_arXiv_v0.2_chunk_1.jsonl.gz",
+      "sha256": "b1d240d46ef0c225f85fafe1348d4a3ded5200c02bb55915975752ff91e16b48",
+      "size": 1702944876
+    },
+    {
+      "blob_id": "c033798f98bd9cae1f031a605b2dc5da5cabda3e",
+      "path": "train/arXiv/math_arXiv_v0.2_chunk_2.jsonl.gz",
+      "sha256": "f0af04c1620477f05dd58fbb226973f2dacb3b78164f02d666129f8e0b7dda19",
+      "size": 1647827293
+    },
+    {
+      "blob_id": "097dcb30615d28b14a5c09effc87e51133123bac",
+      "path": "train/arXiv/math_arXiv_v0.2_chunk_3.jsonl.gz",
+      "sha256": "6957e62e9cc0f7b25cf9c357c2f86ad1af08de74487358c74ca108e73db157e5",
+      "size": 1654947112
+    },
+    {
+      "blob_id": "1b461f5b7bfbc4600062db2d5aaff59cea4cee70",
+      "path": "train/arXiv/math_arXiv_v0.2_chunk_4.jsonl.gz",
+      "sha256": "a7941d4ba7d6dc14f965737592312a4f2da1e617174dba094112d82abb47ef66",
+      "size": 834122742
+    },
+    {
+      "blob_id": "2e45f0a69cdced4d97c569896e2a6db76836da8c",
+      "path": "train/commoncrawl/C4_math_docs_chunk_0.jsonl.gz",
+      "sha256": "c8449be33a34df36d322c94c2cdbb4cb99e50dbae36ae2d3f1767ad447e9dad6",
+      "size": 5114054
+    },
+    {
+      "blob_id": "1410744bdb22cd43e9cedd9e4124459b4b7f0a6e",
+      "path": "train/commoncrawl/CC_math_docs_chunk_0.jsonl.gz",
+      "sha256": "dcec7f2257cdf7f2a3594db6427a3045d36b770294d404d0b3da8236038eb4e5",
+      "size": 828917740
+    },
+    {
+      "blob_id": "94c82d0b54525274471abe36f21c45d82816a37e",
+      "path": "train/proofwiki/ProofWiki_definitions.jsonl.gz",
+      "sha256": "c7433996bbc662e6a386d1ffd8a3c8d4e8f4b567accd440a9c89e15849a525bc",
+      "size": 972575
+    },
+    {
+      "blob_id": "80c8dc59f147a7e483012f6165f18aa1ae672942",
+      "path": "train/proofwiki/ProofWiki_theorem_proofs.jsonl.gz",
+      "sha256": "dd90f4764ee61265aedd7d62f6bd36a8f15d2e0375d87ebe4e9c11e14e662f60",
+      "size": 3404678
+    },
+    {
+      "blob_id": "553dc6b336975e9f82876f107a1915ea1f2ee3c8",
+      "path": "train/stackexchange/cs.stackexchange.com.jsonl.gz",
+      "sha256": "ad3ad1db848557a0eef9ce685749432a53a9d9ae553f2a8897067ccf53957c34",
+      "size": 5920841
+    },
+    {
+      "blob_id": "793715d526fcb3f7807544ca51d64240e4ad036a",
+      "path": "train/stackexchange/cstheory.stackexchange.com.jsonl.gz",
+      "sha256": "de0d655c5cb2d7253d0d5a7f499ac5e07838d98646af8fe158e6ff5f493faa80",
+      "size": 5520965
+    },
+    {
+      "blob_id": "2f16eb2c33a6606b226c04f3d398c7825755a389",
+      "path": "train/stackexchange/datascience.stackexchange.com.jsonl.gz",
+      "sha256": "f7eafe515c96eb66459e7ca90175763e75b8a83f92940abafa6530c46fa8873d",
+      "size": 2624621
+    },
+    {
+      "blob_id": "c0ef448c97c859cd3ce40a362175e97f3730d34c",
+      "path": "train/stackexchange/hsm.stackexchange.com.jsonl.gz",
+      "sha256": "862e10b1a4eb6e120097f5c049e6bb4df39387fb8d46c9050a2716e5b1a498a2",
+      "size": 1944231
+    },
+    {
+      "blob_id": "4a12dad9a4f16daa16b9a55b8cbe8ef0bbdd5e16",
+      "path": "train/stackexchange/math.stackexchange.com.jsonl.gz",
+      "sha256": "7131a4d787b26d74f496fd4bc56dcf013e1bf03994efeb4ef1784a20c10e5e3f",
+      "size": 117802111
+    },
+    {
+      "blob_id": "80b6787aec3cf4ab4a0f1324abb051b6f7ebeeda",
+      "path": "train/stackexchange/matheducators.stackexchange.com.jsonl.gz",
+      "sha256": "a6774c7ff8aeb1ad637c83e62904d3daec7d0594dac27836ef20f74716ca3bdd",
+      "size": 3885691
+    },
+    {
+      "blob_id": "31bab0d86c2ac83935da78d187ea4d8b3d49216e",
+      "path": "train/stackexchange/mathematica.stackexchange.com.jsonl.gz",
+      "sha256": "44bc14209cc276f6361df28119f16e1718e0e1891c367948c305ee53d970cfad",
+      "size": 26218344
+    },
+    {
+      "blob_id": "44f0e31db43907cc98db1c35c6c4d2e133293836",
+      "path": "train/stackexchange/mathoverflow.net.jsonl.gz",
+      "sha256": "9704bb513af694f0959f1d12f8445b767bfab9e9934f2cffac54abd22d8d5f05",
+      "size": 58091430
+    },
+    {
+      "blob_id": "9fef1970b8dda5919f289a334b84cb965290759b",
+      "path": "train/stackexchange/physics.stackexchange.com.jsonl.gz",
+      "sha256": "c983b66d10140ed96a0fd0032307460146e9b569644491c92912f251e7394eba",
+      "size": 36186000
+    },
+    {
+      "blob_id": "930a44427857d2039a83b754ce72102bbf788c37",
+      "path": "train/stackexchange/proofassistants.stackexchange.com.jsonl.gz",
+      "sha256": "79db9f5c5fd56c28eece6bd3734df9c2295dac272d3f4e8b1fc3cdba7cf54cdf",
+      "size": 461066
+    },
+    {
+      "blob_id": "138f503a74b4c838f116d627605a5c77afc4033a",
+      "path": "train/stackexchange/tex.stackexchange.com.jsonl.gz",
+      "sha256": "8f0f18f0fc0d5423b43d81d3d730e81d026a32042e1a1f2b97ac838cd75b1a0a",
+      "size": 59192359
+    },
+    {
+      "blob_id": "30c3c4d153f6bf6e740b9d0669839ace75a6e62c",
+      "path": "train/textbooks/synthetic_textbooks_markdown.jsonl.gz",
+      "sha256": "6e82363494152604d3fe50c0d15f27a663f47110b2e74c35968db8c311e72e4e",
+      "size": 39096365
+    },
+    {
+      "blob_id": "1006e64cb5f3c9bb52a9c87cb576603de92ee86f",
+      "path": "train/textbooks/textbooks_markdown.jsonl.gz",
+      "sha256": "c81219593ba69d4afa6fb0f4dafd1ed704ea010377a0bc66aa59c453172bbea8",
+      "size": 101580785
+    },
+    {
+      "blob_id": "1a6921c0703c33c4fd8e8a53329ce0cac30951ce",
+      "path": "train/wikipedia/wikipedia_en_mathematics_nopic_2023-08_v0.2.jsonl.gz",
+      "sha256": "ccd4ccf0e9dfbd1fa3dfb94161ef97c7b30acf47495d3bbde580bc8024b787de",
+      "size": 74760461
+    },
+    {
+      "blob_id": "d6928ffa849d80f027ecca9c72efab70ace93c69",
+      "path": "validation/arXiv/math_arXiv_v0.2.jsonl.gz",
+      "sha256": "64cd043b40f4cc02fa28461c85fff4462e7316a19b5b097f936a68cc77c1c0c9",
+      "size": 55356557
+    },
+    {
+      "blob_id": "36e9d5936b71642e53fd9ab36b572d18099ce379",
+      "path": "validation/commoncrawl/C4_math_docs_chunk_0.jsonl.gz",
+      "sha256": "c08937550744a14ecea44e06c9ceed5bc8b83dcdbad4aa94518d90ab69dc5d90",
+      "size": 74384
+    },
+    {
+      "blob_id": "67201c01a223dd149b197dbd060a8b5060b4f802",
+      "path": "validation/commoncrawl/CC_math_docs_chunk_0.jsonl.gz",
+      "sha256": "3a96093b7e24d4367d87f30e2834002070ace6bbf5e69828b69cc021aed26305",
+      "size": 7953123
+    },
+    {
+      "blob_id": "4b5972b19222dbd22c19ebff27584edbfce63129",
+      "path": "validation/proofwiki/ProofWiki_definitions.jsonl.gz",
+      "sha256": "ba7c432ed24b18dfafdc62b8984c12b3e019821ec76eecbf69a81c057fa2de90",
+      "size": 10576
+    },
+    {
+      "blob_id": "2c03703630cc4cfc6f43b3ac87cd9f6c7a2d8810",
+      "path": "validation/proofwiki/ProofWiki_theorem_proofs.jsonl.gz",
+      "sha256": "40ec02328e82faa4f17391fa77a24c27cc86619786a5c0aafc27cedbd68af273",
+      "size": 39718
+    },
+    {
+      "blob_id": "55d93525bf47977155643113dc6bcf30caaa6411",
+      "path": "validation/stackexchange/cs.stackexchange.com.jsonl.gz",
+      "sha256": "6b8fe902abdadc78502f696a31ee008d2988b7e9b4f4c21964d8955f7bcf8574",
+      "size": 82332
+    },
+    {
+      "blob_id": "f9b3baf299f1fd7d5af60c3ad91fa6d393caf972",
+      "path": "validation/stackexchange/cstheory.stackexchange.com.jsonl.gz",
+      "sha256": "ec931e2bf7b1fe0caf71fd197644b2b175067bb01cab90042d9f67c2c1386941",
+      "size": 75232
+    },
+    {
+      "blob_id": "5983d72a4a4defb5923a6fbd0272d5a31e22bd8a",
+      "path": "validation/stackexchange/datascience.stackexchange.com.jsonl.gz",
+      "sha256": "3084e90cb299992ceb2e714126a1d40ee972a1c4214e64a463c29b28cd6a1867",
+      "size": 36123
+    },
+    {
+      "blob_id": "f27ad3d5dadf568d10f4e3f51e0c0c83e6c448ce",
+      "path": "validation/stackexchange/hsm.stackexchange.com.jsonl.gz",
+      "sha256": "92fd4b112cf51880cc86053fcc791242e45ba20ca91110fb529147e5f281e798",
+      "size": 20759
+    },
+    {
+      "blob_id": "480f03cba76361af6e805df8a3e76bfb86d2c54c",
+      "path": "validation/stackexchange/math.stackexchange.com.jsonl.gz",
+      "sha256": "291c2920b735c3eedd5341a0d3d895a1508f931025885bfb439219e5e3973525",
+      "size": 1536223
+    },
+    {
+      "blob_id": "89a8ee0e1591170cb5f503c9069fd34cd71bdd78",
+      "path": "validation/stackexchange/matheducators.stackexchange.com.jsonl.gz",
+      "sha256": "fcb8ce445718467d7ff19b636cf48faeb03e5ba920c75195ef7a7ed11cbae67d",
+      "size": 51516
+    },
+    {
+      "blob_id": "78a7e8641f7948f6677ad053fd6ee4219e7b913e",
+      "path": "validation/stackexchange/mathematica.stackexchange.com.jsonl.gz",
+      "sha256": "1cf9c1d71cbc2b2dbe82cbf64ca45d3bb9e0c35961c44706b01aa43f8e39eca5",
+      "size": 390278
+    },
+    {
+      "blob_id": "9e69e4ff643b055d17b4f7ba45c8af83b3a03ac2",
+      "path": "validation/stackexchange/mathoverflow.net.jsonl.gz",
+      "sha256": "9e39e658f8b3ae69b0055e823bc24d7a86ab905e9e7e1e3e0c36b31cce45857f",
+      "size": 712850
+    },
+    {
+      "blob_id": "af7f735ea019d94e1017c19ce23ced3b61579622",
+      "path": "validation/stackexchange/physics.stackexchange.com.jsonl.gz",
+      "sha256": "9532a599ca8ee69f0643594a0d504691b747efd3de9b78db4188bdc6ccadcd4a",
+      "size": 412531
+    },
+    {
+      "blob_id": "9de168be210b9a532dce525d69d2acaada5cf104",
+      "path": "validation/stackexchange/proofassistants.stackexchange.com.jsonl.gz",
+      "sha256": "1798d079bd106635855ecbee6a58a5173fdc06e18b307ef0868240b202648a03",
+      "size": 4048
+    },
+    {
+      "blob_id": "c7608b1328284a8818466297d5279440a6152379",
+      "path": "validation/stackexchange/tex.stackexchange.com.jsonl.gz",
+      "sha256": "be11685d048d83b74b0184228b3aadc2501a9fb97a98a5b266c58544d63d01c8",
+      "size": 786841
+    },
+    {
+      "blob_id": "373e37220b0d5ec80c15d99b09b88e0d5456d214",
+      "path": "validation/textbooks/synthetic_textbooks_markdown.jsonl.gz",
+      "sha256": "a599a902ce68b4c5ba941996d4806b9aab6886f1bd7212ed69fad6289de37c4d",
+      "size": 78717
+    },
+    {
+      "blob_id": "aead840679077612152c7432aa1c74b6bf2e12a9",
+      "path": "validation/textbooks/textbooks_markdown.jsonl.gz",
+      "sha256": "6a2aea819ac9441ae29f138c05e2347e582a5b623c61c2ae01bd96699bc16039",
+      "size": 352291
+    },
+    {
+      "blob_id": "c1e3f0fa46bc782a8c5f4c2e612a8f8373bfc580",
+      "path": "validation/wikipedia/wikipedia_en_mathematics_nopic_2023-08_v0.2.jsonl.gz",
+      "sha256": "87242343a15134e588de09a593001b54d72dcdd1e50347fd5623507ddf6c0bfc",
+      "size": 1098947
+    }
+  ],
+  "locator": "https://huggingface.co/datasets/GAIR/MathPile_Commercial/tree/7d97387880ffca4f70bad1b75c9a1ff87aa90104",
+  "manifest_kind": "hf_dataset_tree",
+  "metadata_only": true,
+  "repo_id": "GAIR/MathPile_Commercial",
+  "revision": "7d97387880ffca4f70bad1b75c9a1ff87aa90104",
+  "schema_version": "1.0",
+  "selection": {
+    "rank_rule": "sha256(allocation_id\\0source_revision\\0path)",
+    "sampling_unit": "record",
+    "selection_unit": null,
+    "target_raw_bytes": 550000000
+  },
+  "source_dataset": "mathpile_commercial_unique_residual",
+  "source_revision": "7d97387880ffca4f70bad1b75c9a1ff87aa90104",
+  "total_size": 7280873212
+}

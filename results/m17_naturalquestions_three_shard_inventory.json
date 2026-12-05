@@ -1,0 +1,41 @@
+{
+  "partial_validation_only": true,
+  "repository": "google-research-datasets/natural_questions",
+  "representation_contract": "official_original_fields_transformed_by_text_utils.simplify_nq_example",
+  "revision": "e8103d566bef4154c2c12b17c6095ec5275840cc",
+  "schema_version": "1.0",
+  "selected_columns": [
+    "id",
+    "document.tokens.token",
+    "document.url",
+    "question.text",
+    "long_answer_candidates",
+    "annotations"
+  ],
+  "shard_count": 3,
+  "shards": [
+    {
+      "bytes": 192114191,
+      "ordinal": 0,
+      "path": "default/train-00000-of-00287.parquet",
+      "sha256": "54d085c361f96b3f0cf13f1192d99bb332942e747ccc629bf96240a10e4fee76"
+    },
+    {
+      "bytes": 201691635,
+      "ordinal": 1,
+      "path": "default/train-00001-of-00287.parquet",
+      "sha256": "29beca00a05d3e2007cccfed5edc8b673854d35d1ff7c8e74b4662be5b7caa6a"
+    },
+    {
+      "bytes": 196833589,
+      "ordinal": 2,
+      "path": "default/train-00002-of-00287.parquet",
+      "sha256": "add1d78a9fdb0e6b86511a08805a330c490b94a9f2438ae86de5fababb2408ef"
+    }
+  ],
+  "simplifier_git_blob": "3cdfbf7237fe1e5871e13d77c82d2ca413742a4b",
+  "simplifier_url": "https://github.com/google-research-datasets/natural-questions/blob/fb26a3073b1fe636c97302890a27b491d6530130/simplify_nq_data.py",
+  "text_utils_url": "https://github.com/google-research-datasets/natural-questions/blob/fb26a3073b1fe636c97302890a27b491d6530130/text_utils.py",
+  "total_compressed_bytes": 590639415,
+  "upstream_repository_revision": "fb26a3073b1fe636c97302890a27b491d6530130"
+}

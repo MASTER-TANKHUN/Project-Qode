@@ -1,0 +1,94 @@
+{
+  "kind": "synthetic-m17-pathological-benchmark",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.13 (main, Mar  3 2026, 15:01:35) [MSC v.1944 64 bit (AMD64)]",
+  "results": [
+    {
+      "records": 10000,
+      "workers": 2,
+      "batch_size": 128,
+      "max_in_flight": 128,
+      "wall_seconds": 23.354872199939564,
+      "cpu_seconds_parent": 19.40625,
+      "records_per_second": 428.1761815860366,
+      "minhash_backend": "numpy",
+      "minhash_signatures": 9500,
+      "minhash_signatures_per_second": 445.4230686203714,
+      "sqlite_changes": 116799,
+      "sqlite_changes_per_record": 11.6799,
+      "peak_rss_bytes": 201969664,
+      "phases": {
+        "feature_reduce": {
+          "phase": "feature_reduce",
+          "completed": 10000,
+          "total": null,
+          "elapsed_seconds": 21.328037700033747,
+          "records_per_second": 468.8663880214436,
+          "remaining": null,
+          "eta_seconds": null,
+          "minhash_signatures": 9500,
+          "minhash_signatures_per_second": 445.4230686203714,
+          "sqlite_changes": 108394,
+          "workers": 2,
+          "in_flight": 0,
+          "peak_rss_bytes": 129212416
+        },
+        "route_finalize": {
+          "phase": "route_finalize",
+          "completed": 8402,
+          "total": 8402,
+          "elapsed_seconds": 1.9518184999469668,
+          "records_per_second": 4304.70353684438,
+          "remaining": 0,
+          "eta_seconds": 0.0,
+          "minhash_signatures": 0,
+          "minhash_signatures_per_second": 0.0,
+          "sqlite_changes": 8402,
+          "workers": 1,
+          "in_flight": 0,
+          "peak_rss_bytes": 201969664
+        }
+      },
+      "dedup": {
+        "seen": 10000,
+        "exact_duplicates": 199,
+        "normalized_duplicates": 100,
+        "identity_duplicates": 100,
+        "near_duplicates": 1099,
+        "unique": 8402,
+        "cross_source_duplicates": 0,
+        "near": {
+          "eligible_population": 9301,
+          "candidate_pairs": 1099,
+          "candidates_per_record": {
+            "p50": 0,
+            "p95": 1,
+            "p99": 1,
+            "max": 1
+          },
+          "bucket_count": 65616,
+          "peak_bucket": 1,
+          "verified_match_rate": 0.11815933770562305,
+          "candidate_truncated": 0
+        },
+        "identity_hits": {
+          "upstream_document_id": 100
+        },
+        "source_pair_overlaps": {
+          "synthetic-benchmark <-> synthetic-benchmark": 1498
+        }
+      },
+      "execution": {
+        "feature_map": {
+          "submitted": 10000,
+          "completed": 10000,
+          "yielded": 10000,
+          "input_payload_bytes": 30388837,
+          "max_pending": 128,
+          "max_ready": 114,
+          "max_buffered": 128
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "m2-oer-thailand-pdf-goldens-v1",
+  "contract_version": "m2-oer-thailand-pdf-native-text-v1",
+  "status": "FROZEN",
+  "items": {
+    "32941": {
+      "raw_sha256": "9d78a3a623d2c3482f17b49f45f63246a59ce145bce0dfde1560d51df53db46a",
+      "page_count": 3,
+      "nonempty_native_text_page_count": 3,
+      "document_text_sha256": [
+        "879729964e6fd22ba592fd6763d690fac97a2700ca7ec54be914ddf3c08059ae",
+        "e05c9518d18c0dccafdcf9b6bda3ba68285501067c53e2a885a8962e96e99dba",
+        "9e15ac588db812ab206833fa5e2d6d7d0000106f097e6f1a46c1b7a3b8d4ba19"
+      ],
+      "provenance_sha256": [
+        "f0608598a1513216a600adf3d405ac1b3755ae4661ff2bbf4dce90e54a111092",
+        "972046e32ab5d9560195ea15decc8b696d9d5f2aa98a639c3aa61a2cef1d05de",
+        "aafa4b93d97c24e5e42666d5bd1b589fe1972fd40c3b16d6cf7e6a09942ad635"
+      ]
+    },
+    "32809": {
+      "raw_sha256": "d2847a8e56001ed219f8d18e39425e627a6cde9d15e696e87a635f1a4bd31052",
+      "page_count": 1,
+      "nonempty_native_text_page_count": 1,
+      "document_text_sha256": [
+        "2dc4f0e169c4708ca34e67fa0eac939627e560af8e5f78f0aee809747e63367c"
+      ],
+      "provenance_sha256": [
+        "a81d50305a2c6170ee97ea051d588b8f8b2091136996a52cf6555f43ff98f0e1"
+      ]
+    }
+  }
+}

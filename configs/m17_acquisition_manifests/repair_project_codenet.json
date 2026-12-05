@@ -1,0 +1,39 @@
+{
+  "allocation_id": "repair_project_codenet",
+  "artifact": {
+    "archive": "D:\\PQode\\M17Pilot\\raw_cache\\external_closure_evidence\\heavy_acquisition\\payload\\codenet\\Project_CodeNet.tar.gz",
+    "archive_bytes": 8343137473,
+    "archive_sha256": "7e96620307f874269a62cc0225f2a5a13d2de2b3c368cf61319c87ec276620fb",
+    "counts": {
+      "directories": 63172,
+      "links": 0,
+      "members": 14028302,
+      "other": 0,
+      "regular_files": 13965130
+    },
+    "duplicate_member_paths": 0,
+    "freeze": "PROJECT_CODENET_1.0.0_STREAMING_CONTENT_MANIFEST",
+    "full_archive_extracted": false,
+    "manifest": "D:\\PQode\\M17Pilot\\raw_cache\\external_closure_evidence\\heavy_acquisition\\manifests\\project_codenet_members.jsonl.gz",
+    "manifest_bytes": 890017604,
+    "manifest_sha256": "c394d64f7314477e7363dacce8d55cda45374d00eb61d53517edeb10ad7d4028",
+    "per_file_content_hashes": true,
+    "regular_file_uncompressed_bytes": 33068268559,
+    "schema_version": "1.0",
+    "unsafe_member_paths": 0
+  },
+  "evidence_path": "D:\\PQode\\M17Pilot\\raw_cache\\external_closure_evidence\\heavy_acquisition\\manifests\\project_codenet_manifest_summary.json",
+  "evidence_sha256": "daca4ecfba1579f84899358e38cd49da15a2818237a6af7671253922b2b41e2b",
+  "locator": "https://github.com/IBM/Project_CodeNet/releases/tag/initial",
+  "manifest_kind": "verified_local_artifact",
+  "metadata_only": true,
+  "payload_expected_sha256": "7e96620307f874269a62cc0225f2a5a13d2de2b3c368cf61319c87ec276620fb",
+  "payload_expected_size": 8343137473,
+  "payload_path": "D:\\PQode\\M17Pilot\\raw_cache\\external_closure_evidence\\heavy_acquisition\\payload\\codenet\\Project_CodeNet.tar.gz",
+  "schema_version": "1.0",
+  "selection": {
+    "target_raw_bytes": 300000000
+  },
+  "source_dataset": "project_codenet",
+  "source_revision": "69f2f118f3f8e92e1a748b6dc6e7719efbab35e1"
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "audited_at_utc": "2026-08-12T04:16:56Z",
+  "benchmark": "NaturalQuestions",
+  "required_release": "v1.0-simplified",
+  "official_download_page": "https://ai.google.com/research/NaturalQuestions/download",
+  "canonical_gs_uri": "gs://natural_questions/v1.0-simplified/simplified-nq-train.jsonl.gz",
+  "canonical_https_uri": "https://storage.googleapis.com/natural_questions/v1.0-simplified/simplified-nq-train.jsonl.gz",
+  "license_observed_on_official_page": "CC-BY-SA-3.0",
+  "access_attempts": [
+    {
+      "method": "GET",
+      "authentication": "anonymous",
+      "status": 403,
+      "result": "AccessDenied",
+      "detail": "Anonymous caller does not have storage.objects.get access to the Google Cloud Storage object."
+    },
+    {
+      "method": "GET_RANGE",
+      "authentication": "anonymous",
+      "status": 403,
+      "result": "AccessDenied",
+      "detail": "Anonymous caller does not have storage.objects.get access to the Google Cloud Storage object."
+    },
+    {
+      "method": "JSON_API_METADATA",
+      "authentication": "anonymous",
+      "status": 401,
+      "result": "Unauthorized"
+    },
+    {
+      "method": "GSUTIL_OR_GCLOUD",
+      "authentication": "local_environment",
+      "status": null,
+      "result": "UNAVAILABLE",
+      "detail": "Neither gsutil nor gcloud is installed and GOOGLE_APPLICATION_CREDENTIALS is not configured."
+    },
+    {
+      "method": "OFFICIAL_HUGGINGFACE_REVISION_METADATA",
+      "authentication": "anonymous",
+      "status": 200,
+      "result": "ACCESSIBLE_BUT_NOT_SUBSTITUTED",
+      "detail": "google-research-datasets/natural_questions@e8103d566bef4154c2c12b17c6095ec5275840cc is an official immutable original-format Parquet conversion (56,843,626,971 compressed bytes), not byte-equivalent evidence for the selected 4 GB v1.0 simplified training object."
+    }
+  ],
+  "canonical_source_verified": true,
+  "canonical_content_acquired": true,
+  "canonical_content_acquisition_mode": "projected official immutable Parquet fields streamed from google-research-datasets/natural_questions@e8103d566bef4154c2c12b17c6095ec5275840cc",
+  "substitute_or_mirror_used": false,
+  "official_alternative_revision_considered": "google-research-datasets/natural_questions@e8103d566bef4154c2c12b17c6095ec5275840cc",
+  "official_alternative_disposition": "ADMITTED_AFTER_IMPLEMENTING_OFFICIAL_TEXT_UTILS_TOKEN_AND_SPAN_EQUIVALENCE_CONTRACT",
+  "fingerprints_fabricated": false,
+  "status": "RESOLVED_BY_OFFICIAL_IMMUTABLE_CANONICAL_RECONSTRUCTION",
+  "gate_disposition": "PASS",
+  "fingerprint_manifest": "configs/m17_protected_eval_fingerprint_manifest.naturalquestions.json",
+  "fingerprint_sidecar_sha256": "4d850e40803b35ed7b9b75b1caaa25783ca7c567825641b611d7b51a19c176ae",
+  "records": 307373,
+  "known_positive_false_negatives": 0,
+  "substitution_semantics": "No third-party mirror and no fabricated fingerprint; official original fields were transformed with the official simplify_nq_example token cleanup and span rules."
+}

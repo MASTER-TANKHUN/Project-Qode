@@ -1,0 +1,79 @@
+{
+  "admitted_rows": 2171,
+  "artifact_sha256": "60569cea74bb281f7a5579467436a2bc1932c6e0c5f2f7fa0d084392abd9ad97",
+  "audit_jsonl": "D:\\PQode\\M17Pilot\\raw_cache\\external_closure_evidence\\swe_gym_license_audit\\path-license-audit.jsonl",
+  "audit_jsonl_sha256": "c78efaac5684c28f61532d6c4ac1feb287255a00d553e1fac1b23b8ca02742cc",
+  "candidate_rows": 2175,
+  "fail_closed_paths": 4,
+  "freeze": "M17_SWE_GYM_EXACT_SELECTIVE_LICENSE_AUDIT",
+  "licensed_candidate_bytes": 193903899,
+  "pass_paths": 9599,
+  "post_internal_exact_dedup_bytes": 193903899,
+  "post_internal_exact_dedup_rows": 2171,
+  "repo_commit_pairs": 1932,
+  "repo_commit_paths": 9603,
+  "repository_evidence": [
+    {
+      "commit_count": 374,
+      "git_dir": "D:\\PQode\\M17Pilot\\raw_cache\\external_closure_evidence\\swe_gym_license_audit\\repos\\Project-MONAI_MONAI.git",
+      "object_count": 1905,
+      "repository": "Project-MONAI/MONAI"
+    },
+    {
+      "commit_count": 26,
+      "git_dir": "D:\\PQode\\M17Pilot\\raw_cache\\external_closure_evidence\\swe_gym_license_audit\\repos\\bokeh_bokeh.git",
+      "object_count": 210,
+      "repository": "bokeh/bokeh"
+    },
+    {
+      "commit_count": 67,
+      "git_dir": "D:\\PQode\\M17Pilot\\raw_cache\\external_closure_evidence\\swe_gym_license_audit\\repos\\conan-io_conan.git",
+      "object_count": 207,
+      "repository": "conan-io/conan"
+    },
+    {
+      "commit_count": 134,
+      "git_dir": "D:\\PQode\\M17Pilot\\raw_cache\\external_closure_evidence\\swe_gym_license_audit\\repos\\dask_dask.git",
+      "object_count": 386,
+      "repository": "dask/dask"
+    },
+    {
+      "commit_count": 65,
+      "git_dir": "D:\\PQode\\M17Pilot\\raw_cache\\external_closure_evidence\\swe_gym_license_audit\\repos\\facebookresearch_hydra.git",
+      "object_count": 267,
+      "repository": "facebookresearch/hydra"
+    },
+    {
+      "commit_count": 308,
+      "git_dir": "D:\\PQode\\M17Pilot\\raw_cache\\external_closure_evidence\\swe_gym_license_audit\\repos\\getmoto_moto.git",
+      "object_count": 1226,
+      "repository": "getmoto/moto"
+    },
+    {
+      "commit_count": 214,
+      "git_dir": "D:\\PQode\\M17Pilot\\raw_cache\\external_closure_evidence\\swe_gym_license_audit\\repos\\iterative_dvc.git",
+      "object_count": 1106,
+      "repository": "iterative/dvc"
+    },
+    {
+      "commit_count": 83,
+      "git_dir": "D:\\PQode\\M17Pilot\\raw_cache\\external_closure_evidence\\swe_gym_license_audit\\repos\\modin-project_modin.git",
+      "object_count": 402,
+      "repository": "modin-project/modin"
+    },
+    {
+      "commit_count": 582,
+      "git_dir": "D:\\PQode\\M17Pilot\\raw_cache\\external_closure_evidence\\swe_gym_license_audit\\repos\\pandas-dev_pandas.git",
+      "object_count": 3496,
+      "repository": "pandas-dev/pandas"
+    },
+    {
+      "commit_count": 79,
+      "git_dir": "D:\\PQode\\M17Pilot\\raw_cache\\external_closure_evidence\\swe_gym_license_audit\\repos\\pydantic_pydantic.git",
+      "object_count": 304,
+      "repository": "pydantic/pydantic"
+    }
+  ],
+  "schema_version": "1.0",
+  "swe_gym_revision": "bb94ed9e39bbeb96a7fcbfb533b80f25a7fd59cb"
+}

@@ -1,0 +1,153 @@
+{
+ "milestone": "M1.7",
+ "checks": {
+  "EFFECTIVE_PLAN_FROZEN": {
+   "result": "PASS",
+   "detail": "frozen 2026-08-14, 9 executed / 25 deferred"
+  },
+  "100MB_STAGE_ADMISSIBLE": {
+   "result": "PASS",
+   "detail": "0 blockers"
+  },
+  "REAL_100MB_STAGE": {
+   "result": "PASS",
+   "detail": "9 allocations, 0 failed, 4,388 records"
+  },
+  "FLOOR_EXECUTED_ALLOCATIONS": {
+   "result": "PASS",
+   "detail": "9 executed against a floor of 8"
+  },
+  "FAMILY_COVERAGE": {
+   "result": "PASS",
+   "detail": "4/3: jsonl, jsonl_gz, jsonl_zst, parquet"
+  },
+  "CATEGORY_COVERAGE": {
+   "result": "PASS",
+   "detail": "5/4: change_discussion, english, knowledge, math_stem, thai"
+  },
+  "PHYSICAL_ACCOUNTING": {
+   "result": "PASS",
+   "detail": "per-allocation sum 41,109,680 == reported total"
+  },
+  "NETWORK_ACCOUNTING": {
+   "result": "PASS",
+   "detail": "each ledger's network equals what its adapter's own budget spent"
+  },
+  "MATERIALIZATION_ACCOUNTING": {
+   "result": "PASS",
+   "detail": "41,463,977 written from 41,109,680 fetched; the difference is container re-encoding, which writes whole records rather than a truncated stream"
+  },
+  "CEILING_COMPLIANCE": {
+   "result": "PASS",
+   "detail": "no allocation exceeded its frozen network ceiling"
+  },
+  "CANONICAL_CONTENT_ACCOUNTING": {
+   "result": "PASS",
+   "detail": "4,388 canonical contents admitted from 4,402 references; 14 duplicates suppressed before the budget was charged"
+  },
+  "PROVENANCE_IDENTITY": {
+   "result": "PASS",
+   "detail": "9/9 allocations recorded a byte-range identity for every object they read"
+  },
+  "STOP_REASONS": {
+   "result": "PASS",
+   "detail": "thai_hplt3: allocation network ceiling spent"
+  },
+  "DETERMINISTIC_RERUN_OR_REPLAY": {
+   "result": "PASS",
+   "detail": "fingerprint 6d20a2b7f035f8e2... reproduced across two runs under the same frozen order"
+  },
+  "FAIL_CLOSED_CHECKS": {
+   "result": "PASS",
+   "detail": "9 refusal modes, each with its own misbehaving fixture"
+  },
+  "CLOSURE_ARTIFACTS_FROZEN": {
+   "result": "PASS",
+   "detail": "10/10 artifacts present"
+  },
+  "CLOSURE_HASHES_VERIFIED": {
+   "result": "PASS",
+   "detail": "sha256 recorded for every artifact"
+  }
+ },
+ "m17_complete": true,
+ "totals": {
+  "network_transfer_bytes": 41109680,
+  "new_materialized_bytes": 41463977,
+  "admitted_corpus_bytes": 36030172,
+  "records_emitted": 4388,
+  "rows_read": 4410,
+  "duplicate_content_suppressed": 14,
+  "allocations_failed": 0
+ },
+ "executed_allocations": [
+  "thai_wangchanlion_web",
+  "thai_wangchanlion_curated",
+  "thai_hplt3",
+  "thai_fineweb2_candidate",
+  "english_dclm",
+  "knowledge_pes2o",
+  "knowledge_longform",
+  "math_finemath_4plus",
+  "change_commitpack"
+ ],
+ "categories": [
+  "change_discussion",
+  "english",
+  "knowledge",
+  "math_stem",
+  "thai"
+ ],
+ "families": [
+  "jsonl",
+  "jsonl_gz",
+  "jsonl_zst",
+  "parquet"
+ ],
+ "corpus_fingerprint": "6d20a2b7f035f8e250246eef5cf978cc06dd6aabd8a3900756211f05497dcb54",
+ "closure_artifact_sha256": {
+  "configs/m17_stage_100mb_plan.json": "2a1dfbf785189e30efb30e8b6359329696c921bce8b7b1ae93cd11d91d13e2af",
+  "configs/m17_stage_100mb_ceilings.json": "4d10d276e9e7e3046e2e7c55d5183d8ded358bc63b5628ba6ffacefe8e7cdc19",
+  "configs/m17_source_read_contracts.yaml": "25d80371cbbf1311c5a43354f99005a34856c082121d857929348ce2f9ba3287",
+  "configs/m17_pilot_acquisition_registry.yaml": "560a945b7f65f825d545aee9c9ae34e2ca67b6621a156d49822baa09c67f6077",
+  "configs/m17_pilot_16gb.yaml": "74c9a27f0f5ad1999b031e61c8f8f5b0a9214b5bd0c730fe2ccb99473824c2e0",
+  "results/m17_stage_envelope_evidence.json": "5c04f4ddeecddbdf274cf2b812fb68c04cb345122b4d78f40ee54d56fd5e8c3e",
+  "results/m17_schema_evidence.json": "3a84017173555eee9bd71cd5db109e2e58627c8559166285698642e852c54ed3",
+  "results/m17_acquisition_layer_gate.json": "33d2a2e7757f1feb7f74172155dc6ac7360ede389baff4223e054fdca3457cd0",
+  "results/m17_100mb_stage_run.json": "88ce2bfbae60424d6a3b1926de8acab4ff96654c61414d1d501e78604156945b",
+  "results/m17_100mb_stage_rerun.json": "6bb166723eaee103a09176d796486b8590d45bdddb4e79b088c66caf5caf6164"
+ },
+ "under_delivering_allocations": {
+  "change_commitpack": {
+   "admitted_bytes": 29697,
+   "contribution_target": 3125000
+  }
+ },
+ "post_m17_backlog": [
+  "change_commitpack_replacement",
+  "change_custom_histories",
+  "code_additional_repo_neighborhoods",
+  "code_codesearchnet",
+  "code_project_codenet_source_manifest",
+  "english_common_pile_prose",
+  "english_gneissweb",
+  "knowledge_government_legal_economic",
+  "knowledge_pmc_oa",
+  "knowledge_wikidata",
+  "knowledge_wikipedia_th_en",
+  "math_mathlib4",
+  "math_mathpile_commercial",
+  "math_nemotron_probe",
+  "repair_project_codenet",
+  "repair_runbugrun",
+  "repair_swe_gym",
+  "repair_synthetic_code_mutation_repair",
+  "repo_config_build_ci",
+  "repo_docs",
+  "repo_tests",
+  "synthetic_code_mutation_repair",
+  "synthetic_grounded_bilingual",
+  "synthetic_verified_math",
+  "synthetic_wikidata_derived"
+ ]
+}

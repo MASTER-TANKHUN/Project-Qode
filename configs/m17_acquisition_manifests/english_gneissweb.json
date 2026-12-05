@@ -1,0 +1,207 @@
+{
+  "allocation_id": "english_gneissweb",
+  "file_count": 31,
+  "files": [
+    {
+      "blob_id": "99ca53f640c5f3751b37b8e80a14ae43da422916",
+      "path": ".gitattributes",
+      "sha256": null,
+      "size": 2527
+    },
+    {
+      "blob_id": "f0c08b15825ec586894f948decd5228680b79d99",
+      "path": "1.4Bmodels_100B.png",
+      "sha256": "c269353b4c29cf30f90df81ccde23e52854f30f1f175dbd78c9d45476754fb24",
+      "size": 253248
+    },
+    {
+      "blob_id": "ee072a439823b679e3de4ea78395bf202d6c346e",
+      "path": "3Bmodels_100B.png",
+      "sha256": "78908850ab6069776da13c332f40510b1b8aae229e8f3b758964c3250ff22f1a",
+      "size": 205531
+    },
+    {
+      "blob_id": "25213f6540f038b7f22d0a700b8b8b1db4bb638c",
+      "path": "ETDR_new.png",
+      "sha256": "ed5ae12605b851d64d9a1740bf3f459697e2bb41687d40ada22b78606c194448",
+      "size": 199785
+    },
+    {
+      "blob_id": "263bfbcb70ed9f56a32fb0d6f70efa4e7d5cc4c9",
+      "path": "Extended_Tasks.png",
+      "sha256": "b29e020ccfab6f6231e815ed513ce58bc640704fc94145116e097277b4a26c13",
+      "size": 152016
+    },
+    {
+      "blob_id": "9e11c5da793fc6056da33d521b6433dbb26de1b1",
+      "path": "Extended_new.png",
+      "sha256": "91d100b153b86aa3d5ddcf517c10fdfff30c5d41e3f3c296b7a8ebd7d8c2ecd4",
+      "size": 365500
+    },
+    {
+      "blob_id": "74aa1184732890c634b145697fd2369fcdc03c50",
+      "path": "Extreme.png",
+      "sha256": "a927cd9b9163b1b85ca93655eca47319285451ecf97ef39031d8f39c6d4ffcc1",
+      "size": 137483
+    },
+    {
+      "blob_id": "7623895ea825732f9816a32ca09e4feb18da1a7a",
+      "path": "Extreme_ schematic.png",
+      "sha256": "78756a45ccab220fb41bf908420727187fe59c53c53b1a9c6d61d39ddbda3f5e",
+      "size": 149999
+    },
+    {
+      "blob_id": "d36137da2bf22cfdd3f6fb554afe7106ac1cd73e",
+      "path": "Fig10.jpg",
+      "sha256": "dc8ff619d789ad289eaedb984e8b2409b6d4a6c80819b8d1ca9254a3c12063fe",
+      "size": 134816
+    },
+    {
+      "blob_id": "1bec1ab32ff4c8fdc1d98556d122b55e13021cd9",
+      "path": "Fig18.png",
+      "sha256": "16c67ede1f1d9d0a3d9cb0c18cd1713c0a5817ec08bd4d71e313a640d190df41",
+      "size": 216130
+    },
+    {
+      "blob_id": "e24a73e56cb3dbad24f27dba83fa3015297c1038",
+      "path": "Fig2.jpg",
+      "sha256": "b24c3067084c0ab4b5be7c1ac9a1eeec5888b936bbcee2a8206247a758326a69",
+      "size": 126628
+    },
+    {
+      "blob_id": "ed7e61b868b88ea17993f62fa1faf71fd33c7fd7",
+      "path": "GneissWeb3.png",
+      "sha256": "1ac6338572bf9de6418708b14b6ecf6a5e64e03882ff51b06b03cff14caed2ed",
+      "size": 122965
+    },
+    {
+      "blob_id": "9dedd1dc5e42eaa9a80d02cce898cfee62191206",
+      "path": "GneissWebPaper_Feb21_2025.pdf",
+      "sha256": "102d573768a883ed37a269300ed3b49b69a17b816288bcf4e699c1dfe6d5765c",
+      "size": 1935002
+    },
+    {
+      "blob_id": "5e1054b5d439fad5a8bf7a71c23690c61911b7af",
+      "path": "GneissWeb_recipe_new.png",
+      "sha256": "47ee1765649ed614f28d0b13e01e5fc855be38f91d9dd67ace406993d8ad111e",
+      "size": 103835
+    },
+    {
+      "blob_id": "60c9fbec7144bbb5822f1dea905676e46b2e2d6b",
+      "path": "High-signal_new.png",
+      "sha256": "db25af969b49992c03a33ae75b3895eeea7a30cf738b944522e88954290557d4",
+      "size": 220943
+    },
+    {
+      "blob_id": "1673a5a4d643a82444ca4838484d98622127e12d",
+      "path": "HighSignal.png",
+      "sha256": "4064b7be5a1d07bd30bdc9dcfb0efdc8cb9cf2c0f110f87928d6ea0f286a0451",
+      "size": 571192
+    },
+    {
+      "blob_id": "aab1239ac96a3596e5e39b73b5b52b22ee4f0ee7",
+      "path": "High_new_highRes.png",
+      "sha256": "c09ccf3d841262abcd67ab1c1569da64a28e33f5feca88e1e4573f083c2a8674",
+      "size": 217219
+    },
+    {
+      "blob_id": "22caf661a4e4967e5548c7f424687880ab1a8215",
+      "path": "Ingredients.png",
+      "sha256": "1aa0e522beb3ec9b97be2f83badfd27f5ca0826e2705229cc929028fc94457be",
+      "size": 158326
+    },
+    {
+      "blob_id": "dd99e4d43ab3207b2d4a028c96cdbe5b985cf202",
+      "path": "Key_ingredients_new.png",
+      "sha256": "1714173f0c55242f19f4f69096ee8981f25a44ca640cedcf0e4c7d3fc08d06d5",
+      "size": 37147
+    },
+    {
+      "blob_id": "245eea3b01f3d7a965dec17a5346c9722945e310",
+      "path": "README.md",
+      "sha256": null,
+      "size": 12459
+    },
+    {
+      "blob_id": "01c35ed605d7043f929460e52ad38b0c98823b88",
+      "path": "RepRemoval.png",
+      "sha256": "cfa685b72523a65a22ecce1c20998311ca8fec35c3baf303131897dff4995a7e",
+      "size": 176186
+    },
+    {
+      "blob_id": "b83ddd286c8371955bcaf9b95f0e5a687050a8ed",
+      "path": "Rscore.png",
+      "sha256": "3b76ec4c9b4d6f134f50a320f2fb9c1453f7c4255cbbd7f569e2ec51f6f9130b",
+      "size": 193977
+    },
+    {
+      "blob_id": "cf05d67a6df075f835317b9eba7b45d1aa56e9ba",
+      "path": "Venn.png",
+      "sha256": "25097431bdacb5aad3791f04d90c8f0d21eac61e240628a1fb7c18eb5140ab3b",
+      "size": 131131
+    },
+    {
+      "blob_id": "f39670cdbe0886e0a776be431beef038dd1f54c9",
+      "path": "ablation_strategy.png",
+      "sha256": "74acee4a2a6f3595005999f1af7e84c6ec4cc2f2aa7769da4ce2e3ad4015d0e5",
+      "size": 401289
+    },
+    {
+      "blob_id": "410dc8ff20d3df0ab68a44376d745436cae06ebf",
+      "path": "ablation_strategy_new.png",
+      "sha256": "84b2ec674ce1e601a16d2295731057642a87523741a9967cd8ae33ec17ee4845",
+      "size": 265976
+    },
+    {
+      "blob_id": "f11b5a3ec874be94e833305f12376d47975202ab",
+      "path": "accuracy_HS_vs_excluded_tasks_350b_no_stdev_v2.png",
+      "sha256": "aebb52d9ac65aac780b37478e5af4c5e8b286111db4731f8e3070ea1b75657b0",
+      "size": 91278
+    },
+    {
+      "blob_id": "41799bd4f86d1104ea84fdbc89542d75166db217",
+      "path": "coeff_variation_HS_vs_excluded_v2.png",
+      "sha256": "4dc140caf5f4d3756b7f305a669b13858d4503471868552a762cb7b980e6e1e7",
+      "size": 179497
+    },
+    {
+      "blob_id": "ce761ed47e8d02e920376584101378dbc0be485e",
+      "path": "fasttext_ablation_35b_single_seed_s42.png",
+      "sha256": "1bc9df28aa6620f55324fddf94e6e3e5364c3479105551b4d130dda52e975856",
+      "size": 563418
+    },
+    {
+      "blob_id": "398a580ea493658e3e0e1263e89c11cac6b96b9b",
+      "path": "fig12.jpg",
+      "sha256": "f8fb9ec2d3d2fef2ac281fcaeb2f36d994b495f9da3bd7c2b853fe2ae650f9c0",
+      "size": 153542
+    },
+    {
+      "blob_id": "370d538b30ff925855cef804a423f52429e33f5a",
+      "path": "fig20.jpg",
+      "sha256": "4d74bf00ef45b43eb4ee17ad6a562996d3c2f5390bd0764c633dfe6f0afb3da2",
+      "size": 116722
+    },
+    {
+      "blob_id": "6ce29a3562357cc759d3e20bfa47b176ded18f1f",
+      "path": "fig7.jpg",
+      "sha256": "f14c34c4cd7a31d801564a51ea1237c27213194582b5e058f17dcf1b51509a8e",
+      "size": 352061
+    }
+  ],
+  "locator": "https://huggingface.co/datasets/ibm-granite/GneissWeb/tree/b5c2e831a158fc0a1c1bdc74fa7370365a9f1311",
+  "manifest_kind": "hf_dataset_tree",
+  "metadata_only": true,
+  "repo_id": "ibm-granite/GneissWeb",
+  "revision": "b5c2e831a158fc0a1c1bdc74fa7370365a9f1311",
+  "schema_version": "1.0",
+  "selection": {
+    "rank_rule": "sha256(allocation_id\\0source_revision\\0path)",
+    "sampling_unit": "record",
+    "selection_unit": null,
+    "target_raw_bytes": 1600000000
+  },
+  "source_dataset": "gneissweb",
+  "source_revision": "b5c2e831a158fc0a1c1bdc74fa7370365a9f1311",
+  "total_size": 7947828
+}

@@ -1,0 +1,653 @@
+﻿schema_version: "1.0"
+pilot_name: m17_first_exact_16gb_measurement
+engineering_freeze_sha: 54bde3b596330e0a881a5728056ea2ebd62d3715
+mode: measurement
+decimal_raw_gb_bytes: 1000000000
+target_raw_bytes: 16000000000
+automatic_cross_source_borrowing: false
+truncate_records_to_budget: false
+boundary_policy: include_group_only_if_cumulative_plus_group_bytes_lte_source_budget
+source_manifest: configs/corpus_sources.yaml
+source_provenance_freeze: configs/m17_pilot_source_provenance.yaml
+rights_freeze: configs/m17_pilot_rights_freeze.yaml
+protected_eval_freeze: configs/m17_pilot_protected_eval_freeze.yaml
+tokenizer_freeze: configs/m17_pilot_tokenizer_freeze.yaml
+synthetic_generation_freeze: configs/m17_pilot_synthetic_freeze.yaml
+record_schema: configs/corpus_record.schema.json
+
+sampling:
+  seed: 20260809
+  text_unit: record
+  text_rank: sha256_source_stratum_content_hash
+  text_strata: [source_configuration, quality, date, language, license]
+  repository_unit: complete_repository_or_event_group
+  repository_rank: sha256_source_stratum_group_identity
+  isolated_repository_file_sampling: false
+  synthetic_seed_provenance_required: true
+
+resource_guards:
+  minimum_free_disk_bytes: 80000000000
+  minimum_bulk_free_disk_bytes: 40000000000
+  maximum_temporary_disk_bytes: 120000000000
+  maximum_sqlite_db_bytes: 80000000000
+  maximum_lsh_candidates_per_band: 256
+  maximum_lsh_candidate_p99: 1024
+  maximum_retry_count: 3
+  peak_rss_telemetry: true
+  preflight_disk_estimate_multiplier: 5.0
+  bulk_cache_estimate_multiplier: 2.0
+  forbidden_large_storage_drives: ["C:"]
+
+audit_sampling:
+  accepted_per_major_text_source: 500
+  rejected_per_major_text_source: 200
+  text_strata: [quality, length, date]
+  code_per_core_language_modality: 500
+  include_all_benchmark_anomalies: true
+  include_all_secret_pii_anomalies: true
+  include_all_license_anomalies: true
+  thai_reviewers: 2
+  thai_annotation_fields:
+    - naturalness
+    - dominant_language
+    - code_switch_validity
+    - machine_translation_suspicion
+    - ocr_suspicion
+    - reviewer_id
+  agreement_metric: cohens_kappa
+
+sources:
+  - id: thai_wangchanlion_web
+    category: thai
+    label: WangchanLION-Web
+    source_dataset: wangchanlion_web
+    source_family: common_crawl_fineweb2_thai_to_mangosteen
+    target_raw_bytes: 1800000000
+    policy_status: LICENSE_REVIEW
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: db9f1f5914b3c84c8428942334b99099a4f685d5
+    acquisition_locator: https://huggingface.co/datasets/aisingapore/WangchanLION-Web/tree/db9f1f5914b3c84c8428942334b99099a4f685d5
+    metadata_url: https://huggingface.co/api/datasets/aisingapore/WangchanLION-Web/revision/db9f1f5914b3c84c8428942334b99099a4f685d5
+    checksum: null
+    sampling_unit: record
+    blocker: null
+
+  - id: thai_wangchanlion_curated
+    category: thai
+    label: WangchanLION-Curated
+    source_dataset: wangchanlion_curated_commercial
+    source_family: thai_curated_wikimedia_government_finance_legal_education_cc_transcripts
+    target_raw_bytes: 500000000
+    policy_status: APPROVED
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: 276e70700fa713c5ea124a826c7b4ccb22876208
+    acquisition_locator: https://huggingface.co/datasets/aisingapore/WangchanLION-Curated/tree/276e70700fa713c5ea124a826c7b4ccb22876208
+    metadata_url: https://huggingface.co/api/datasets/aisingapore/WangchanLION-Curated/revision/276e70700fa713c5ea124a826c7b4ccb22876208
+    checksum: null
+    sampling_unit: record
+    blocker: null
+
+  - id: thai_hplt3
+    category: thai
+    label: HPLT 3 Thai quality-stratified
+    source_dataset: hplt_3_thai_residual
+    source_family: common_crawl_internet_archive_hplt
+    target_raw_bytes: 700000000
+    policy_status: LICENSE_REVIEW
+    measurement_allowed: true
+    acquisition_ready: true
+    # Re-pinned: the HF repo is a pointer (2 files, no payload), so the pinned
+    # revision was current but pointed at the wrong kind of object. The payload
+    # the dataset card points to is on the publisher's own datalake. All six
+    # quality bins are kept; taking only the small top bin would change the
+    # corpus's quality distribution.
+    immutable_revision: hplt3-tha_Thai-manifest-203f0350820d4df2
+    acquisition_locator: https://data.hplt-project.org/three/sorted/tha_Thai/
+    # Declared, not inferred from the URL scheme: this source is bounded because
+    # the publisher honours Range and the format decodes from a prefix, and both
+    # were verified against the publisher rather than assumed.
+    acquisition_adapter: http_range_snapshot
+    metadata_url: https://huggingface.co/api/datasets/HPLT/HPLT3.0/revision/3394d6ba8dae4da834e3b11771daf95028a960b1
+    checksum: null
+    sampling_unit: record
+    blocker: null
+
+  - id: thai_fineweb2_candidate
+    category: thai
+    label: FineWeb2 Thai candidate
+    source_dataset: fineweb2_thai_reservoir
+    source_family: common_crawl_fineweb2
+    target_raw_bytes: 200000000
+    policy_status: PILOT_ONLY
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: af9c13333eb981300149d5ca60a8e9d659b276b9
+    acquisition_locator: https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/tree/af9c13333eb981300149d5ca60a8e9d659b276b9
+    metadata_url: https://huggingface.co/api/datasets/HuggingFaceFW/fineweb-2/revision/af9c13333eb981300149d5ca60a8e9d659b276b9
+    checksum: null
+    sampling_unit: record
+    blocker: null
+
+  - id: english_gneissweb
+    category: english
+    label: GneissWeb quality/category-stratified
+    source_dataset: gneissweb
+    source_family: common_crawl_fineweb_v1_1_gneiss
+    target_raw_bytes: 1600000000
+    policy_status: LICENSE_REVIEW
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: b5c2e831a158fc0a1c1bdc74fa7370365a9f1311
+    acquisition_locator: https://huggingface.co/datasets/ibm-granite/GneissWeb/tree/b5c2e831a158fc0a1c1bdc74fa7370365a9f1311
+    metadata_url: https://huggingface.co/api/datasets/ibm-granite/GneissWeb/revision/b5c2e831a158fc0a1c1bdc74fa7370365a9f1311
+    checksum: null
+    sampling_unit: record
+    blocker: null
+
+  - id: english_dclm
+    category: english
+    label: DCLM quality-stratified
+    source_dataset: dclm_baseline_unique_residual
+    source_family: common_crawl_dclm
+    target_raw_bytes: 900000000
+    policy_status: LICENSE_REVIEW
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: a3b142c183aebe5af344955ae20836eb34dcf69b
+    acquisition_locator: https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0/tree/a3b142c183aebe5af344955ae20836eb34dcf69b
+    metadata_url: https://huggingface.co/api/datasets/mlfoundations/dclm-baseline-1.0/revision/a3b142c183aebe5af344955ae20836eb34dcf69b
+    checksum: null
+    sampling_unit: record
+    blocker: null
+
+  - id: english_common_pile_prose
+    category: english
+    label: Common Pile open prose components
+    source_dataset: common_pile_open_prose_components
+    source_family: openly_licensed_public_domain_multisource
+    target_raw_bytes: 700000000
+    policy_status: APPROVED
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: sha256:b6dfc7093bc1a24578cd1fa6f7a4f6590ebc64e05bb1b297d1445ccaf283aff4
+    acquisition_locator: configs/m17_pilot_source_provenance.yaml#common_pile_english_v1
+    metadata_url: https://huggingface.co/common-pile
+    checksum: sha256:b6dfc7093bc1a24578cd1fa6f7a4f6590ebc64e05bb1b297d1445ccaf283aff4
+    artifact_manifest_sha256: b6dfc7093bc1a24578cd1fa6f7a4f6590ebc64e05bb1b297d1445ccaf283aff4
+    component_budget_bytes:
+      common-pile/news_filtered: 280000000
+      common-pile/youtube_filtered: 210000000
+      common-pile/ubuntu_irc_filtered: 210000000
+    sampling_unit: record
+
+  - id: knowledge_wikipedia_th_en
+    category: knowledge
+    label: Wikipedia TH/EN direct
+    source_dataset: wikimedia_wikipedia_wikisource_direct
+    source_family: wikimedia
+    target_raw_bytes: 550000000
+    policy_status: APPROVED
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: wikimedia-dump-20260801
+    acquisition_locator: https://dumps.wikimedia.org/
+    metadata_url: https://dumps.wikimedia.org/
+    checksum: sha256-manifests:en=0da42fe8961f74f4776596df37e75cca951c1e7e1ce1b1d75eb08681cd8534fc,th=4d5f2683eb216841a6e4fb17522baeaeaaa5503e81a20ff17845740a823ad272
+    sampling_unit: record
+    blocker: null
+
+  - id: knowledge_wikidata
+    category: knowledge
+    label: Wikidata raw + deterministic output
+    source_dataset: wikidata_snapshot
+    source_family: wikimedia_wikidata_cc0
+    target_raw_bytes: 150000000
+    policy_status: APPROVED
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: wikidata-20260805-all-json
+    acquisition_locator: https://dumps.wikimedia.org/wikidatawiki/entities/20260803/wikidata-20260805-all.json.bz2
+    metadata_url: https://dumps.wikimedia.org/wikidatawiki/entities/20260803/wikidata-20260805-sha1sums.txt
+    checksum: sha1:dde8ff4332cfff2a5f973c3dff335c03972b4fc9
+    sampling_unit: record
+    blocker: null
+
+  - id: knowledge_pes2o
+    category: knowledge
+    label: peS2o field-stratified
+    source_dataset: pes2o
+    source_family: s2orc_to_pes2o
+    target_raw_bytes: 750000000
+    policy_status: APPROVED
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: 636a503e44a3ca1b58e01fb61eab0825cd574de0
+    acquisition_locator: https://huggingface.co/datasets/allenai/peS2o/tree/636a503e44a3ca1b58e01fb61eab0825cd574de0
+    metadata_url: https://huggingface.co/api/datasets/allenai/peS2o/revision/636a503e44a3ca1b58e01fb61eab0825cd574de0
+    checksum: null
+    sampling_unit: record
+    blocker: null
+
+  - id: knowledge_pmc_oa
+    category: knowledge
+    label: PMC OA CC0/BY
+    source_dataset: pmc_oa_cc0_ccby_residual
+    source_family: pmc_open_access
+    target_raw_bytes: 200000000
+    policy_status: APPROVED
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: pmc-oa-inventory-2026-08-08T01-00Z
+    acquisition_locator: https://pmc-oa-opendata.s3.amazonaws.com/inventory-reports/pmc-oa-opendata/metadata/2026-08-08T01-00Z/manifest.json
+    metadata_url: https://pmc.ncbi.nlm.nih.gov/tools/pmcaws/
+    checksum: sha256:a28e2cef5e72649d6d0a6f992581ea59a2d923a715fa6974a1b9af1f1305ae1b
+    artifact_manifest_sha256: a28e2cef5e72649d6d0a6f992581ea59a2d923a715fa6974a1b9af1f1305ae1b
+    required_article_licenses: [CC0, CC-BY]
+    exclude_retracted: true
+    sampling_unit: record
+
+  - id: knowledge_longform
+    category: knowledge
+    label: Common Pile/Gutenberg long-form
+    source_dataset: project_gutenberg_and_wikisource_rights_filtered
+    source_family: public_domain_books_and_wikimedia_longform
+    target_raw_bytes: 300000000
+    policy_status: LICENSE_REVIEW
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: 3cdf6879c807f4e4e063f2ceb23bc268d8c29ab7
+    acquisition_locator: https://huggingface.co/datasets/common-pile/project_gutenberg_filtered/tree/3cdf6879c807f4e4e063f2ceb23bc268d8c29ab7
+    metadata_url: https://huggingface.co/api/datasets/common-pile/project_gutenberg_filtered/revision/3cdf6879c807f4e4e063f2ceb23bc268d8c29ab7
+    checksum: sha256:e2fc42245625fdf848163a403f3d85514bc79653b38a6feefda80f916ba931ce
+    artifact_manifest_sha256: e2fc42245625fdf848163a403f3d85514bc79653b38a6feefda80f916ba931ce
+    territory_policy: retain_LICENSE_REVIEW_and_record_work_edition_identity
+    sampling_unit: record
+
+  - id: knowledge_government_legal_economic
+    category: knowledge
+    label: open government/legal/economic slices
+    source_dataset: common_pile_open_prose_components
+    source_family: openly_licensed_public_domain_multisource
+    target_raw_bytes: 250000000
+    policy_status: APPROVED
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: sha256:b7c8ed4f5f058452e4a956f5fa6ca3886998986ceaf0d66fcc4daba080ce2162
+    acquisition_locator: configs/m17_pilot_source_provenance.yaml#government_legal_economic_v1
+    metadata_url: https://huggingface.co/common-pile
+    checksum: sha256:b7c8ed4f5f058452e4a956f5fa6ca3886998986ceaf0d66fcc4daba080ce2162
+    artifact_manifest_sha256: b7c8ed4f5f058452e4a956f5fa6ca3886998986ceaf0d66fcc4daba080ce2162
+    component_budget_bytes:
+      common-pile/usgpo_filtered: 100000000
+      common-pile/regulations_filtered: 50000000
+      common-pile/caselaw_access_project_filtered: 60000000
+      common-pile/uk_hansard_filtered: 40000000
+    sampling_unit: record
+
+  - id: math_finemath_4plus
+    category: math_stem
+    label: FineMath-4+
+    source_dataset: finemath_4plus
+    source_family: common_crawl_finemath_quality_tiers
+    target_raw_bytes: 700000000
+    policy_status: LICENSE_REVIEW
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: e92b25a616738fe95dc186b64dfb19f9c8525594
+    acquisition_locator: https://huggingface.co/datasets/HuggingFaceTB/finemath/tree/e92b25a616738fe95dc186b64dfb19f9c8525594
+    metadata_url: https://huggingface.co/api/datasets/HuggingFaceTB/finemath/revision/e92b25a616738fe95dc186b64dfb19f9c8525594
+    checksum: null
+    sampling_unit: record
+    blocker: null
+
+  - id: math_mathpile_commercial
+    category: math_stem
+    label: MathPile Commercial
+    source_dataset: mathpile_commercial_unique_residual
+    source_family: mathpile_multisource_commercial
+    target_raw_bytes: 550000000
+    policy_status: PILOT_ONLY
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: 7d97387880ffca4f70bad1b75c9a1ff87aa90104
+    acquisition_locator: https://huggingface.co/datasets/GAIR/MathPile_Commercial/tree/7d97387880ffca4f70bad1b75c9a1ff87aa90104
+    metadata_url: https://huggingface.co/api/datasets/GAIR/MathPile_Commercial/revision/7d97387880ffca4f70bad1b75c9a1ff87aa90104
+    checksum: sha256:43053f470e21f4dca9780e101dfca53cd8127c944825eb3cb8c4050e7b0a2640
+    artifact_manifest_sha256: 43053f470e21f4dca9780e101dfca53cd8127c944825eb3cb8c4050e7b0a2640
+    component_policy: configs/m17_pilot_autonomous_closure.yaml#mathpile_commercial
+    sampling_unit: record
+    blocker: null
+
+  - id: math_mathlib4
+    category: math_stem
+    label: mathlib4
+    source_dataset: mathlib4
+    source_family: lean_formal_math
+    target_raw_bytes: 50000000
+    policy_status: APPROVED
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: 905b95818eb32af7874a58b427f50c1711a5e96c
+    acquisition_locator: https://github.com/leanprover-community/mathlib4/tree/905b95818eb32af7874a58b427f50c1711a5e96c
+    metadata_url: https://api.github.com/repos/leanprover-community/mathlib4/git/ref/tags/v4.32.2
+    checksum: git-commit:905b95818eb32af7874a58b427f50c1711a5e96c
+    sampling_unit: repository_group
+    blocker: null
+
+  - id: math_nemotron_probe
+    category: math_stem
+    label: Nemotron Math 4+ probe
+    source_dataset: nemotron_cc_math_4plus_reservoir
+    source_family: common_crawl_nemotron_math
+    target_raw_bytes: 100000000
+    policy_status: PILOT_ONLY
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: 397a2502f2028c659ba411a6c4935b464a7f03aa
+    acquisition_locator: https://huggingface.co/datasets/nvidia/Nemotron-CC-Math-v1/tree/397a2502f2028c659ba411a6c4935b464a7f03aa
+    metadata_url: https://huggingface.co/api/datasets/nvidia/Nemotron-CC-Math-v1/revision/397a2502f2028c659ba411a6c4935b464a7f03aa
+    checksum: sha256:cc655f459ac06b78c6edc978a7224fdfc79d8495ae0bd7abbcf617a015735a94
+    artifact_manifest_sha256: cc655f459ac06b78c6edc978a7224fdfc79d8495ae0bd7abbcf617a015735a94
+    sampling_unit: record
+    blocker: null
+
+  - id: code_project_codenet_source_manifest
+    category: code_source_repo
+    label: Project CodeNet source slice from verified per-file manifest
+    source_dataset: project_codenet
+    source_family: aizu_atcoder_codenet
+    target_raw_bytes: 2700000000
+    policy_status: PILOT_ONLY
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: archive-sha256:7e96620307f874269a62cc0225f2a5a13d2de2b3c368cf61319c87ec276620fb
+    acquisition_locator: https://codait-cos-dax.s3.us.cloud-object-storage.appdomain.cloud/dax-project-codenet/1.0.0/Project_CodeNet.tar.gz
+    metadata_url: configs/corpus_sources.yaml#project_codenet
+    checksum: sha256:7e96620307f874269a62cc0225f2a5a13d2de2b3c368cf61319c87ec276620fb
+    artifact_manifest_sha256: c394d64f7314477e7363dacce8d55cda45374d00eb61d53517edeb10ad7d4028
+    manifest_summary_path: D:/PQode/M17Pilot/raw_cache/external_closure_evidence/heavy_acquisition/manifests/project_codenet_manifest_summary.json
+    manifest_summary_sha256: daca4ecfba1579f84899358e38cd49da15a2818237a6af7671253922b2b41e2b
+    selection_unit: problem_group
+    disjoint_from_source: repair_project_codenet
+    retired_replaced_source: code_stack_v2_source
+    sampling_unit: repository_group
+    mutually_exclusive_file_roles: [source_code]
+    blocker: null
+
+  - id: code_codesearchnet
+    category: code_source_repo
+    label: CodeSearchNet audited probe
+    source_dataset: codesearchnet_license_audited
+    source_family: github_code_text_pairs
+    target_raw_bytes: 150000000
+    policy_status: LICENSE_REVIEW
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: 106e827405c968597da938f6b373d30183918869
+    acquisition_locator: https://github.com/github/CodeSearchNet/tree/106e827405c968597da938f6b373d30183918869
+    metadata_url: https://api.github.com/repos/github/CodeSearchNet/commits/106e827405c968597da938f6b373d30183918869
+    checksum: git-commit:106e827405c968597da938f6b373d30183918869
+    artifact_manifest_sha256: 43053f470e21f4dca9780e101dfca53cd8127c944825eb3cb8c4050e7b0a2640
+    strict_license_policy: configs/m17_pilot_autonomous_closure.yaml#codesearchnet
+    sampling_unit: repository_group
+    blocker: null
+
+  - id: code_additional_repo_neighborhoods
+    category: code_source_repo
+    label: additional approved repo neighborhoods
+    source_dataset: pqode_approved_repo_neighborhoods_v1
+    source_family: approved_repository_neighborhoods
+    target_raw_bytes: 150000000
+    policy_status: APPROVED
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: sha256:36d8e21864f118d9748237ba7d0d00e616fde82fec1484eaee6d18f60b38f68d
+    acquisition_locator: configs/m17_pilot_source_provenance.yaml#approved_repository_neighborhoods_v1
+    metadata_url: configs/m17_pilot_source_provenance.yaml
+    checksum: sha256:36d8e21864f118d9748237ba7d0d00e616fde82fec1484eaee6d18f60b38f68d
+    artifact_manifest_sha256: 36d8e21864f118d9748237ba7d0d00e616fde82fec1484eaee6d18f60b38f68d
+    sampling_unit: repository_group
+
+  - id: repo_tests
+    category: tests_docs_config
+    label: tests from approved repos
+    source_dataset: pqode_approved_repo_neighborhoods_v1
+    source_family: approved_repository_neighborhoods
+    target_raw_bytes: 450000000
+    policy_status: LICENSE_REVIEW
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: sha256:36d8e21864f118d9748237ba7d0d00e616fde82fec1484eaee6d18f60b38f68d
+    acquisition_locator: configs/m17_pilot_source_provenance.yaml#approved_repository_neighborhoods_v1
+    metadata_url: configs/m17_pilot_source_provenance.yaml
+    checksum: sha256:36d8e21864f118d9748237ba7d0d00e616fde82fec1484eaee6d18f60b38f68d
+    artifact_manifest_sha256: 36d8e21864f118d9748237ba7d0d00e616fde82fec1484eaee6d18f60b38f68d
+    sampling_unit: repository_group
+    exclusive_file_role: test
+
+  - id: repo_docs
+    category: tests_docs_config
+    label: same-revision docs/API/README
+    source_dataset: pqode_approved_repo_neighborhoods_v1
+    source_family: approved_repository_neighborhoods
+    target_raw_bytes: 350000000
+    policy_status: LICENSE_REVIEW
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: sha256:36d8e21864f118d9748237ba7d0d00e616fde82fec1484eaee6d18f60b38f68d
+    acquisition_locator: configs/m17_pilot_source_provenance.yaml#approved_repository_neighborhoods_v1
+    metadata_url: configs/m17_pilot_source_provenance.yaml
+    checksum: sha256:36d8e21864f118d9748237ba7d0d00e616fde82fec1484eaee6d18f60b38f68d
+    artifact_manifest_sha256: 36d8e21864f118d9748237ba7d0d00e616fde82fec1484eaee6d18f60b38f68d
+    sampling_unit: repository_group
+    exclusive_file_role: documentation
+
+  - id: repo_config_build_ci
+    category: tests_docs_config
+    label: config/build/CI
+    source_dataset: pqode_approved_repo_neighborhoods_v1
+    source_family: approved_repository_neighborhoods
+    target_raw_bytes: 200000000
+    policy_status: LICENSE_REVIEW
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: sha256:36d8e21864f118d9748237ba7d0d00e616fde82fec1484eaee6d18f60b38f68d
+    acquisition_locator: configs/m17_pilot_source_provenance.yaml#approved_repository_neighborhoods_v1
+    metadata_url: configs/m17_pilot_source_provenance.yaml
+    checksum: sha256:36d8e21864f118d9748237ba7d0d00e616fde82fec1484eaee6d18f60b38f68d
+    artifact_manifest_sha256: 36d8e21864f118d9748237ba7d0d00e616fde82fec1484eaee6d18f60b38f68d
+    sampling_unit: repository_group
+    exclusive_file_role: config_build
+
+  - id: change_commitpack
+    category: change_discussion
+    label: CommitPack strict slice
+    source_dataset: commitpack_strict_allowlist
+    source_family: github_git_history_commitpack
+    target_raw_bytes: 500000000
+    policy_status: LICENSE_REVIEW
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: 5eee2c845bf88dbffcafedb6e80d2a72a43fe575
+    acquisition_locator: https://huggingface.co/datasets/bigcode/commitpack/tree/5eee2c845bf88dbffcafedb6e80d2a72a43fe575
+    metadata_url: https://huggingface.co/api/datasets/bigcode/commitpack/revision/5eee2c845bf88dbffcafedb6e80d2a72a43fe575
+    checksum: sha256:43053f470e21f4dca9780e101dfca53cd8127c944825eb3cb8c4050e7b0a2640
+    artifact_manifest_sha256: 43053f470e21f4dca9780e101dfca53cd8127c944825eb3cb8c4050e7b0a2640
+    strict_license_policy: configs/m17_pilot_autonomous_closure.yaml#commitpack
+    sampling_unit: event_group
+    blocker: null
+
+  - id: change_commitpack_replacement
+    category: change_discussion
+    label: CommitPack strict replacement tranche (D1)
+    source_dataset: commitpack_strict_allowlist
+    source_family: github_git_history_commitpack
+    target_raw_bytes: 150000000
+    policy_status: PILOT_ONLY
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: 5eee2c845bf88dbffcafedb6e80d2a72a43fe575
+    acquisition_locator: https://huggingface.co/datasets/bigcode/commitpack/tree/5eee2c845bf88dbffcafedb6e80d2a72a43fe575
+    metadata_url: https://huggingface.co/api/datasets/bigcode/commitpack/revision/5eee2c845bf88dbffcafedb6e80d2a72a43fe575
+    checksum: sha256:43053f470e21f4dca9780e101dfca53cd8127c944825eb3cb8c4050e7b0a2640
+    artifact_manifest_sha256: 43053f470e21f4dca9780e101dfca53cd8127c944825eb3cb8c4050e7b0a2640
+    strict_license_policy: configs/m17_pilot_autonomous_closure.yaml#commitpack
+    sampling_unit: event_group
+    selection_namespace: change_commitpack_combined_650mb
+    selection_window: after_change_commitpack_first_500000000_selected_raw_bytes
+    exclude_event_identities_from: change_commitpack
+    blocker: null
+
+  - id: change_custom_histories
+    category: change_discussion
+    label: approved custom histories
+    source_dataset: pqode_approved_repo_neighborhoods_v1
+    source_family: approved_custom_histories
+    target_raw_bytes: 150000000
+    policy_status: APPROVED
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: sha256:36d8e21864f118d9748237ba7d0d00e616fde82fec1484eaee6d18f60b38f68d
+    acquisition_locator: configs/m17_pilot_source_provenance.yaml#approved_repository_neighborhoods_v1
+    metadata_url: configs/m17_pilot_source_provenance.yaml
+    checksum: sha256:36d8e21864f118d9748237ba7d0d00e616fde82fec1484eaee6d18f60b38f68d
+    artifact_manifest_sha256: 36d8e21864f118d9748237ba7d0d00e616fde82fec1484eaee6d18f60b38f68d
+    exclude_event_identities_from: change_commitpack
+    sampling_unit: event_group
+
+  - id: repair_runbugrun
+    category: repair_execution
+    label: RunBugRun
+    source_dataset: runbugrun
+    source_family: codenet_to_runbugrun
+    target_raw_bytes: 300000000
+    policy_status: APPROVED
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: bbac70b7ae7331d87892e861356cf133476bc938
+    acquisition_locator: https://github.com/giganticode/run_bug_run/releases/tag/v2
+    metadata_url: https://api.github.com/repos/giganticode/run_bug_run/releases/latest
+    checksum: sha256:c46225277296add83a862e47c0bc0fb18c5d26ef8b6980bd41e5ef737f93896c
+    artifact_manifest_sha256: 67ec2a61586aac649e883cd334bff31c03dd8965e1abb9bc3d9764d1b088ebc7
+    sampling_unit: event_group
+    lineage_exception: configs/m17_pilot_rights_freeze.yaml#trusted_dataset_exceptions.runbugrun_v2_codenet_pairs
+    blocker: null
+
+  - id: repair_project_codenet
+    category: repair_execution
+    label: Project CodeNet
+    source_dataset: project_codenet
+    source_family: aizu_atcoder_codenet
+    target_raw_bytes: 300000000
+    policy_status: APPROVED
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: 69f2f118f3f8e92e1a748b6dc6e7719efbab35e1
+    acquisition_locator: https://github.com/IBM/Project_CodeNet/releases/tag/initial
+    metadata_url: https://api.github.com/repos/IBM/Project_CodeNet/releases/latest
+    checksum: sha256:7e96620307f874269a62cc0225f2a5a13d2de2b3c368cf61319c87ec276620fb
+    sampling_unit: problem_group
+    artifact_manifest_sha256: c394d64f7314477e7363dacce8d55cda45374d00eb61d53517edeb10ad7d4028
+    blocker: null
+
+  - id: repair_swe_gym
+    category: repair_execution
+    label: SWE-Gym
+    source_dataset: swe_gym_training_partition
+    source_family: github_issue_patch_executable_gym
+    target_raw_bytes: 100000000
+    policy_status: PILOT_ONLY
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: bb94ed9e39bbeb96a7fcbfb533b80f25a7fd59cb
+    acquisition_locator: https://huggingface.co/datasets/SWE-Gym/SWE-Gym/tree/bb94ed9e39bbeb96a7fcbfb533b80f25a7fd59cb
+    metadata_url: https://huggingface.co/api/datasets/SWE-Gym/SWE-Gym/revision/bb94ed9e39bbeb96a7fcbfb533b80f25a7fd59cb
+    checksum: sha256:60569cea74bb281f7a5579467436a2bc1932c6e0c5f2f7fa0d084392abd9ad97
+    artifact_manifest_sha256: f60484db74c5016b54ad8a84c812b44b29b5c4f55b02d9455e5ead72d45905ca
+    sampling_unit: event_group
+    safe_yield_evidence: results/m17_swe_gym_safe_yield.json
+    admitted_fields: [patch, test_patch, FAIL_TO_PASS, PASS_TO_PASS, repository, base_commit, execution_metadata]
+    excluded_fields: [problem_statement, hints_text, issue_pr_prose]
+    measured_pre_global_dedup_candidate_bytes: 193903899
+    cross_source_yield_disposition: measure_in_staged_real_pilot_and_report_shortfall_without_automatic_borrowing
+    blocker: null
+
+  - id: repair_synthetic_code_mutation_repair
+    category: repair_execution
+    label: deterministic code mutation / repair replacement tranche (D4)
+    source_dataset: internally_generated_verified_derivatives
+    source_family: pqode_derived
+    target_raw_bytes: 100000000
+    policy_status: APPROVED
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: sha256:1e477ea56e6b012a2dbc9becee7b96290c17751a0b042cd04de1a1747ea4fb4a
+    acquisition_locator: configs/m17_pilot_synthetic_freeze.yaml#repair_r2e_replacement
+    metadata_url: configs/m17_pilot_synthetic_freeze.yaml
+    checksum: sha256:1e477ea56e6b012a2dbc9becee7b96290c17751a0b042cd04de1a1747ea4fb4a
+    sampling_unit: seed_group
+    generation_namespace: repair_r2e_replacement_v1
+    blocker: null
+
+  - id: synthetic_wikidata_derived
+    category: synthetic_derived
+    label: Wikidata derived
+    source_dataset: internally_generated_verified_derivatives
+    source_family: pqode_derived
+    target_raw_bytes: 100000000
+    policy_status: APPROVED
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: sha256:058e095d76d8f7964559274e1d96674af78dfceb9150d988451dcce09729f766
+    acquisition_locator: configs/m17_pilot_synthetic_freeze.yaml#wikidata_derived
+    metadata_url: configs/m17_pilot_synthetic_freeze.yaml
+    checksum: sha256:058e095d76d8f7964559274e1d96674af78dfceb9150d988451dcce09729f766
+    sampling_unit: seed_group
+
+  - id: synthetic_grounded_bilingual
+    category: synthetic_derived
+    label: grounded bilingual education
+    source_dataset: internally_generated_verified_derivatives
+    source_family: pqode_derived
+    target_raw_bytes: 100000000
+    policy_status: APPROVED
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: sha256:c9207d094424f7f5051efdded2d6646af9680411df44b288fe291e36bf634bde
+    acquisition_locator: configs/m17_pilot_synthetic_freeze.yaml#grounded_bilingual
+    metadata_url: configs/m17_pilot_synthetic_freeze.yaml
+    checksum: sha256:c9207d094424f7f5051efdded2d6646af9680411df44b288fe291e36bf634bde
+    sampling_unit: seed_group
+
+  - id: synthetic_verified_math
+    category: synthetic_derived
+    label: verified math
+    source_dataset: internally_generated_verified_derivatives
+    source_family: pqode_derived
+    target_raw_bytes: 100000000
+    policy_status: APPROVED
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: sha256:034cb0815d4c971a0de5d8155fe1d9ef40402df19e2d5856577936301cdbc2d1
+    acquisition_locator: configs/m17_pilot_synthetic_freeze.yaml#verified_math
+    metadata_url: configs/m17_pilot_synthetic_freeze.yaml
+    checksum: sha256:034cb0815d4c971a0de5d8155fe1d9ef40402df19e2d5856577936301cdbc2d1
+    sampling_unit: seed_group
+
+  - id: synthetic_code_mutation_repair
+    category: synthetic_derived
+    label: code mutation / repair
+    source_dataset: internally_generated_verified_derivatives
+    source_family: pqode_derived
+    target_raw_bytes: 100000000
+    policy_status: APPROVED
+    measurement_allowed: true
+    acquisition_ready: true
+    immutable_revision: sha256:34c458abaa4afe6029b88987dc894522d31dd92373e060342c8f9402025ddba8
+    acquisition_locator: configs/m17_pilot_synthetic_freeze.yaml#code_mutation_repair
+    metadata_url: configs/m17_pilot_synthetic_freeze.yaml
+    checksum: sha256:34c458abaa4afe6029b88987dc894522d31dd92373e060342c8f9402025ddba8
+    sampling_unit: event_group
+

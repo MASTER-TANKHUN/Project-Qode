@@ -1,0 +1,33 @@
+{
+  "artifact_bytes": 632549060,
+  "artifacts": [
+    {
+      "bytes": 632549060,
+      "name": "triviaqa-unfiltered.tar.gz",
+      "sha256": "7f0c94207fd0a1eb7bba3d52cdfe0735c98de850b9e5aa4e75f2776ef9a531d0"
+    }
+  ],
+  "counts": {
+    "exact_hashes": 2579720,
+    "normalized_hashes": 10033558,
+    "records": 109767
+  },
+  "family": "TriviaQA",
+  "freeze_name": "M17_TRIVIAQA_PROTECTED_FINGERPRINT_SUPPLEMENT",
+  "generation_policy": "frozen_authorized_heavy_definition_hash_only",
+  "generator": "scripts/build_m17_heavy_protected_fingerprint_supplement.py",
+  "generator_sha256": "4978021e9315c045ebbdb3ce8551a25794502efefe4639d2f2005274a7d95c40",
+  "identity_count": 109767,
+  "identity_sha256": "fc11af08c5e85d60bb767969ca73588a8c11e0e456702e567b65d0c01683b59c",
+  "payload_text_committed": false,
+  "revision": "ca43b5820b107f3970cf4b7d67f7db7a98117b79",
+  "schema_version": "1.0",
+  "sidecar_path": "configs/m17_protected_eval_fingerprints.triviaqa.bloom.json",
+  "sidecar_sha256": "5c0263c2e329b28bd8ed6075fa4307306c0280ba464c169891af6b6f079765cf",
+  "verification": {
+    "independent_negative_queries": 500000,
+    "known_positive_false_negatives": 0,
+    "known_positive_queries": 12613278,
+    "observed_false_positives": 0
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "dataset": "codeparrot/github-code@b5661e6b",
+  "shards": [
+    "data/train-00000-of-01126.parquet",
+    "data/train-00001-of-01126.parquet"
+  ],
+  "files_scanned": 204418,
+  "credit_card": {
+    "files": 89,
+    "luhn_valid_files": 29,
+    "matches": 243,
+    "luhn_valid_matches": 71,
+    "luhn_valid_file_fraction": 0.3258,
+    "note": "the shipped pattern does not check Luhn; files without any Luhn-valid match are almost certainly false positives"
+  },
+  "minified": {
+    "files": 283,
+    "by_extension": {
+      ".js": 217,
+      ".css": 52,
+      ".html": 14
+    },
+    "name_rule_non_js_css": 14,
+    "fired_by_name_rule": 283,
+    "fired_by_line_length_rule": 0,
+    "note": "'.min.' anywhere in the filename also matches files named after functions such as which.min"
+  },
+  "line_length_corpus_wide": {
+    "files": 204418,
+    "max_over_1000": 20,
+    "max_over_500": 6211,
+    "observed_max": 14077,
+    "note": "CodeParrot dropped files with lines over 1000 characters before publishing. If max_over_1000 is 0, our minified content rule (longest > 1000 AND mean > 200) cannot fire on this source and is therefore UNTESTED here, not validated."
+  },
+  "non_ascii_heavy": {
+    "files": 864,
+    "dominant_script": {
+      "han": 404,
+      "cyrillic": 165,
+      "other_letter": 149,
+      "kana": 62,
+      "hangul": 37,
+      "arabic": 23,
+      "other_symbol": 15,
+      "thai": 9
+    },
+    "with_replacement_char": 0,
+    "note": "files without a replacement character are clean non-Latin text, not decode damage"
+  },
+  "low_alnum": {
+    "files": 96,
+    "comment_or_decoration_heavy": 42,
+    "mean_alnum": 0.201
+  }
+}

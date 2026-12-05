@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "plan_sha256": "5468d3ca5072a4d42d9f982ef24e4e45bd381cea4fb0fee44beb72201eebc289",
+  "stage": "dry_run",
+  "status": "UNRESOLVED_FAIL_CLOSED",
+  "source_manifest": "configs/code_corpus_sources.yaml",
+  "sources": [
+    {"id": "S01", "status": "unresolved"}, {"id": "S02", "status": "unresolved"},
+    {"id": "S03", "status": "unresolved"}, {"id": "S04", "status": "unresolved"},
+    {"id": "S05", "status": "unresolved"}, {"id": "S06", "status": "unresolved"},
+    {"id": "S07", "status": "unresolved"}, {"id": "S08", "status": "unresolved"},
+    {"id": "S09", "status": "unresolved"}, {"id": "S10", "status": "unresolved"},
+    {"id": "S11", "status": "unresolved"}, {"id": "S12", "status": "unresolved"},
+    {"id": "S13", "status": "unresolved"}, {"id": "S14", "status": "unresolved"},
+    {"id": "S15", "status": "unresolved"}, {"id": "S16", "status": "unresolved"},
+    {"id": "S17", "status": "unresolved"}, {"id": "S18", "status": "unresolved"},
+    {"id": "S19", "status": "unresolved"}, {"id": "S20", "status": "unresolved"},
+    {"id": "S24", "status": "unresolved"}, {"id": "S25", "status": "unresolved"},
+    {"id": "S26", "status": "unresolved"}
+  ],
+  "network_bytes": 0,
+  "note": "A metadata-verification pass must replace this dry-run lock with resolved immutable refs, registry snapshots, denylist digests, and license evidence before tiny smoke."
+}

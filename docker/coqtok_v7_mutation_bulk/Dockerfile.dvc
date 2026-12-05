@@ -1,0 +1,60 @@
+FROM python@sha256:afc139a0a640942491ec481ad8dda10f2c5b753f5c969393b12480155fe15a63
+
+RUN python -m pip install --no-cache-dir --disable-pip-version-check \
+    attrs \
+    celery \
+    colorama \
+    configobj \
+    distro \
+    dpath \
+    dulwich \
+    dvc-data \
+    dvc-http \
+    dvc-objects \
+    dvc-render \
+    dvc-studio-client \
+    dvc-task \
+    flatten_dict \
+    flufl.lock \
+    fsspec \
+    funcy \
+    grandalf \
+    gto \
+    hydra-core \
+    iterative-telemetry \
+    kombu \
+    networkx \
+    omegaconf \
+    packaging \
+    pathspec \
+    platformdirs \
+    psutil \
+    pydot \
+    pygtrie \
+    pyparsing \
+    requests \
+    rich \
+    ruamel.yaml \
+    scmrepo \
+    shortuuid \
+    shtab \
+    tabulate \
+    tomlkit \
+    tqdm \
+    voluptuous \
+    zc.lockfile \
+    pytest \
+    pytest-mock \
+    pytest-test-utils \
+    pytest-timeout
+
+COPY --chmod=0555 phase_runner.py /opt/pqode_phase_runner.py
+
+ENV PQODE_PYTEST_PLUGINS="pytest_mock.plugin,pytest_timeout"
+
+LABEL org.pqode.purpose="CoQTok-v7 DVC mutation hard sandbox" \
+      org.pqode.repo="iterative_dvc" \
+      org.pqode.environment="dvc-pinned-tests" \
+      org.pqode.base.digest="sha256:afc139a0a640942491ec481ad8dda10f2c5b753f5c969393b12480155fe15a63"
+
+ENTRYPOINT ["python", "/opt/pqode_phase_runner.py"]

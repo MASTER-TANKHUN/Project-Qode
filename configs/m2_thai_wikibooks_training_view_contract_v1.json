@@ -1,0 +1,49 @@
+{
+  "schema_version": "m2-thai-wikibooks-training-view-contract-v1",
+  "status": "FROZEN",
+  "transform_id": "thai-wikibooks-text-view-media-safe-v1",
+  "source_id": "thai-wikibooks",
+  "source_revision": "thwikibooks-20260801",
+  "input_contract": "m2_thai_wikibooks_contract_v1",
+  "input_artifact": "metadata/thai_educational_probe/thai_wikibooks_canonical_documents.jsonl",
+  "input_is_immutable": true,
+  "selection": {
+    "rights_status": "AUTO_RIGHTS_PASS",
+    "language_view": "THAI_TEXT_VIEW",
+    "exclude_statuses": ["QUARANTINE_RIGHTS_UNKNOWN", "AUTO_RIGHTS_BLOCKED"],
+    "additional_attribution_gate_for_admission": "IMPORTED_RIGHTS_EVIDENCE_PASS",
+    "formal_training_admission": "not granted by this transform; output is a candidate derived view only"
+  },
+  "media_policy": {
+    "media_payloads": "never fetch or dereference",
+    "file_link_pattern": "[[ไฟล์:...]], [[File:...]], [[Image:...]]",
+    "file_link_replacement": "<MEDIA_OMITTED>",
+    "gallery_block_pattern": "<gallery ...>...</gallery>",
+    "gallery_replacement": "<MEDIA_GALLERY_OMITTED>",
+    "keep_media_observation_in_provenance": true,
+    "keep_canonical_wikitext_unchanged": true
+  },
+  "text_semantics": {
+    "input": "canonical normalized wikitext",
+    "output": "canonical wikitext with only media links/gallery blocks replaced by fixed placeholders",
+    "html_rendering": "none",
+    "template_expansion": "none",
+    "unicode": "preserve canonical NFC",
+    "newlines": "LF",
+    "trailing_whitespace": "remove per line",
+    "outer_whitespace": "trim"
+  },
+  "provenance": {
+    "retain": ["canonical_document_id", "canonical_text_sha256", "source_id", "source_revision", "page_id", "revision_id", "timestamp", "page_url", "raw_sha256", "license_identifier", "license_url", "required_notice"],
+    "transform_contract_hash": "sha256 of this frozen contract file",
+    "derived_text_sha256": "sha256 UTF-8 bytes of transformed text",
+    "derived_document_id": "first 32 lowercase hexadecimal SHA-256 of transform_id, canonical_document_id, derived_text_sha256"
+  },
+  "output_policy": {
+    "artifact_name": "thai_wikibooks_training_view_candidates.jsonl",
+    "training_mixture_created": false,
+    "train_admitted_count": 0,
+    "promotion_requires": ["formal project rights policy pass", "training-view golden pass", "explicit mixture admission decision"]
+  },
+  "raw_mutation": "forbidden"
+}

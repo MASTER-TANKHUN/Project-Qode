@@ -1,0 +1,872 @@
+authoritative_config: configs/m17_pilot_16gb.yaml
+contract_version: m17-source-read-contract-v1
+contracts:
+  change_commitpack:
+    acquisition_early_abort_safe: true
+    container_download_required: false
+    container_traversal: null
+    content_fields:
+    - message
+    data_bearing_paths: 7640
+    decoding: &id001
+      encoding: utf-8
+    document_grouping: &id002
+      unit: row
+    early_stop_safe: true
+    excluded_fields:
+      new_contents: source code, covered by the code_* allocations
+      old_contents: source code, covered by the code_* allocations
+      returncode: build result, not corpus text
+      stderr: build output, not corpus text
+    ignore: &id003
+      empty_content: drop
+      field_values: {}
+    manifest_kind: hf_dataset_tree
+    metadata_kept:
+    - repos
+    - lang
+    - license
+    - subject
+    - old_file
+    - new_file
+    notes: CORPUS-SEMANTICS DECISION, stated rather than assumed. This allocation sits in the recipe's
+      change_discussion category, and the change discussion is the commit message; new_contents is the
+      post-commit file, which is source code already covered by the code_* allocations and would be
+      counted twice here under a different label. So content is `message` and the file contents are
+      excluded, not merely unused. Identity is commit plus new_file because one commit touches many
+      files. If the intended reading is diff-level rather than message-level, that is a one-field change
+      to content_fields and a re-freeze, not a pipeline change.
+    parser_version: commitpack-strict-v1
+    partial_fetch_supported: true
+    reader_family: jsonl
+    record_identity:
+      fields:
+      - commit
+      - new_file
+      include_source_revision: true
+      origin_scope: unit
+      require_nonempty: true
+    schema_evidence: results/m17_schema_evidence.json
+    split: &id004
+      assign: train
+    status: FROZEN
+    streaming_ingest: true
+    streaming_transport: true
+  change_commitpack_replacement:
+    acquisition_early_abort_safe: null
+    container_download_required: null
+    container_traversal: null
+    content_fields: null
+    data_bearing_paths: 7640
+    decoding: null
+    document_grouping: null
+    early_stop_safe: null
+    ignore: null
+    manifest_kind: hf_dataset_tree
+    metadata_kept: null
+    parser_version: null
+    partial_fetch_supported: null
+    reader_family: jsonl
+    record_identity: null
+    split: null
+    status: NEEDS_REVIEW
+    streaming_ingest: null
+    streaming_transport: null
+  change_custom_histories:
+    acquisition_early_abort_safe: null
+    container_download_required: null
+    container_traversal: null
+    content_fields: null
+    data_bearing_paths: 0
+    decoding: null
+    document_grouping: null
+    early_stop_safe: null
+    ignore: null
+    manifest_kind: composite_materialization_plan
+    metadata_kept: null
+    parser_version: null
+    partial_fetch_supported: null
+    reader_family: composite
+    record_identity: null
+    split: null
+    status: NEEDS_REVIEW
+    streaming_ingest: null
+    streaming_transport: null
+  code_additional_repo_neighborhoods:
+    acquisition_early_abort_safe: null
+    container_download_required: null
+    container_traversal: null
+    content_fields: null
+    data_bearing_paths: 0
+    decoding: null
+    document_grouping: null
+    early_stop_safe: null
+    ignore: null
+    manifest_kind: composite_materialization_plan
+    metadata_kept: null
+    parser_version: null
+    partial_fetch_supported: null
+    reader_family: composite
+    record_identity: null
+    split: null
+    status: NEEDS_REVIEW
+    streaming_ingest: null
+    streaming_transport: null
+  code_codesearchnet:
+    acquisition_early_abort_safe: null
+    container_download_required: null
+    container_traversal: null
+    content_fields: null
+    data_bearing_paths: 0
+    decoding: null
+    document_grouping: null
+    early_stop_safe: null
+    ignore: null
+    manifest_kind: git_tree
+    metadata_kept: null
+    parser_version: null
+    partial_fetch_supported: null
+    reader_family: git_tree
+    record_identity: null
+    split: null
+    status: NEEDS_REVIEW
+    streaming_ingest: null
+    streaming_transport: null
+  code_project_codenet_source_manifest:
+    acquisition_early_abort_safe: null
+    container_download_required: null
+    container_traversal: null
+    content_fields: null
+    data_bearing_paths: 1
+    decoding: null
+    document_grouping: null
+    early_stop_safe: null
+    ignore: null
+    manifest_kind: verified_local_artifact
+    metadata_kept: null
+    parser_version: null
+    partial_fetch_supported: null
+    reader_family: tar_gz
+    record_identity: null
+    split: null
+    status: NEEDS_REVIEW
+    streaming_ingest: null
+    streaming_transport: null
+  english_common_pile_prose:
+    acquisition_early_abort_safe: null
+    container_download_required: null
+    container_traversal: null
+    content_fields: null
+    data_bearing_paths: 0
+    decoding: null
+    document_grouping: null
+    early_stop_safe: null
+    ignore: null
+    manifest_kind: composite_materialization_plan
+    metadata_kept: null
+    parser_version: null
+    partial_fetch_supported: null
+    reader_family: composite
+    record_identity: null
+    split: null
+    status: NEEDS_REVIEW
+    streaming_ingest: null
+    streaming_transport: null
+  english_dclm:
+    acquisition_early_abort_safe: true
+    container_download_required: false
+    container_traversal: null
+    content_fields:
+    - text
+    data_bearing_paths: 27838
+    decoding: *id001
+    document_grouping: *id002
+    early_stop_safe: true
+    ignore: *id003
+    manifest_kind: hf_dataset_tree
+    metadata_kept:
+    - url
+    - warcinfo
+    - language_id_whole_page_fasttext
+    - previous_word_count
+    notes: 'Content is text. This source carries NO publisher id: `url` is the page it came from and
+      pages recur across crawls, so it identifies a location and not a record. Identity is therefore
+      origin-scoped, container plus row position plus manifest revision, which is the strictest available
+      and the only honest one here. The consequence is that identity is stable only for a fixed selection:
+      re-planning this allocation re-issues its document_ids, so cross-run dedup must use content. The
+      fasttext language and quality fields are metadata only and must not route admission in v1.'
+    parser_version: dclm-v1
+    partial_fetch_supported: true
+    reader_family: jsonl_zst
+    record_identity:
+      fields: []
+      include_source_revision: true
+      origin_scope: unit_row
+      require_nonempty: false
+    schema_evidence: results/m17_schema_evidence.json
+    split: *id004
+    status: FROZEN
+    streaming_ingest: true
+    streaming_transport: true
+  english_gneissweb:
+    acquisition_early_abort_safe: null
+    container_download_required: null
+    container_traversal: null
+    content_fields: null
+    data_bearing_paths: 0
+    decoding: null
+    document_grouping: null
+    early_stop_safe: null
+    ignore: null
+    manifest_kind: hf_dataset_tree
+    metadata_kept: null
+    notes: 'pinned manifest contains no data-bearing file; the acquisition plan would select only documentation/media
+      entries. The allocation stays reserved in the recipe: only the manifest is invalid, and substituting
+      a different source would be a corpus-policy change, not an engineering fix.'
+    parser_version: null
+    partial_fetch_supported: null
+    reader_family: null
+    record_identity: null
+    split: null
+    status: BLOCKED_PENDING_REPIN
+    streaming_ingest: null
+    streaming_transport: null
+  knowledge_government_legal_economic:
+    acquisition_early_abort_safe: null
+    container_download_required: null
+    container_traversal: null
+    content_fields: null
+    data_bearing_paths: 0
+    decoding: null
+    document_grouping: null
+    early_stop_safe: null
+    ignore: null
+    manifest_kind: composite_materialization_plan
+    metadata_kept: null
+    parser_version: null
+    partial_fetch_supported: null
+    reader_family: composite
+    record_identity: null
+    split: null
+    status: NEEDS_REVIEW
+    streaming_ingest: null
+    streaming_transport: null
+  knowledge_longform:
+    acquisition_early_abort_safe: true
+    container_download_required: false
+    container_traversal: null
+    content_fields:
+    - text
+    data_bearing_paths: 15
+    decoding: *id001
+    document_grouping: *id002
+    early_stop_safe: true
+    ignore: *id003
+    manifest_kind: hf_dataset_tree
+    metadata_kept:
+    - source
+    - added
+    notes: 'Content is text. `id` is the Gutenberg/Dolma document id, unique within the shard. `source`
+      is retained because this allocation mixes provenances under one manifest and the record must be
+      able to say which. READER FAMILY CORRECTED json_gz -> jsonl_gz during the first real stage run.
+      The suffix says .json.gz and the container is JSON LINES inside gzip -- the production reader
+      parsed it as one whole document and raised on the second line. This is the peS2o error one level
+      deeper: the schema evidence agreed with the contract''s family string, but decode_prefix treated
+      json_gz as line-delimited while the production reader treated it as a single document, so the
+      two halves of the pipeline disagreed about what the family meant. That disagreement is fixed at
+      the source: json_gz is no longer a prefix-decodable family, because a prefix of one JSON document
+      decodes to nothing.'
+    parser_version: dolma-longform-v1
+    partial_fetch_supported: true
+    reader_family: jsonl_gz
+    reader_family_correction_evidence: results/m17_100mb_stage_run.json
+    reader_family_derived_from_suffix: json_gz
+    record_identity:
+      fields:
+      - id
+      include_source_revision: true
+      origin_scope: unit
+      require_nonempty: true
+    schema_evidence: results/m17_schema_evidence.json
+    split: *id004
+    status: FROZEN
+    streaming_ingest: true
+    streaming_transport: true
+  knowledge_pes2o:
+    acquisition_early_abort_safe: true
+    container_download_required: false
+    container_traversal: null
+    content_fields:
+    - text
+    data_bearing_paths: 241
+    decoding: *id001
+    document_grouping: *id002
+    early_stop_safe: true
+    ignore: *id003
+    manifest_kind: hf_dataset_tree
+    metadata_kept:
+    - source
+    - version
+    - added
+    - created
+    notes: 'Content is text alone. `id` is the publisher''s S2 corpus id and is unique within the release,
+      so identity is scoped to the manifest unit rather than the row: which prefix of a shard was fetched
+      must not change a document''s identity. `metadata` is a nested object of per-paper fields; it
+      is not admitted as content and not flattened, because nothing in this stage reads it. Observed
+      on 367 records of valid-0002-of-0060 read as jsonl_zst; the same object read as zst_text reported
+      a single field `line`, which is why the superseded evidence is retained.'
+    parser_version: pes2o-v3-v1
+    partial_fetch_supported: true
+    reader_family: jsonl_zst
+    reader_family_correction_evidence: results/m17_schema_evidence.md
+    reader_family_derived_from_suffix: zst_text
+    record_identity:
+      fields:
+      - id
+      include_source_revision: true
+      origin_scope: unit
+      require_nonempty: true
+    schema_evidence: results/m17_schema_evidence.json
+    split: *id004
+    status: FROZEN
+    streaming_ingest: true
+    streaming_transport: true
+  knowledge_pmc_oa:
+    acquisition_early_abort_safe: null
+    container_download_required: null
+    container_traversal: null
+    content_fields: null
+    data_bearing_paths: 5
+    decoding: null
+    document_grouping: null
+    early_stop_safe: null
+    ignore: null
+    manifest_kind: http_object_manifest
+    metadata_kept: null
+    parser_version: null
+    partial_fetch_supported: null
+    reader_family: csv_gz
+    record_identity: null
+    split: null
+    status: NEEDS_REVIEW
+    streaming_ingest: null
+    streaming_transport: null
+  knowledge_wikidata:
+    acquisition_early_abort_safe: null
+    container_download_required: null
+    container_traversal: null
+    content_fields: null
+    data_bearing_paths: 2
+    decoding: null
+    document_grouping: null
+    early_stop_safe: null
+    ignore: null
+    manifest_kind: http_object_manifest
+    metadata_kept: null
+    parser_version: null
+    partial_fetch_supported: null
+    reader_family: json_bz2
+    record_identity: null
+    split: null
+    status: NEEDS_REVIEW
+    streaming_ingest: null
+    streaming_transport: null
+  knowledge_wikipedia_th_en:
+    acquisition_early_abort_safe: null
+    container_download_required: null
+    container_traversal: null
+    content_fields: null
+    data_bearing_paths: 297
+    decoding: null
+    document_grouping: null
+    early_stop_safe: null
+    ignore: null
+    manifest_kind: http_object_manifest
+    metadata_kept: null
+    parser_version: null
+    partial_fetch_supported: null
+    reader_family: gz_text
+    record_identity: null
+    split: null
+    status: NEEDS_REVIEW
+    streaming_ingest: null
+    streaming_transport: null
+  math_finemath_4plus:
+    acquisition_early_abort_safe: true
+    boundedness_class: B2_STRUCTURALLY_ADDRESSABLE
+    container_download_required: false
+    container_traversal: null
+    content_fields:
+    - text
+    data_bearing_paths: 289
+    decoding: *id001
+    document_grouping: *id002
+    early_stop_safe: true
+    ignore: *id003
+    manifest_kind: hf_dataset_tree
+    metadata_kept:
+    - url
+    - crawl
+    - snapshot_type
+    - language
+    - language_score
+    - score
+    - int_score
+    - token_count
+    - char_count
+    notes: 'Content is text. This source has no publisher id either, but unlike DCLM it carries the
+      WARC record it was extracted from: warc_filename plus warc_record_offset names one record in one
+      Common Crawl archive and is stable across re-planning, so identity uses it instead of falling
+      back to row position. `score` and `int_score` are the FineMath quality classifier''s output and
+      are metadata only: the 4+ threshold was already applied by the publisher when this subset was
+      built, and re-applying a threshold here would filter twice. Read through B2: 284,239,808 bytes
+      in 105 row groups.'
+    parser_version: finemath-4plus-v1
+    partial_fetch_supported: true
+    reader_family: parquet
+    record_identity:
+      fields:
+      - warc_filename
+      - warc_record_offset
+      include_source_revision: true
+      origin_scope: unit
+      require_nonempty: true
+    schema_evidence: results/m17_schema_evidence.json
+    split: *id004
+    status: FROZEN
+    streaming_ingest: true
+    streaming_transport: true
+  math_mathlib4:
+    acquisition_early_abort_safe: null
+    container_download_required: null
+    container_traversal: null
+    content_fields: null
+    data_bearing_paths: 0
+    decoding: null
+    document_grouping: null
+    early_stop_safe: null
+    ignore: null
+    manifest_kind: git_tree
+    metadata_kept: null
+    parser_version: null
+    partial_fetch_supported: null
+    reader_family: git_tree
+    record_identity: null
+    split: null
+    status: NEEDS_REVIEW
+    streaming_ingest: null
+    streaming_transport: null
+  math_mathpile_commercial:
+    acquisition_early_abort_safe: null
+    container_download_required: null
+    container_traversal: null
+    content_fields: null
+    data_bearing_paths: 41
+    decoding: null
+    document_grouping: null
+    early_stop_safe: null
+    gating_evidence: results/m17_schema_evidence.md
+    ignore: null
+    manifest_kind: hf_dataset_tree
+    metadata_kept: null
+    parser_version: null
+    partial_fetch_supported: null
+    reader_family: jsonl_gz
+    record_identity: null
+    split: null
+    status: BLOCKED_GATED_PENDING_MANUAL_TERMS_REVIEW
+    streaming_ingest: null
+    streaming_transport: null
+  math_nemotron_probe:
+    acquisition_early_abort_safe: null
+    container_download_required: null
+    container_traversal: null
+    content_fields: null
+    data_bearing_paths: 193
+    decoding: null
+    document_grouping: null
+    early_stop_safe: null
+    gating_evidence: results/m17_schema_evidence.md
+    ignore: null
+    manifest_kind: hf_dataset_tree
+    metadata_kept: null
+    parser_version: null
+    partial_fetch_supported: null
+    reader_family: parquet
+    record_identity: null
+    split: null
+    status: BLOCKED_GATED_PENDING_MANUAL_TERMS_REVIEW
+    streaming_ingest: null
+    streaming_transport: null
+  repair_project_codenet:
+    acquisition_early_abort_safe: null
+    container_download_required: null
+    container_traversal: null
+    content_fields: null
+    data_bearing_paths: 1
+    decoding: null
+    document_grouping: null
+    early_stop_safe: null
+    ignore: null
+    manifest_kind: verified_local_artifact
+    metadata_kept: null
+    parser_version: null
+    partial_fetch_supported: null
+    reader_family: tar_gz
+    record_identity: null
+    split: null
+    status: NEEDS_REVIEW
+    streaming_ingest: null
+    streaming_transport: null
+  repair_runbugrun:
+    acquisition_early_abort_safe: null
+    container_download_required: null
+    container_traversal: null
+    content_fields: null
+    data_bearing_paths: 1
+    decoding: null
+    document_grouping: null
+    early_stop_safe: null
+    ignore: null
+    manifest_kind: verified_local_artifact
+    metadata_kept: null
+    parser_version: null
+    partial_fetch_supported: null
+    reader_family: sql_lrz
+    record_identity: null
+    split: null
+    status: NEEDS_REVIEW
+    streaming_ingest: null
+    streaming_transport: null
+  repair_swe_gym:
+    acquisition_early_abort_safe: null
+    container_download_required: null
+    container_traversal: null
+    content_fields: null
+    data_bearing_paths: 1
+    decoding: null
+    document_grouping: null
+    early_stop_safe: null
+    ignore: null
+    manifest_kind: verified_local_artifact
+    metadata_kept: null
+    parser_version: null
+    partial_fetch_supported: null
+    reader_family: parquet
+    record_identity: null
+    split: null
+    status: NEEDS_REVIEW
+    streaming_ingest: null
+    streaming_transport: null
+  repair_synthetic_code_mutation_repair:
+    acquisition_early_abort_safe: null
+    container_download_required: null
+    container_traversal: null
+    content_fields: null
+    data_bearing_paths: 0
+    decoding: null
+    document_grouping: null
+    early_stop_safe: null
+    ignore: null
+    manifest_kind: generated_materialization_plan
+    metadata_kept: null
+    parser_version: null
+    partial_fetch_supported: null
+    reader_family: generated
+    record_identity: null
+    split: null
+    status: NEEDS_REVIEW
+    streaming_ingest: null
+    streaming_transport: null
+  repo_config_build_ci:
+    acquisition_early_abort_safe: null
+    container_download_required: null
+    container_traversal: null
+    content_fields: null
+    data_bearing_paths: 0
+    decoding: null
+    document_grouping: null
+    early_stop_safe: null
+    ignore: null
+    manifest_kind: composite_materialization_plan
+    metadata_kept: null
+    parser_version: null
+    partial_fetch_supported: null
+    reader_family: composite
+    record_identity: null
+    split: null
+    status: NEEDS_REVIEW
+    streaming_ingest: null
+    streaming_transport: null
+  repo_docs:
+    acquisition_early_abort_safe: null
+    container_download_required: null
+    container_traversal: null
+    content_fields: null
+    data_bearing_paths: 0
+    decoding: null
+    document_grouping: null
+    early_stop_safe: null
+    ignore: null
+    manifest_kind: composite_materialization_plan
+    metadata_kept: null
+    parser_version: null
+    partial_fetch_supported: null
+    reader_family: composite
+    record_identity: null
+    split: null
+    status: NEEDS_REVIEW
+    streaming_ingest: null
+    streaming_transport: null
+  repo_tests:
+    acquisition_early_abort_safe: null
+    container_download_required: null
+    container_traversal: null
+    content_fields: null
+    data_bearing_paths: 0
+    decoding: null
+    document_grouping: null
+    early_stop_safe: null
+    ignore: null
+    manifest_kind: composite_materialization_plan
+    metadata_kept: null
+    parser_version: null
+    partial_fetch_supported: null
+    reader_family: composite
+    record_identity: null
+    split: null
+    status: NEEDS_REVIEW
+    streaming_ingest: null
+    streaming_transport: null
+  synthetic_code_mutation_repair:
+    acquisition_early_abort_safe: null
+    container_download_required: null
+    container_traversal: null
+    content_fields: null
+    data_bearing_paths: 0
+    decoding: null
+    document_grouping: null
+    early_stop_safe: null
+    ignore: null
+    manifest_kind: generated_materialization_plan
+    metadata_kept: null
+    parser_version: null
+    partial_fetch_supported: null
+    reader_family: generated
+    record_identity: null
+    split: null
+    status: NEEDS_REVIEW
+    streaming_ingest: null
+    streaming_transport: null
+  synthetic_grounded_bilingual:
+    acquisition_early_abort_safe: null
+    container_download_required: null
+    container_traversal: null
+    content_fields: null
+    data_bearing_paths: 0
+    decoding: null
+    document_grouping: null
+    early_stop_safe: null
+    ignore: null
+    manifest_kind: generated_materialization_plan
+    metadata_kept: null
+    parser_version: null
+    partial_fetch_supported: null
+    reader_family: generated
+    record_identity: null
+    split: null
+    status: NEEDS_REVIEW
+    streaming_ingest: null
+    streaming_transport: null
+  synthetic_verified_math:
+    acquisition_early_abort_safe: null
+    container_download_required: null
+    container_traversal: null
+    content_fields: null
+    data_bearing_paths: 0
+    decoding: null
+    document_grouping: null
+    early_stop_safe: null
+    ignore: null
+    manifest_kind: generated_materialization_plan
+    metadata_kept: null
+    parser_version: null
+    partial_fetch_supported: null
+    reader_family: generated
+    record_identity: null
+    split: null
+    status: NEEDS_REVIEW
+    streaming_ingest: null
+    streaming_transport: null
+  synthetic_wikidata_derived:
+    acquisition_early_abort_safe: null
+    container_download_required: null
+    container_traversal: null
+    content_fields: null
+    data_bearing_paths: 0
+    decoding: null
+    document_grouping: null
+    early_stop_safe: null
+    ignore: null
+    manifest_kind: generated_materialization_plan
+    metadata_kept: null
+    parser_version: null
+    partial_fetch_supported: null
+    reader_family: generated
+    record_identity: null
+    split: null
+    status: NEEDS_REVIEW
+    streaming_ingest: null
+    streaming_transport: null
+  thai_fineweb2_candidate:
+    acquisition_early_abort_safe: true
+    boundedness_class: B2_STRUCTURALLY_ADDRESSABLE
+    container_download_required: false
+    container_traversal: null
+    content_fields:
+    - text
+    data_bearing_paths: 9595
+    decoding: *id001
+    document_grouping: *id002
+    early_stop_safe: true
+    evidence_scope: exact staged Thai object
+    ignore: *id003
+    manifest_kind: hf_dataset_tree
+    metadata_kept:
+    - dump
+    - url
+    - date
+    - language
+    - language_script
+    - language_score
+    - top_langs
+    - minhash_cluster_size
+    notes: 'Content is text. Every language field is METADATA ONLY and must not determine admission
+      or language routing in v1: this object is already the Thai split, so a per-record language score
+      deciding admission would be a second, undeclared filter on top of the publisher''s. minhash_cluster_size
+      is likewise not a dedup instruction. Read through B2: 4,839,852,338 bytes in 2,363 row groups,
+      mean 2.05 MB, so a stage contribution of a few MB reads one or two units and never the object.'
+    parquet_metadata_cap_bytes: 8388608
+    parser_version: fineweb2-tha-v1
+    partial_fetch_supported: true
+    reader_family: parquet
+    record_identity:
+      fields:
+      - id
+      include_source_revision: true
+      origin_scope: unit
+      require_nonempty: true
+    schema_evidence: results/m17_schema_evidence.json
+    split: *id004
+    status: FROZEN
+    streaming_ingest: true
+    streaming_transport: true
+  thai_hplt3:
+    acquisition_early_abort_safe: true
+    container_download_required: false
+    container_traversal: null
+    content_fields:
+    - text
+    data_bearing_paths: 6
+    decoding:
+      encoding: utf-8
+      xml_fallback: false
+    document_grouping:
+      unit: row
+    e2e_evidence: results/m17_hplt3_e2e.json
+    early_stop_safe: true
+    ignore:
+      empty_content: drop
+      field_values: {}
+    manifest_kind: http_object_manifest
+    metadata_kept:
+    - id
+    - html_lang
+    - lang
+    - u
+    notes: 'Content is `text` alone. `xml` is an excluded auxiliary representation of the same document,
+      recoverable from source provenance but never admitted and never a fallback. `html_lang` is metadata
+      only. Identity is the publisher''s `id`, scoped to the manifest unit key and manifest revision
+      -- which means a re-pin re-issues every document_id for this source, so cross-revision dedup must
+      work on content rather than on document_id. Object-level cryptographic identity is not claimed
+      anywhere: the publisher offers no checksums and its ETag is the size-mtime form, so the only cryptographic
+      identity is prefix-scoped and is produced at acquisition time.'
+    parser_version: hplt3-v1
+    partial_fetch_supported: true
+    reader_family: jsonl_zst
+    record_identity:
+      fields:
+      - id
+      include_source_revision: true
+      origin_scope: unit
+      require_nonempty: true
+    split:
+      assign: train
+    status: FROZEN
+    streaming_ingest: true
+    streaming_transport: true
+  thai_wangchanlion_curated:
+    acquisition_early_abort_safe: true
+    boundedness_class: B2_STRUCTURALLY_ADDRESSABLE
+    container_download_required: false
+    container_traversal: null
+    content_fields:
+    - text
+    data_bearing_paths: 19
+    decoding: *id001
+    document_grouping: *id002
+    early_stop_safe: true
+    ignore: *id003
+    manifest_kind: hf_dataset_tree
+    metadata_kept:
+    - source
+    notes: 'Content is text. `metadata` is a Parquet struct of 13 fields including licence and provenance;
+      it is not admitted as content and not flattened in v1, because reading a struct into record metadata
+      is a schema decision of its own. `source` is kept flat because this allocation mixes provenances.
+      Read through B2: the object is 25,853,895 bytes in 5 row groups, so one addressed unit is a fifth
+      of it.'
+    parser_version: wangchanlion-curated-v1
+    partial_fetch_supported: true
+    reader_family: parquet
+    record_identity:
+      fields:
+      - id
+      include_source_revision: true
+      origin_scope: unit
+      require_nonempty: true
+    schema_evidence: results/m17_schema_evidence.json
+    split: *id004
+    status: FROZEN
+    streaming_ingest: true
+    streaming_transport: true
+  thai_wangchanlion_web:
+    acquisition_early_abort_safe: true
+    container_download_required: false
+    container_traversal: null
+    content_fields:
+    - text
+    data_bearing_paths: 6
+    decoding: *id001
+    document_grouping: *id002
+    early_stop_safe: true
+    ignore: *id003
+    manifest_kind: hf_dataset_tree
+    metadata_kept: []
+    notes: 'Content is text; the record carries only text and id, so there is no metadata to keep and
+      none is invented. The text is Thai in UTF-8: it renders as mojibake in a cp874 console, which
+      was verified by codepoint rather than assumed to be corruption.'
+    parser_version: wangchanlion-web-v1
+    partial_fetch_supported: true
+    reader_family: jsonl
+    record_identity:
+      fields:
+      - id
+      include_source_revision: true
+      origin_scope: unit
+      require_nonempty: true
+    schema_evidence: results/m17_schema_evidence.json
+    split: *id004
+    status: FROZEN
+    streaming_ingest: true
+    streaming_transport: true
+schema_version: '1.0'

@@ -1,0 +1,130 @@
+{
+  "allocation_id": "knowledge_longform",
+  "data_scope": {
+    "basis": "Excludes repository furniture; every data object is a Dolma .json.gz shard.",
+    "declared": "2026-08-14",
+    "include_suffixes": [
+      ".json.gz"
+    ]
+  },
+  "file_count": 17,
+  "files": [
+    {
+      "blob_id": "1ef325f1b111266a6b26e0196871bd78baa8c2f3",
+      "path": ".gitattributes",
+      "sha256": null,
+      "size": 2461
+    },
+    {
+      "blob_id": "6071e36cb8c26fd144e0ac09268323279680f36f",
+      "path": "README.md",
+      "sha256": null,
+      "size": 2599
+    },
+    {
+      "blob_id": "61b3e797f2833eabc058e0b471df201ea2d5af45",
+      "path": "project_gutenberg-dolma-0000.json.gz",
+      "sha256": "f7e3716e1e2be607a044920ffec69d1395598cca178d4ccbbd343f206b31effb",
+      "size": 570083371
+    },
+    {
+      "blob_id": "735de9c4614336a565d92f087536e9978a0de1c2",
+      "path": "project_gutenberg-dolma-0001.json.gz",
+      "sha256": "a38ccf7cb3851664f1c3ab256deac7ebd5597fffd90e15afff3e5e5a252e411c",
+      "size": 534131601
+    },
+    {
+      "blob_id": "986846682cbd120c194372a0cb9c339a717599a5",
+      "path": "project_gutenberg-dolma-0002.json.gz",
+      "sha256": "9ab16dff51716f6b533ce18b84145b3244aa2c516ac22559fef413dbac81c8d3",
+      "size": 543569462
+    },
+    {
+      "blob_id": "2bb8c82fb3d82c10227a59afe5c458fff212298c",
+      "path": "project_gutenberg-dolma-0003.json.gz",
+      "sha256": "b06aecef29b9277fd58008a7c16821eac3bf113fdc0faa8848d3925aab9127e0",
+      "size": 496881642
+    },
+    {
+      "blob_id": "225e95c9e6eb9682ee23d9e8318f4d4485d1c183",
+      "path": "project_gutenberg-dolma-0004.json.gz",
+      "sha256": "d4a0b9c604418fe576a5a30085f92190624e511690a988622896e841c654452f",
+      "size": 549968557
+    },
+    {
+      "blob_id": "5f74877093738034ae008722861d2102e288f530",
+      "path": "project_gutenberg-dolma-0005.json.gz",
+      "sha256": "8221e942681103e0448ced869b7df6cf5b954df6647cc5372d5b6640a62a0223",
+      "size": 515566907
+    },
+    {
+      "blob_id": "432e7112f6c3a6f07cdd391f5924dd629a05497c",
+      "path": "project_gutenberg-dolma-0006.json.gz",
+      "sha256": "a5ac0ad04cbe654d6a1786bddb9e381fce68b98268f70c5b70008c287942695d",
+      "size": 552605101
+    },
+    {
+      "blob_id": "10787a03903475d3c2a55cb497e29846ce74981c",
+      "path": "project_gutenberg-dolma-0007.json.gz",
+      "sha256": "09c5d91204d18f15986a4d0b0166eaabac6933fcb426931c70df1d299ba8a303",
+      "size": 527124662
+    },
+    {
+      "blob_id": "8c2824e54768a9baf695abeb284ae2aa08fb43ef",
+      "path": "project_gutenberg-dolma-0008.json.gz",
+      "sha256": "0ece6ee86ab76a668ab3a261eb5ce276fc2e91014b193bdcd0dbd672d14cb214",
+      "size": 479948082
+    },
+    {
+      "blob_id": "a7d1b55d843fbdc07469beb78a8d801100dbd970",
+      "path": "project_gutenberg-dolma-0009.json.gz",
+      "sha256": "6cc380a1277c74f55cac3d6691414a585456f82fa731c93a25f6ffbe358daf9d",
+      "size": 500119525
+    },
+    {
+      "blob_id": "42fc499a9045d2f65c76828a3181d7a30363b9f3",
+      "path": "project_gutenberg-dolma-0010.json.gz",
+      "sha256": "2f5a9196542fb4567e6f43788b0828042e32f715b8fa6fc9d3273f0ddfaf89da",
+      "size": 501915266
+    },
+    {
+      "blob_id": "9303639e8ab9234fcff67a8f5b5212e01ff83679",
+      "path": "project_gutenberg-dolma-0011.json.gz",
+      "sha256": "9dd947db19f52270f715638491d7249c1e5c3f9c0315e225d9f0ecff4d59899f",
+      "size": 490609105
+    },
+    {
+      "blob_id": "677088a981d6b1b84553610e8923eb4a3d6d74fc",
+      "path": "project_gutenberg-dolma-0012.json.gz",
+      "sha256": "e64eb3881a43878a54b1fc8fcc43a0694248c8dfa5caa47372dd3e47124dfa46",
+      "size": 485993716
+    },
+    {
+      "blob_id": "672ac9d46b6e92dd334d18e4ab2fe0dd87ccd564",
+      "path": "project_gutenberg-dolma-0013.json.gz",
+      "sha256": "78b3afadfaad8a396c302df39edf0ef1519604532cfa9c44377d306bcdd8b250",
+      "size": 517223414
+    },
+    {
+      "blob_id": "d059c791e2d92a1297835908bcfe9d85fdc25fdd",
+      "path": "project_gutenberg-dolma-0014.json.gz",
+      "sha256": "bdcb5e7e0e48d42489949fe2492b765c71d4eae1e1cd6de34cddfb1b4360b3ee",
+      "size": 362929669
+    }
+  ],
+  "locator": "https://huggingface.co/datasets/common-pile/project_gutenberg_filtered/tree/3cdf6879c807f4e4e063f2ceb23bc268d8c29ab7",
+  "manifest_kind": "hf_dataset_tree",
+  "metadata_only": true,
+  "repo_id": "common-pile/project_gutenberg_filtered",
+  "revision": "3cdf6879c807f4e4e063f2ceb23bc268d8c29ab7",
+  "schema_version": "1.0",
+  "selection": {
+    "rank_rule": "sha256(allocation_id\\0source_revision\\0path)",
+    "sampling_unit": "record",
+    "selection_unit": null,
+    "target_raw_bytes": 300000000
+  },
+  "source_dataset": "project_gutenberg_and_wikisource_rights_filtered",
+  "source_revision": "3cdf6879c807f4e4e063f2ceb23bc268d8c29ab7",
+  "total_size": 7628675140
+}

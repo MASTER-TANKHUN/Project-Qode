@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<title>PQode Bench Table</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4f4f2;--ink:#141414;--muted:#55554f;--line:#d9d9d4;--signal:#ff2017;--tint:#ffe3e1;--gray:#e4e4e0}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans Thai',sans-serif;width:1200px;padding:44px 40px 30px}
+header{display:flex;align-items:center;gap:18px;margin-bottom:26px}
+header img{height:64px;mix-blend-mode:multiply}
+h1{font-family:'Chakra Petch',sans-serif;font-size:34px;font-weight:700;letter-spacing:.5px}
+h1 span{color:var(--signal)}
+.sub{color:var(--muted);font-size:16px;margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:19px}
+th{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:19px;padding:12px 10px;text-align:center;border-bottom:1px solid var(--line)}
+th.b{text-align:left}
+td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:center;font-family:'JetBrains Mono',monospace;font-size:19px}
+td.cat{font-family:'IBM Plex Sans Thai';color:var(--muted);font-size:15px;text-align:left;vertical-align:top;width:150px;border-bottom:1px solid var(--line)}
+td.name{text-align:left;font-family:'IBM Plex Sans Thai';font-weight:500}
+td.note{font-family:'IBM Plex Sans Thai';color:var(--muted);font-size:13px;text-align:right;width:170px}
+.pq{border-left:2px solid var(--signal);border-right:2px solid var(--signal)}
+th.pq{border-top:2px solid var(--signal)}
+tr:last-child td.pq{border-bottom:2px solid var(--signal)}
+.win{font-weight:700}
+td.pq.win{background:var(--tint);color:#c40f08}
+td.o.win{background:var(--gray)}
+.dash{color:#a9a9a2}
+footer{margin-top:18px;color:var(--muted);font-size:13px;line-height:1.55}
+footer b{color:var(--ink);font-weight:600}
+::-webkit-scrollbar{display:none}html,body{overflow:hidden}</style></head><body>
+<header><img src="logo-mark.png" alt="">
+<div><h1>PQode-555M <span>·</span> Benchmark</h1>
+<div class="sub">โมเดลภาษาไทย/อังกฤษ/โค้ด ที่เทรนเองตั้งแต่ศูนย์ · หลัง SFT รอบ 2 · 1 ธ.ค. 2026</div></div></header>
+<table>
+<tr><th class="b"></th><th class="b">Benchmark</th><th></th><th class="pq">PQode-555M<br><small style="font-weight:500;font-size:14px">SFT2</small></th><th>PQode-555M<br><small style="font-weight:500;font-size:14px">SFT1</small></th><th>Qwen3-0.6B<br><small style="font-weight:500;font-size:14px">Base</small></th></tr>
+
+<tr><td class="cat" rowspan="5">Code</td><td class="name">HumanEval+</td><td class="note">raw, pass@1</td><td class="pq win">22.6%</td><td class="o">17.7%</td><td class="o">21.3%</td></tr>
+<tr><td class="name">MBPP+</td><td class="note">raw, pass@1</td><td class="pq win">34.9%</td><td class="o">33.5%</td><td class="o">30.7%</td></tr>
+<tr><td class="name">HumanEval+</td><td class="note">chat, think off</td><td class="pq win">21.3%</td><td class="o">17.1%</td><td class="o dash">—</td></tr>
+<tr><td class="name">MBPP+</td><td class="note">chat, think off</td><td class="pq win">37.3%</td><td class="o">26.2%</td><td class="o dash">—</td></tr>
+<tr><td class="name">Code BugSpot</td><td class="note">หาบรรทัดบั๊ก</td><td class="pq">80.2%</td><td class="o">79.7%</td><td class="o win">91.3%</td></tr>
+
+<tr><td class="cat" rowspan="4">ภาษาไทย</td><td class="name">XCOPA-th</td><td class="note">เหตุ–ผล</td><td class="pq">55.4%</td><td class="o win">55.8%</td><td class="o">53.6%</td></tr>
+<tr><td class="name">XNLI-th</td><td class="note">อนุมานประโยค</td><td class="pq">32.0%</td><td class="o">32.3%</td><td class="o win">46.0%</td></tr>
+<tr><td class="name">Belebele-th</td><td class="note">อ่านจับใจความ</td><td class="pq">22.8%</td><td class="o">20.8%</td><td class="o win">48.3%</td></tr>
+<tr><td class="name">Thai BPB ↓</td><td class="note">ยิ่งต่ำยิ่งดี *</td><td class="pq">0.419</td><td class="o win">0.402</td><td class="o">0.546</td></tr>
+
+<tr><td class="cat" rowspan="3">Reasoning<br>(English)</td><td class="name">ARC-Easy</td><td class="note"></td><td class="pq">44.2%</td><td class="o">44.2%</td><td class="o win">55.0%</td></tr>
+<tr><td class="name">HellaSwag</td><td class="note"></td><td class="pq">28.2%</td><td class="o">28.6%</td><td class="o win">49.4%</td></tr>
+<tr><td class="name">PIQA</td><td class="note"></td><td class="pq">58.6%</td><td class="o">59.4%</td><td class="o win">71.2%</td></tr>
+
+<tr><td class="cat">Long context</td><td class="name">Needle in a Haystack</td><td class="note">16K tokens</td><td class="pq">75%</td><td class="o">95%</td><td class="o win">100%</td></tr>
+
+<tr><td class="cat">Training</td><td class="name">Pretraining tokens</td><td class="note">ข้อมูลที่ใช้เทรน</td><td class="pq">~18B</td><td class="o">~18B</td><td class="o">~36T</td></tr>
+</table>
+<footer>
+<b>วิธีวัด:</b> ทุกโมเดลวัดบนเครื่องเดียวกัน · โค้ด greedy pass@1 แบบ EvalPlus (base + plus tests) รันใน Docker sandbox · HE+ 164 ข้อ, MBPP+ 370 ข้อ (ตัด 8 ข้อที่เฉลยเองไม่ผ่าน) ·
+ข้อเลือกตอบวัดด้วย log-likelihood · PQode-555M มีพารามิเตอร์จริง ~572M · คะแนนโค้ดของ Qwen3 มาจากรอบวัดก่อนหน้าด้วยตัวตรวจชุดเดียวกัน ·
+* Thai BPB วัดบนข้อความชุดของเราเอง จึงได้เปรียบสนามเหย้า · จำนวน token ของ Qwen3 อ้างจากรายงานของ Qwen · ช่องเน้นสี = ดีที่สุดในแถว · SFT2: โหมดคิด (think on) ยังใช้ไม่ได้ โมเดลปิดส่วนคิดทันที จึงไม่ได้ใส่ในตาราง
+</footer>
+</body></html>

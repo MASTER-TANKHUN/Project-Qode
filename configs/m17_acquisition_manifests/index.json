@@ -1,0 +1,245 @@
+{
+  "allocation_count": 34,
+  "manifests": [
+    {
+      "allocation_id": "thai_wangchanlion_web",
+      "manifest_kind": "hf_dataset_tree",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\thai_wangchanlion_web.json",
+      "sha256": "bbb4cfbf66141acd0b3bed93eff7098f5fe1f16fc9b318bcaa65790cc95d486d"
+    },
+    {
+      "allocation_id": "thai_wangchanlion_curated",
+      "manifest_kind": "hf_dataset_tree",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\thai_wangchanlion_curated.json",
+      "sha256": "ebd49ec5152192984d2f34fe8f804a620c1753e9eeafe25bae6ededd920a66fa"
+    },
+    {
+      "allocation_id": "thai_hplt3",
+      "manifest_kind": "hf_dataset_tree",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\thai_hplt3.json",
+      "sha256": "71ecf72bd6430bd1c18560bedf986378bd70e0b489044ce332f2d6a64a93ab97"
+    },
+    {
+      "allocation_id": "thai_fineweb2_candidate",
+      "manifest_kind": "hf_dataset_tree",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\thai_fineweb2_candidate.json",
+      "sha256": "852ef8058ea1948ef330df1e431ab01992c914b11927af7d11df817999b1d429"
+    },
+    {
+      "allocation_id": "english_gneissweb",
+      "manifest_kind": "hf_dataset_tree",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\english_gneissweb.json",
+      "sha256": "016dca3778d8ca9e4f51676071ea45b20c4c707c1bef60c29070ebf266a5ef16"
+    },
+    {
+      "allocation_id": "english_dclm",
+      "manifest_kind": "hf_dataset_tree",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\english_dclm.json",
+      "sha256": "0ec23c13cc843c85d1e332272fed50259a5a1004992f85e42ccf25241e78bbdc"
+    },
+    {
+      "allocation_id": "english_common_pile_prose",
+      "manifest_kind": "composite_materialization_plan",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\english_common_pile_prose.json",
+      "sha256": "802771f1dd288c17e9b6e9e0503187b73a926923ca99b33f0eae93e3a0441fd8"
+    },
+    {
+      "allocation_id": "knowledge_wikipedia_th_en",
+      "manifest_kind": "http_object_manifest",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\knowledge_wikipedia_th_en.json",
+      "sha256": "327422980031a7f97749af81d9bc3a1d923e2526333433b21291fe8245d55a99"
+    },
+    {
+      "allocation_id": "knowledge_wikidata",
+      "manifest_kind": "http_object_manifest",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\knowledge_wikidata.json",
+      "sha256": "614fb99f72ef15b24335670cd467ed7a76430ca4d16925767a64d6d67a1bd3b0"
+    },
+    {
+      "allocation_id": "knowledge_pes2o",
+      "manifest_kind": "hf_dataset_tree",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\knowledge_pes2o.json",
+      "sha256": "8abcfb5451d2999c8bcaaecc106af6558934e6a5c627129f2ccca5a4d769316c"
+    },
+    {
+      "allocation_id": "knowledge_pmc_oa",
+      "manifest_kind": "http_object_manifest",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\knowledge_pmc_oa.json",
+      "sha256": "2d904541b02fa009d75284d60ff741713ad89197fb994146b6968641de08a151"
+    },
+    {
+      "allocation_id": "knowledge_longform",
+      "manifest_kind": "hf_dataset_tree",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\knowledge_longform.json",
+      "sha256": "6574a317f180f95f424837176f4c8e294e542db6cd6b87f89afea53defe28f2f"
+    },
+    {
+      "allocation_id": "knowledge_government_legal_economic",
+      "manifest_kind": "composite_materialization_plan",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\knowledge_government_legal_economic.json",
+      "sha256": "1790fa317a68add56cbbcd3624f15b2e31d3a55c590123c5c15cd97952da7ac9"
+    },
+    {
+      "allocation_id": "math_finemath_4plus",
+      "manifest_kind": "hf_dataset_tree",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\math_finemath_4plus.json",
+      "sha256": "04ec89d9715b99fdc83a7d4fe6e938de8efe5fc25dae7794595cca4bdd55b551"
+    },
+    {
+      "allocation_id": "math_mathpile_commercial",
+      "manifest_kind": "hf_dataset_tree",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\math_mathpile_commercial.json",
+      "sha256": "5c796aca8093459d9eecfc6a33ac5f5edcb52a58b1e63748d50d74634ad6199a"
+    },
+    {
+      "allocation_id": "math_mathlib4",
+      "manifest_kind": "git_tree",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\math_mathlib4.json",
+      "sha256": "c9e4a2e10f064d5420b28b0acd4162cf1c0b51eae503beea94ac8e9b352e7677"
+    },
+    {
+      "allocation_id": "math_nemotron_probe",
+      "manifest_kind": "hf_dataset_tree",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\math_nemotron_probe.json",
+      "sha256": "f98ea717b40bd7ac9d64c1865c4a1c8a9d47ff5c93183c7a8e45f0ae35812557"
+    },
+    {
+      "allocation_id": "code_project_codenet_source_manifest",
+      "manifest_kind": "verified_local_artifact",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\code_project_codenet_source_manifest.json",
+      "sha256": "340e25045c297b3e1b579b261e6a6106aa1a41cadff6da1bd18e5314a65eab6a"
+    },
+    {
+      "allocation_id": "code_codesearchnet",
+      "manifest_kind": "git_tree",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\code_codesearchnet.json",
+      "sha256": "69491730ed56087aee8e841517d64035d95c370e34197eb5d08b44719281ec10"
+    },
+    {
+      "allocation_id": "code_additional_repo_neighborhoods",
+      "manifest_kind": "composite_materialization_plan",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\code_additional_repo_neighborhoods.json",
+      "sha256": "8bf726ac3eaddf776d9f8c0f171396de8b67e903b94ebd115ad810dee874b276"
+    },
+    {
+      "allocation_id": "repo_tests",
+      "manifest_kind": "composite_materialization_plan",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\repo_tests.json",
+      "sha256": "18062a0543d0a7af5a0c3ff41a94e78f1e383da4a3844ba8fb1c570939a9ef0d"
+    },
+    {
+      "allocation_id": "repo_docs",
+      "manifest_kind": "composite_materialization_plan",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\repo_docs.json",
+      "sha256": "89dfce8a16f03a73eb08cca1d2426435511edbc47e3ee80eb0a39de7b57e32f1"
+    },
+    {
+      "allocation_id": "repo_config_build_ci",
+      "manifest_kind": "composite_materialization_plan",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\repo_config_build_ci.json",
+      "sha256": "d3b6fb1a6fde7ae49c25641d74d5d53873649d3675b86e540a372385081535d8"
+    },
+    {
+      "allocation_id": "change_commitpack",
+      "manifest_kind": "hf_dataset_tree",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\change_commitpack.json",
+      "sha256": "283f420c320e837264db03a1014a951e6e4f565977df14492e8a7d32dddd159f"
+    },
+    {
+      "allocation_id": "change_commitpack_replacement",
+      "manifest_kind": "hf_dataset_tree",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\change_commitpack_replacement.json",
+      "sha256": "4a07f2588b6d3a6f8ad5841e94d2cbff6e2059bc0d3046d93944eac4f07f7001"
+    },
+    {
+      "allocation_id": "change_custom_histories",
+      "manifest_kind": "composite_materialization_plan",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\change_custom_histories.json",
+      "sha256": "fe72b5cb616e4ee55fb1cf1e0ccfbd3cf91fc1a61783fdbdac370a92ca2652a4"
+    },
+    {
+      "allocation_id": "repair_runbugrun",
+      "manifest_kind": "verified_local_artifact",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\repair_runbugrun.json",
+      "sha256": "bfedfdcc88e01b8bd14ad6f5836a53b1540630a1c0204f284e58fbd4df686866"
+    },
+    {
+      "allocation_id": "repair_project_codenet",
+      "manifest_kind": "verified_local_artifact",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\repair_project_codenet.json",
+      "sha256": "48218824a663c601a76837ba2c3565eff571b1384c67fc4f5d2d81bbb207dd04"
+    },
+    {
+      "allocation_id": "repair_swe_gym",
+      "manifest_kind": "verified_local_artifact",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\repair_swe_gym.json",
+      "sha256": "d141caad6281b58d7b7f90a083e93089954e4eb036871f4bbb09d9500c04971f"
+    },
+    {
+      "allocation_id": "repair_synthetic_code_mutation_repair",
+      "manifest_kind": "generated_materialization_plan",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\repair_synthetic_code_mutation_repair.json",
+      "sha256": "db9f75dc44eca69d27163d3e86e06074f730ae48ea1cc1dee9d0537650750a67"
+    },
+    {
+      "allocation_id": "synthetic_wikidata_derived",
+      "manifest_kind": "generated_materialization_plan",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\synthetic_wikidata_derived.json",
+      "sha256": "1b62fecd44f9949361a5ada8d9892f6812405b3fd6001401c2d7c9af486508ea"
+    },
+    {
+      "allocation_id": "synthetic_grounded_bilingual",
+      "manifest_kind": "generated_materialization_plan",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\synthetic_grounded_bilingual.json",
+      "sha256": "a87ba8ae7e2e52949bf0f933faf965f01e09ca4b67fe406405816dd43807647b"
+    },
+    {
+      "allocation_id": "synthetic_verified_math",
+      "manifest_kind": "generated_materialization_plan",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\synthetic_verified_math.json",
+      "sha256": "c7fb91f56a9b513e72ee855b4ba43ab9e36393a869605191265d75df633c74ac"
+    },
+    {
+      "allocation_id": "synthetic_code_mutation_repair",
+      "manifest_kind": "generated_materialization_plan",
+      "metadata_only": true,
+      "path": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\configs\\m17_acquisition_manifests\\synthetic_code_mutation_repair.json",
+      "sha256": "e54c62669917d1fa3c35d0afc3a0db5f8ce992d5ea922633e1e68296b4645af8"
+    }
+  ],
+  "metadata_only": true,
+  "schema_version": "1.0"
+}

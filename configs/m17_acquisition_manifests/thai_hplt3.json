@@ -1,0 +1,120 @@
+{
+  "acquisition_adapter": "http_range_snapshot",
+  "allocation_id": "thai_hplt3",
+  "cryptographic_identity": {
+    "binds": [
+      "unit_key",
+      "byte_range",
+      "compressed_prefix_sha256",
+      "content_range_total",
+      "last_modified",
+      "parser_version"
+    ],
+    "kind": "PREFIX_SCOPED_CRYPTOGRAPHIC_IDENTITY",
+    "note": "no object-level cryptographic identity is claimed. Computing one would mean transferring 88.3 GB for a manifest field; the identity that matters is over the bytes actually admitted, and the adapter produces it at acquisition time",
+    "scope": "FETCHED_PREFIX_ONLY",
+    "sha256": null
+  },
+  "locator": "https://data.hplt-project.org/three/sorted/tha_Thai/",
+  "manifest_kind": "http_object_manifest",
+  "metadata_only": true,
+  "object_count": 6,
+  "objects": [
+    {
+      "accept_ranges": "bytes",
+      "content_type": "application/zstd",
+      "etag": "\"b08d498-63bdfb45cf280\"",
+      "etag_class": "size-mtime; not a content hash",
+      "key": "10_1.jsonl.zst",
+      "last_modified": "Fri, 08 Aug 2025 19:37:30 GMT",
+      "quality_bin": 10,
+      "size": 185128088,
+      "url": "https://data.hplt-project.org/three/sorted/tha_Thai/10_1.jsonl.zst"
+    },
+    {
+      "accept_ranges": "bytes",
+      "content_type": "application/zstd",
+      "etag": "\"115784756-63bdfb45cf280\"",
+      "etag_class": "size-mtime; not a content hash",
+      "key": "9_1.jsonl.zst",
+      "last_modified": "Fri, 08 Aug 2025 19:37:30 GMT",
+      "quality_bin": 9,
+      "size": 4655171414,
+      "url": "https://data.hplt-project.org/three/sorted/tha_Thai/9_1.jsonl.zst"
+    },
+    {
+      "accept_ranges": "bytes",
+      "content_type": "application/zstd",
+      "etag": "\"578ba9154-63bdfb45cf280\"",
+      "etag_class": "size-mtime; not a content hash",
+      "key": "8_1.jsonl.zst",
+      "last_modified": "Fri, 08 Aug 2025 19:37:30 GMT",
+      "quality_bin": 8,
+      "size": 23500329300,
+      "url": "https://data.hplt-project.org/three/sorted/tha_Thai/8_1.jsonl.zst"
+    },
+    {
+      "accept_ranges": "bytes",
+      "content_type": "application/zstd",
+      "etag": "\"7411749ec-63bdfb45cf280\"",
+      "etag_class": "size-mtime; not a content hash",
+      "key": "7_1.jsonl.zst",
+      "last_modified": "Fri, 08 Aug 2025 19:37:30 GMT",
+      "quality_bin": 7,
+      "size": 31156816364,
+      "url": "https://data.hplt-project.org/three/sorted/tha_Thai/7_1.jsonl.zst"
+    },
+    {
+      "accept_ranges": "bytes",
+      "content_type": "application/zstd",
+      "etag": "\"3ed58b3fa-63bdfb45cf280\"",
+      "etag_class": "size-mtime; not a content hash",
+      "key": "6_1.jsonl.zst",
+      "last_modified": "Fri, 08 Aug 2025 19:37:30 GMT",
+      "quality_bin": 6,
+      "size": 16866915322,
+      "url": "https://data.hplt-project.org/three/sorted/tha_Thai/6_1.jsonl.zst"
+    },
+    {
+      "accept_ranges": "bytes",
+      "content_type": "application/zstd",
+      "etag": "\"2c50adde1-63bdfb45cf280\"",
+      "etag_class": "size-mtime; not a content hash",
+      "key": "5_1.jsonl.zst",
+      "last_modified": "Fri, 08 Aug 2025 19:37:30 GMT",
+      "quality_bin": 5,
+      "size": 11895758305,
+      "url": "https://data.hplt-project.org/three/sorted/tha_Thai/5_1.jsonl.zst"
+    }
+  ],
+  "reader_family": "jsonl_zst",
+  "remote_object_identity": {
+    "etag_class": "size-mtime; evidence only, not a content hash",
+    "fields": [
+      "key",
+      "size",
+      "last_modified",
+      "etag",
+      "publisher_index"
+    ],
+    "note": "the publisher offers no checksums; 404 on checksums.txt, sha256sums.txt, SHA256SUMS, md5sums.txt and <shard>.sha256",
+    "publisher_checksums": null,
+    "publisher_index": "https://data.hplt-project.org/three/sorted/tha_Thai/"
+  },
+  "schema_version": "1.0",
+  "selection": {
+    "rank_rule": "sha256(allocation_id\\0source_revision\\0path)",
+    "sampling_unit": "record",
+    "selection_unit": null,
+    "target_raw_bytes": 700000000
+  },
+  "source_dataset": "hplt_3_thai_residual",
+  "source_revision": "hplt3-tha_Thai-manifest-203f0350820d4df2",
+  "supersedes": {
+    "locator": "https://huggingface.co/datasets/HPLT/HPLT3.0/tree/3394d6ba8dae4da834e3b11771daf95028a960b1",
+    "manifest_kind": "hf_dataset_tree",
+    "reason": "the pinned HuggingFace repository is a pointer: 2 files, no payload. Its revision was current, not stale. The payload the dataset card points to lives on the publisher's own datalake.",
+    "source_revision": "3394d6ba8dae4da834e3b11771daf95028a960b1"
+  },
+  "total_size": 88260118793
+}

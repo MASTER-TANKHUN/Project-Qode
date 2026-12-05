@@ -1,0 +1,508 @@
+{
+  "allocation_count": 34,
+  "allocations": [
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_hf_files",
+      "adapter": "hf_dataset_revision",
+      "allocation_id": "thai_wangchanlion_web",
+      "blockers": [],
+      "cache_key": "3b0671617395730cb3352d729de429c88ec2c6b2955f86a3964ff5566e476fa5",
+      "executable": true,
+      "execution_plan_sha256": "ab3d168123060066d63d3cb3ce786a5545a465e1feb1c8ecb47a77c0f7a91c23",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_hf_files",
+      "adapter": "hf_dataset_revision",
+      "allocation_id": "thai_wangchanlion_curated",
+      "blockers": [],
+      "cache_key": "98b0374064028be172832539fa38890e86f99f580073dfb40294a9cdf0c88927",
+      "executable": true,
+      "execution_plan_sha256": "0ff38cde9b67c938493a2e4ff2079a447288652d6393d7bcc2efce04c6a600e5",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_hf_files",
+      "adapter": "hf_dataset_revision",
+      "allocation_id": "thai_hplt3",
+      "blockers": [],
+      "cache_key": "a20e55538c65aad918cde157b4690b51350ddf0a1bff6e1cc7312badbf9b01dd",
+      "executable": true,
+      "execution_plan_sha256": "c1aaa5889dab55d83702a81ee5f1163a17667c5f1b7b7baf671d3d8e265adbb8",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_hf_files",
+      "adapter": "hf_dataset_revision",
+      "allocation_id": "thai_fineweb2_candidate",
+      "blockers": [],
+      "cache_key": "e8cb8ce9cdb978c13b47324ad8515287d2f67c2b387e031cd992ecb3e4dd544e",
+      "executable": true,
+      "execution_plan_sha256": "bace76bdde6e616e7823b37641b641e9ff822032490c8b9112812bff0f790d89",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_hf_files",
+      "adapter": "hf_dataset_revision",
+      "allocation_id": "english_gneissweb",
+      "blockers": [],
+      "cache_key": "60eee7e7c78b85839e053543171d37381b46f9e8d592e655777ebe107ec44971",
+      "executable": true,
+      "execution_plan_sha256": "63b095a9a7864699e52956b1837c718af496d7fd5c86fcc3f28c14bd2805566c",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_hf_files",
+      "adapter": "hf_dataset_revision",
+      "allocation_id": "english_dclm",
+      "blockers": [],
+      "cache_key": "881b1f2db1b46a96344dc54b1106bb876e99de9c801e7bc0ba9173df94ee5edd",
+      "executable": true,
+      "execution_plan_sha256": "332adf4ef7b721dd01f23848b9f3d6d3043107b25bb3bbedfbdb0a5e44872815",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_composite",
+      "adapter": "composite_local_manifest",
+      "allocation_id": "english_common_pile_prose",
+      "blockers": [],
+      "cache_key": "0bc7031db024b5af6b2d41f1e942ef90aad6da9c69b2f3d452be1a213db92118",
+      "executable": true,
+      "execution_plan_sha256": "bc0a85a790137e9450afc69b998df5342fb1fade8302fe279aa852a921b7a379",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_http_objects",
+      "adapter": "http_snapshot",
+      "allocation_id": "knowledge_wikipedia_th_en",
+      "blockers": [],
+      "cache_key": "0b5be8f2c297e4a4bf257098ea1b93af940693f1612737e551962024fc407447",
+      "executable": true,
+      "execution_plan_sha256": "d8c8a4c5d74897109ee2c321f8f52bbea6b392ba05e81d2f4441a7ade414a0be",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_http_objects",
+      "adapter": "http_snapshot",
+      "allocation_id": "knowledge_wikidata",
+      "blockers": [],
+      "cache_key": "76fa622345ce2cf6338d843b969cbd901826b722416468514500282519ef8fb9",
+      "executable": true,
+      "execution_plan_sha256": "2398a691612fa51e6eb8b5b09f390c242666b5d1e2d7f68b024b30f8936750c0",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_hf_files",
+      "adapter": "hf_dataset_revision",
+      "allocation_id": "knowledge_pes2o",
+      "blockers": [],
+      "cache_key": "350a2948194680eee8009016d637a716f39a19efe82a94b99266c3241fdff61e",
+      "executable": true,
+      "execution_plan_sha256": "ebd757170ab0214358e50cb5594e7e66d54033e1c44a22701c586b31d4130ffc",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_http_objects",
+      "adapter": "http_snapshot",
+      "allocation_id": "knowledge_pmc_oa",
+      "blockers": [],
+      "cache_key": "a41d7da7cafe353f1b7682a5825ffe2b0a737d9b4528b175f1ad2afc55275697",
+      "executable": true,
+      "execution_plan_sha256": "2e0e70cff1015fae0829cea955f9b792f5f1c2cc12086f8107f5b8e7fef4fed9",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_hf_files",
+      "adapter": "hf_dataset_revision",
+      "allocation_id": "knowledge_longform",
+      "blockers": [],
+      "cache_key": "00d60f8dbb73dc9e9a4d2689a77c1cd8cdac9daa56efeb0d4957dc11a771975c",
+      "executable": true,
+      "execution_plan_sha256": "f8ac252a5d76fa64b4949963dbbdcbf094b7f46839b0c707d0a66043e8f41699",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_composite",
+      "adapter": "composite_local_manifest",
+      "allocation_id": "knowledge_government_legal_economic",
+      "blockers": [],
+      "cache_key": "aef5207b18fd947ad745a38ba15c4d1adfadd5868fc7543ef4b388f18e7f4acb",
+      "executable": true,
+      "execution_plan_sha256": "3eb49f0a10cde6cb8588046865148f0798c2959b57635bd7a4906c25126d4ef9",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_hf_files",
+      "adapter": "hf_dataset_revision",
+      "allocation_id": "math_finemath_4plus",
+      "blockers": [],
+      "cache_key": "0fd616b53f3b845d3c031681f36a8b9445e9a74e5af84b8170ff92a7a0b09073",
+      "executable": true,
+      "execution_plan_sha256": "e8f1e4a78b890db68fa1736a488e1b149dc646644fa9e54c197d18e5efe2f2ea",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_hf_files",
+      "adapter": "hf_dataset_revision",
+      "allocation_id": "math_mathpile_commercial",
+      "blockers": [],
+      "cache_key": "0e49984a99e67fff71cb6384488f292683ee9b8d635051a8d2566fe1c1c86f37",
+      "executable": true,
+      "execution_plan_sha256": "9348cd3c2a87ba4a3b1c8dadc7b7b18f1fc610b7757606bc8962e20023e76e79",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_git_snapshot",
+      "adapter": "git_commit_snapshot",
+      "allocation_id": "math_mathlib4",
+      "blockers": [],
+      "cache_key": "2abc36f575962660172f96436aa8da8b75a89d10bd99a9181f3423c6a9a11c3d",
+      "executable": true,
+      "execution_plan_sha256": "001a44e2fdea30d2b6fa47efd36d90b51702824388a7395aa6bee24518bbdeed",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_hf_files",
+      "adapter": "hf_dataset_revision",
+      "allocation_id": "math_nemotron_probe",
+      "blockers": [],
+      "cache_key": "36df50140e704cc21509d4ec225b5b4488872364cbe1b9fb510191ca37811915",
+      "executable": true,
+      "execution_plan_sha256": "84e02db2786d93bd682f7137eadb73dba0c4ff044baa13a4ca4c5a07c94cc7de",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_verified_local",
+      "adapter": "verified_archive_manifest",
+      "allocation_id": "code_project_codenet_source_manifest",
+      "blockers": [],
+      "cache_key": "6a810515c042bc34e73eca21d3b4859aa6c22a4e5a1b02b4ee152e035590bda5",
+      "executable": true,
+      "execution_plan_sha256": "491c7dff7f4ac76dc7a5354c3cc15803b6eb0e49245a8ab1a6bc8208427c6f44",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_git_snapshot",
+      "adapter": "git_commit_snapshot",
+      "allocation_id": "code_codesearchnet",
+      "blockers": [],
+      "cache_key": "4768aadaf93b5df0ec90f7f227a08b1384abb188d073c46b709a33f38363719e",
+      "executable": true,
+      "execution_plan_sha256": "5f0e85933d95999fd6ccfb8011e25ed9a71cdc277d61d05ebda7865e404f905b",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_composite",
+      "adapter": "composite_local_manifest",
+      "allocation_id": "code_additional_repo_neighborhoods",
+      "blockers": [],
+      "cache_key": "5fd54f992b9bf0bee53d140585d5a21b1921b492b3cba52fe9c2b2bd3cc3ef12",
+      "executable": true,
+      "execution_plan_sha256": "cd50622395ada7a84ea7be211ac4953e4719aeb0691542eb06bb2a6fbac3555a",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_composite",
+      "adapter": "composite_local_manifest",
+      "allocation_id": "repo_tests",
+      "blockers": [],
+      "cache_key": "66aebf9efca3d2f702316f0a7c1c841474f90fc479fe4691ee039d3a0cc0941e",
+      "executable": true,
+      "execution_plan_sha256": "e9c1c9d11e24c7ce46e4afda9e0ec9a36f0a7f859c783496e72aa02bda7eb022",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_composite",
+      "adapter": "composite_local_manifest",
+      "allocation_id": "repo_docs",
+      "blockers": [],
+      "cache_key": "1e13a522103997a9d59325acef8d3212275f9e0146b93f194ef3b93fcf18813f",
+      "executable": true,
+      "execution_plan_sha256": "d457487e0481bce6b16c88c5db88291f1e97702eb79ffe1dc3f70abc7fedf540",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_composite",
+      "adapter": "composite_local_manifest",
+      "allocation_id": "repo_config_build_ci",
+      "blockers": [],
+      "cache_key": "03b3878ccfe402444a5cedefe404c4a007a4a5fe603256d8cdae2f5826774712",
+      "executable": true,
+      "execution_plan_sha256": "7d06d1475d33988d977e9c8e3de482cf14474d6c86dc6d211ded486d2ea4010f",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_hf_files",
+      "adapter": "hf_dataset_revision",
+      "allocation_id": "change_commitpack",
+      "blockers": [],
+      "cache_key": "15d82f5b8097aff42cee57793cf145826e5817d988ad419d32642e57419794c2",
+      "executable": true,
+      "execution_plan_sha256": "551279d12871bd8d445a621c2d203514b16d74501ad13c49625ed81f79c510f6",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_hf_files",
+      "adapter": "hf_dataset_revision",
+      "allocation_id": "change_commitpack_replacement",
+      "blockers": [],
+      "cache_key": "2542ea063765adcc214fdcfc26746f803ae33cf88684047791582519a121c126",
+      "executable": true,
+      "execution_plan_sha256": "161d32cee2a906ed4b513633dd7bc366aec24b044f57953c86a0e04ebd788742",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_composite",
+      "adapter": "composite_local_manifest",
+      "allocation_id": "change_custom_histories",
+      "blockers": [],
+      "cache_key": "295ea7dbd2ef7a774457636f054c9c6d6bb53ffba4c8f8a469f8fe067805ecc1",
+      "executable": true,
+      "execution_plan_sha256": "f74c757fd87971c4f7e75d2602f7e0b5e49d889ffc227bad3b8a65f832f7a8f1",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_verified_local",
+      "adapter": "verified_release_manifest",
+      "allocation_id": "repair_runbugrun",
+      "blockers": [],
+      "cache_key": "a79c9aa4408e4de07f73e2e20b74a5b4f0f2d1b858d208514d5343402274ed5a",
+      "executable": true,
+      "execution_plan_sha256": "13c41277d4cf6ace774322d11ff8cba5bf777a9a39bc8067741afba862e3166b",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_verified_local",
+      "adapter": "verified_archive_manifest",
+      "allocation_id": "repair_project_codenet",
+      "blockers": [],
+      "cache_key": "856a350d71962f9e436e34e2983646074cbbadbadd4654ebc831e667a74fe6b6",
+      "executable": true,
+      "execution_plan_sha256": "e35e1b33c8771dab833bcac1689b0ca5456f9cfad425633c1f8e6e03d194327c",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_verified_local",
+      "adapter": "verified_hf_artifact",
+      "allocation_id": "repair_swe_gym",
+      "blockers": [],
+      "cache_key": "585583658af6ce54b0b2f40df1e56af3e962753daef06d02eb3afa59bb4aeea9",
+      "executable": true,
+      "execution_plan_sha256": "ba56614f940f457e368824146ddc769770431585d90b23d321e3816d0eb84e2c",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_generated",
+      "adapter": "generated_freeze",
+      "allocation_id": "repair_synthetic_code_mutation_repair",
+      "blockers": [],
+      "cache_key": "56eb73945b9abbfd751306776022cedf710e3f8c36fe4f86d937698537b136c1",
+      "executable": true,
+      "execution_plan_sha256": "611a83b9e4b33831cb13606048bd819cfa27d6d4384b8674d6b76f18cf08c5b1",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_generated",
+      "adapter": "generated_freeze",
+      "allocation_id": "synthetic_wikidata_derived",
+      "blockers": [],
+      "cache_key": "74eeb2dc8c9b674d149d8c2f3d9e99ceb4f10d84b483fa079028e3f99294446b",
+      "executable": true,
+      "execution_plan_sha256": "544825bc4cfe0b58f152f23742d4c7b696bf4de214df846ec424b1fb13aa0519",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_generated",
+      "adapter": "generated_freeze",
+      "allocation_id": "synthetic_grounded_bilingual",
+      "blockers": [],
+      "cache_key": "d6dc466912c26fb3438c70ebc75334fc4d38706b9f10fb3719ff07af693fda3e",
+      "executable": true,
+      "execution_plan_sha256": "59e7a0ad415b49b13889b87f76391281b7baae16eac08862640ebf01e2d085c4",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_generated",
+      "adapter": "generated_freeze",
+      "allocation_id": "synthetic_verified_math",
+      "blockers": [],
+      "cache_key": "b1ef34b628505c41c7cc281ddce6d651e35f018aa3b88461de48fe59a0da1aa4",
+      "executable": true,
+      "execution_plan_sha256": "d939b0a61d0044b697ba4299846cda4fd4bbc59de5eaacdf816ccc4a0dacd058",
+      "stage_selection": null,
+      "status": "READY"
+    },
+    {
+      "acquisition_entrypoint": "data_pipeline.m17_execution.acquire_generated",
+      "adapter": "generated_freeze",
+      "allocation_id": "synthetic_code_mutation_repair",
+      "blockers": [],
+      "cache_key": "b31888d450b13b1f72a5e0b85c0a8dc0dea5b5861a8690a19326a81db5b36c0e",
+      "executable": true,
+      "execution_plan_sha256": "0a64ae6c93e9069eccdba3ede277a78ba15a19638dba4207340bc57c65f9bdbb",
+      "stage_selection": null,
+      "status": "READY"
+    }
+  ],
+  "auth_required": [
+    {
+      "allocation_id": "math_mathpile_commercial",
+      "mechanism": "optional_hf_token",
+      "present": false,
+      "required": false
+    },
+    {
+      "allocation_id": "math_mathlib4",
+      "mechanism": "optional_github_token",
+      "present": false,
+      "required": false
+    },
+    {
+      "allocation_id": "code_codesearchnet",
+      "mechanism": "optional_github_token",
+      "present": false,
+      "required": false
+    },
+    {
+      "allocation_id": "repair_swe_gym",
+      "mechanism": "optional_hf_token",
+      "present": false,
+      "required": false
+    }
+  ],
+  "blocked_count": 0,
+  "blockers": [],
+  "download_requested": false,
+  "executable_count": 34,
+  "freeze_preflight": {
+    "disk_guard_pass": true,
+    "download_default": false,
+    "download_requested": false,
+    "estimated_bulk_cache_bytes": 32000000000,
+    "estimated_peak_disk_bytes": 80000000000,
+    "free_disk_bytes": 314633236480,
+    "freeze_hashes": {
+      "protected_eval_freeze_sha256": "daf1bfac010f113ea1d85a74f479033e5070070d31e8d6b0aa03217555ca9c79",
+      "rights_freeze_sha256": "7a61acc370e424366e2c39a8d771dce3fcdd64495bc6e4077b32af7d6f90bc5c",
+      "source_provenance_sha256": "66fe85a42f247840617930bb4722a5bb0fc9604134212cfa29a460c372c903dc",
+      "synthetic_generation_sha256": "f3381acf395857d6ecc955d365de29b1d60acae41bd09fa1bdbadd2cdf1cecd8",
+      "tokenizer_sha256": "d0a2e606dc303b091d30959a0a443274e1f1b1d9b1663fa17a3cee318f69d26c"
+    },
+    "minimum_free_disk_bytes": 80000000000,
+    "mode": "measurement",
+    "policy_blockers": [],
+    "process_environment": {
+      "HF_DATASETS_CACHE": "D:\\PQode\\M17Pilot\\raw_cache",
+      "HF_HOME": "D:\\PQode\\M17Pilot\\raw_cache",
+      "HUGGINGFACE_HUB_CACHE": "D:\\PQode\\M17Pilot\\raw_cache",
+      "TEMP": "F:\\PQode\\M17Pilot\\work\\temp",
+      "TMP": "F:\\PQode\\M17Pilot\\work\\temp"
+    },
+    "ready_for_real_acquisition": true,
+    "resource_blockers": [],
+    "source_blockers": [],
+    "storage": {
+      "bulk_cache": {
+        "drive": "D:",
+        "free_bytes": 969216892928,
+        "pass": true,
+        "path": "D:\\PQode\\M17Pilot\\raw_cache",
+        "required_free_bytes": 40000000000,
+        "total_bytes": 4000785100800
+      },
+      "downloads": {
+        "drive": "D:",
+        "free_bytes": 969216892928,
+        "pass": true,
+        "path": "D:\\PQode\\M17Pilot\\downloads",
+        "required_free_bytes": 40000000000,
+        "total_bytes": 4000785100800
+      },
+      "hot_work": {
+        "drive": "F:",
+        "free_bytes": 314633236480,
+        "pass": true,
+        "path": "F:\\PQode\\M17Pilot\\work",
+        "required_free_bytes": 80000000000,
+        "total_bytes": 1024191361024
+      },
+      "reports": {
+        "drive": "F:",
+        "free_bytes": 314633236480,
+        "pass": true,
+        "path": "F:\\PQode\\M17Pilot\\reports",
+        "required_free_bytes": 0,
+        "total_bytes": 1024191361024
+      }
+    },
+    "target_raw_bytes": 16000000000
+  },
+  "mapped_count": 34,
+  "network_bytes": 0,
+  "payload_downloaded": false,
+  "ready_count": 34,
+  "registry_sha256": "749885c4c578026cd7286057dc00d9120b9cccea27113c4fae3cccf381ca5ed2",
+  "registry_version": "m17-acquisition-registry-v1",
+  "stage_planned_count": 0,
+  "stage_selection_sha256": null,
+  "stage_total_bytes": null,
+  "status": "PASS",
+  "storage": {
+    "bulk_cache": {
+      "drive": "D:",
+      "free_bytes": 969216892928,
+      "pass": true,
+      "path": "D:\\PQode\\M17Pilot\\raw_cache"
+    },
+    "downloads": {
+      "drive": "D:",
+      "free_bytes": 969216892928,
+      "pass": true,
+      "path": "D:\\PQode\\M17Pilot\\downloads"
+    },
+    "hot_work": {
+      "drive": "F:",
+      "free_bytes": 314633236480,
+      "pass": true,
+      "path": "F:\\PQode\\M17Pilot\\work"
+    },
+    "reports": {
+      "drive": "F:",
+      "free_bytes": 314633236480,
+      "pass": true,
+      "path": "F:\\PQode\\M17Pilot\\reports"
+    }
+  }
+}

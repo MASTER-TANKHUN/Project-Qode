@@ -1,0 +1,235 @@
+{
+  "kind": "synthetic-m17-pathological-benchmark",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.13 (main, Mar  3 2026, 15:01:35) [MSC v.1944 64 bit (AMD64)]",
+  "results": [
+    {
+      "records": 1000,
+      "workers": 2,
+      "batch_size": 128,
+      "max_in_flight": 128,
+      "wall_seconds": 2.5320223999442533,
+      "cpu_seconds_parent": 1.953125,
+      "records_per_second": 394.94121379890504,
+      "minhash_backend": "numpy",
+      "minhash_signatures": 950,
+      "minhash_signatures_per_second": 411.84783028729703,
+      "sqlite_changes": 11688,
+      "sqlite_changes_per_record": 11.688,
+      "peak_rss_bytes": 55455744,
+      "phases": {
+        "feature_reduce": {
+          "phase": "feature_reduce",
+          "completed": 1000,
+          "total": null,
+          "elapsed_seconds": 2.3066772000165656,
+          "records_per_second": 433.52403188136526,
+          "remaining": null,
+          "eta_seconds": null,
+          "minhash_signatures": 950,
+          "minhash_signatures_per_second": 411.84783028729703,
+          "sqlite_changes": 10843,
+          "workers": 2,
+          "in_flight": 0,
+          "peak_rss_bytes": 52125696
+        },
+        "route_finalize": {
+          "phase": "route_finalize",
+          "completed": 842,
+          "total": 842,
+          "elapsed_seconds": 0.16560670000035316,
+          "records_per_second": 5084.335355986228,
+          "remaining": 0,
+          "eta_seconds": 0.0,
+          "minhash_signatures": 0,
+          "minhash_signatures_per_second": 0.0,
+          "sqlite_changes": 842,
+          "workers": 1,
+          "in_flight": 0,
+          "peak_rss_bytes": 55451648
+        }
+      },
+      "dedup": {
+        "seen": 1000,
+        "exact_duplicates": 19,
+        "normalized_duplicates": 0,
+        "identity_duplicates": 10,
+        "near_duplicates": 109,
+        "unique": 842,
+        "cross_source_duplicates": 0,
+        "near": {
+          "eligible_population": 931,
+          "candidate_pairs": 109,
+          "candidates_per_record": {
+            "p50": 0,
+            "p95": 1,
+            "p99": 1,
+            "max": 1
+          },
+          "bucket_count": 6576,
+          "peak_bucket": 1,
+          "verified_match_rate": 0.11707841031149302,
+          "candidate_truncated": 0
+        },
+        "identity_hits": {
+          "upstream_document_id": 10
+        },
+        "source_pair_overlaps": {
+          "synthetic-benchmark <-> synthetic-benchmark": 138
+        }
+      }
+    },
+    {
+      "records": 10000,
+      "workers": 2,
+      "batch_size": 128,
+      "max_in_flight": 128,
+      "wall_seconds": 26.287105299998075,
+      "cpu_seconds_parent": 25.390625,
+      "records_per_second": 380.41465143751424,
+      "minhash_backend": "numpy",
+      "minhash_signatures": 9500,
+      "minhash_signatures_per_second": 390.67984136282564,
+      "sqlite_changes": 116699,
+      "sqlite_changes_per_record": 11.6699,
+      "peak_rss_bytes": 216612864,
+      "phases": {
+        "feature_reduce": {
+          "phase": "feature_reduce",
+          "completed": 10000,
+          "total": null,
+          "elapsed_seconds": 24.316586099914275,
+          "records_per_second": 411.2419382766586,
+          "remaining": null,
+          "eta_seconds": null,
+          "minhash_signatures": 9500,
+          "minhash_signatures_per_second": 390.67984136282564,
+          "sqlite_changes": 108294,
+          "workers": 2,
+          "in_flight": 0,
+          "peak_rss_bytes": 147955712
+        },
+        "route_finalize": {
+          "phase": "route_finalize",
+          "completed": 8402,
+          "total": 8402,
+          "elapsed_seconds": 1.9459570000180975,
+          "records_per_second": 4317.669917640452,
+          "remaining": 0,
+          "eta_seconds": 0.0,
+          "minhash_signatures": 0,
+          "minhash_signatures_per_second": 0.0,
+          "sqlite_changes": 8402,
+          "workers": 1,
+          "in_flight": 0,
+          "peak_rss_bytes": 216612864
+        }
+      },
+      "dedup": {
+        "seen": 10000,
+        "exact_duplicates": 199,
+        "normalized_duplicates": 0,
+        "identity_duplicates": 100,
+        "near_duplicates": 1099,
+        "unique": 8402,
+        "cross_source_duplicates": 0,
+        "near": {
+          "eligible_population": 9301,
+          "candidate_pairs": 1099,
+          "candidates_per_record": {
+            "p50": 0,
+            "p95": 1,
+            "p99": 1,
+            "max": 1
+          },
+          "bucket_count": 65616,
+          "peak_bucket": 1,
+          "verified_match_rate": 0.11815933770562305,
+          "candidate_truncated": 0
+        },
+        "identity_hits": {
+          "upstream_document_id": 100
+        },
+        "source_pair_overlaps": {
+          "synthetic-benchmark <-> synthetic-benchmark": 1398
+        }
+      }
+    },
+    {
+      "records": 100000,
+      "workers": 2,
+      "batch_size": 128,
+      "max_in_flight": 128,
+      "wall_seconds": 755.6632122000447,
+      "cpu_seconds_parent": 739.46875,
+      "records_per_second": 132.33408532467672,
+      "minhash_backend": "numpy",
+      "minhash_signatures": 95000,
+      "minhash_signatures_per_second": 129.23014386152607,
+      "sqlite_changes": 1166802,
+      "sqlite_changes_per_record": 11.66802,
+      "peak_rss_bytes": 1883525120,
+      "phases": {
+        "feature_reduce": {
+          "phase": "feature_reduce",
+          "completed": 100000,
+          "total": null,
+          "elapsed_seconds": 735.1226049999241,
+          "records_per_second": 136.03173038055377,
+          "remaining": null,
+          "eta_seconds": null,
+          "minhash_signatures": 95000,
+          "minhash_signatures_per_second": 129.23014386152607,
+          "sqlite_changes": 1082797,
+          "workers": 2,
+          "in_flight": 0,
+          "peak_rss_bytes": 1135120384
+        },
+        "route_finalize": {
+          "phase": "route_finalize",
+          "completed": 84002,
+          "total": 84002,
+          "elapsed_seconds": 20.356587999965996,
+          "records_per_second": 4126.526508280283,
+          "remaining": 0,
+          "eta_seconds": 0.0,
+          "minhash_signatures": 0,
+          "minhash_signatures_per_second": 0.0,
+          "sqlite_changes": 84002,
+          "workers": 1,
+          "in_flight": 0,
+          "peak_rss_bytes": 1883525120
+        }
+      },
+      "dedup": {
+        "seen": 100000,
+        "exact_duplicates": 1999,
+        "normalized_duplicates": 0,
+        "identity_duplicates": 1000,
+        "near_duplicates": 10999,
+        "unique": 84002,
+        "cross_source_duplicates": 0,
+        "near": {
+          "eligible_population": 93001,
+          "candidate_pairs": 10999,
+          "candidates_per_record": {
+            "p50": 0,
+            "p95": 1,
+            "p99": 1,
+            "max": 1
+          },
+          "bucket_count": 656016,
+          "peak_bucket": 1,
+          "verified_match_rate": 0.11826754551026333,
+          "candidate_truncated": 0
+        },
+        "identity_hits": {
+          "upstream_document_id": 1000
+        },
+        "source_pair_overlaps": {
+          "synthetic-benchmark <-> synthetic-benchmark": 13998
+        }
+      }
+    }
+  ]
+}

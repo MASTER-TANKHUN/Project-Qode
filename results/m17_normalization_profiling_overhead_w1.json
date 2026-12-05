@@ -1,0 +1,51 @@
+{
+  "code_fraction": 0.4,
+  "median_seconds_off": 2.5240770999807864,
+  "median_seconds_on": 2.5370212998241186,
+  "overhead_fraction": 0.005128290195030375,
+  "payload_bytes": 4590680,
+  "records": 4000,
+  "records_per_second_off": 1584.737645308239,
+  "records_per_second_on": 1576.6521157222069,
+  "rounds": 5,
+  "seconds_off": [
+    2.6040262000169605,
+    2.4460591999813914,
+    2.527397299883887,
+    2.5240770999807864,
+    2.5194788000080734
+  ],
+  "seconds_on": [
+    2.490054300054908,
+    2.5504122998099774,
+    2.5601320997811854,
+    2.5370212998241186,
+    2.4822082999162376
+  ],
+  "telemetry": {
+    "enabled": true,
+    "profiles": {
+      "CODE": {
+        "ascii_inputs": 1600,
+        "input_bytes": 2095600,
+        "non_ascii_inputs": 0,
+        "normalize_calls": 1600,
+        "records": 1600,
+        "seconds": 0.08896990562789142
+      },
+      "MATH": {
+        "input_bytes": 106320,
+        "records": 200,
+        "seconds": 0.0069522010162472725
+      },
+      "TEXT": {
+        "input_bytes": 2388760,
+        "records": 2200,
+        "seconds": 0.03631899459287524
+      }
+    },
+    "records": 4000,
+    "seconds": 0.13224110123701394
+  },
+  "workers": 1
+}

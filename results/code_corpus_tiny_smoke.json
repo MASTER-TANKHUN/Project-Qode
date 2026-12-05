@@ -1,0 +1,44 @@
+{
+  "errors": [
+    "unresolved source metadata: S01, S02, S03, S04, S05, S06, S07, S08, S09, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S20, S24, S25, S26"
+  ],
+  "filtered_estimate_bytes": 4390000000,
+  "logical_channel_physical_bytes": 0,
+  "network_bytes": 0,
+  "physical_source_count": 23,
+  "plan_sha256": "5468d3ca5072a4d42d9f982ef24e4e45bd381cea4fb0fee44beb72201eebc289",
+  "raw_estimate_bytes": 13190000000,
+  "schema_version": "1.0",
+  "stage": "tiny-smoke",
+  "status": "FAIL",
+  "tokenizer_dependency": "none; token count deferred to tokenizer gate",
+  "unique_admitted_bytes": 2700000000,
+  "unresolved_source_ids": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S24",
+    "S25",
+    "S26"
+  ],
+  "warnings": [
+    "stage is metadata-only until source lock and protected denylist are resolved"
+  ]
+}

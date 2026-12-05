@@ -1,0 +1,12 @@
+{
+  "schema_version": "educational-deny-registry-v1",
+  "payload_text_committed": false,
+  "families": [
+    {"name":"MMLU","policy":"EVAL_RESERVE"},{"name":"MMLU-Pro","policy":"EVAL_RESERVE"},{"name":"GPQA","policy":"EVAL_RESERVE"},{"name":"ARC","policy":"EVAL_RESERVE"},{"name":"HellaSwag","policy":"EVAL_RESERVE"},{"name":"TruthfulQA","policy":"EVAL_RESERVE"},{"name":"GSM8K","policy":"EVAL_RESERVE"},{"name":"MATH","policy":"EVAL_RESERVE"},{"name":"HumanEval","policy":"EVAL_RESERVE"},{"name":"MBPP","policy":"EVAL_RESERVE"},{"name":"SWE-bench","policy":"EVAL_RESERVE"},{"name":"LiveCodeBench","policy":"EVAL_RESERVE"},{"name":"BIG-bench","policy":"EVAL_RESERVE"},{"name":"CommonsenseQA","policy":"EVAL_RESERVE"},{"name":"DROP","policy":"EVAL_RESERVE"},{"name":"TriviaQA","policy":"EVAL_RESERVE"},{"name":"TGAT","policy":"EVAL_RESERVE"},{"name":"TPAT","policy":"EVAL_RESERVE"},{"name":"A-Level","policy":"EVAL_RESERVE"},{"name":"O-NET","policy":"EVAL_RESERVE"},{"name":"NT","policy":"EVAL_RESERVE"},{"name":"RT","policy":"EVAL_RESERVE"},{"name":"university_admission","policy":"EVAL_RESERVE"},{"name":"professional_licensing","policy":"EVAL_RESERVE"},{"name":"academic_competition","policy":"EVAL_RESERVE"}
+  ],
+  "exact_fingerprints": [],
+  "fuzzy_fingerprints": [],
+  "identity_aliases": {
+    "MMLU":["mmlu"],"MMLU-Pro":["mmlu-pro"],"GPQA":["gpqa"],"ARC":["arc-easy","arc-challenge"],"HellaSwag":["hellaswag"],"TruthfulQA":["truthfulqa"],"GSM8K":["gsm8k"],"MATH":["math benchmark"],"HumanEval":["humaneval"],"MBPP":["mbpp"],"SWE-bench":["swe-bench"],"LiveCodeBench":["livecodebench"],"BIG-bench":["big-bench"],"CommonsenseQA":["commonsenseqa"],"DROP":["drop benchmark"],"TriviaQA":["triviaqa"],"TGAT":["tgat"],"TPAT":["tpat"],"A-Level":["a-level"],"O-NET":["o-net"],"NT":[" n.t. "],"RT":[" r.t. "],"university_admission":["university admission"],"professional_licensing":["professional licensing"],"academic_competition":["academic competition"]
+  }
+}

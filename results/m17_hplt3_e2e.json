@@ -1,0 +1,128 @@
+{
+ "allocation_id": "thai_hplt3",
+ "declared_transfer_ceiling_bytes": 4194304,
+ "cold_cache_transfer_bytes": 3145728,
+ "actual_network_bytes": 0,
+ "served_from_cache": true,
+ "within_declared_ceiling": true,
+ "plan": {
+  "selected_units": [
+   "6_1.jsonl.zst"
+  ],
+  "plan_sha256": "6020382b068c7ae7ebb7b1cbc8f096fcf5bbcbda6caf73d565ff36892797e328",
+  "selection_rule": "sha256_path_rank_then_cover_budget",
+  "selected_bytes": 16866915322,
+  "admitted_budget_bytes": 4587520,
+  "source_revision": "hplt3-tha_Thai-manifest-203f0350820d4df2"
+ },
+ "selected_unit": {
+  "key": "6_1.jsonl.zst",
+  "object_bytes": 16866915322,
+  "quality_bin": 6
+ },
+ "same_object_generation": true,
+ "prefixes": {
+  "short": {
+   "transferred_bytes": 1048576,
+   "decompressed_bytes": 9830400,
+   "complete_records": 678,
+   "discarded_partial_bytes": 14507,
+   "identity": {
+    "kind": "PREFIX_SCOPED_CRYPTOGRAPHIC_IDENTITY",
+    "url": "https://data.hplt-project.org/three/sorted/tha_Thai/6_1.jsonl.zst",
+    "prefix_bytes": 1048576,
+    "prefix_sha256": "9c166f05a91426088fe2e019f29743c04b125d8c19f6c4786a667f39ac4e84f0",
+    "content_range": "bytes 0-1048575/16866915322",
+    "total_object_bytes": 16866915322,
+    "last_modified": "Fri, 08 Aug 2025 19:37:30 GMT",
+    "etag": "\"3ed58b3fa-63bdfb45cf280\"",
+    "guarantees": "the exact bytes consumed by this bounded acquisition",
+    "does_not_guarantee": [
+     "identity of the unfetched suffix",
+     "identity of the object as a whole"
+    ]
+   }
+  },
+  "long": {
+   "transferred_bytes": 2097152,
+   "decompressed_bytes": 18743296,
+   "complete_records": 1315,
+   "discarded_partial_bytes": 7671,
+   "identity": {
+    "kind": "PREFIX_SCOPED_CRYPTOGRAPHIC_IDENTITY",
+    "url": "https://data.hplt-project.org/three/sorted/tha_Thai/6_1.jsonl.zst",
+    "prefix_bytes": 2097152,
+    "prefix_sha256": "7ab02dcee4f4916552a6c86db6fbd99eb32fe1a969de7c6c99ad1bea0d33f983",
+    "content_range": "bytes 0-2097151/16866915322",
+    "total_object_bytes": 16866915322,
+    "last_modified": "Fri, 08 Aug 2025 19:37:30 GMT",
+    "etag": "\"3ed58b3fa-63bdfb45cf280\"",
+    "guarantees": "the exact bytes consumed by this bounded acquisition",
+    "does_not_guarantee": [
+     "identity of the unfetched suffix",
+     "identity of the object as a whole"
+    ]
+   }
+  }
+ },
+ "fetched_prefix": {
+  "scope": "bytes HTTP actually pulled",
+  "transport_range": "bytes 0-2097151/16866915322",
+  "transport_prefix_sha256": "7ab02dcee4f4916552a6c86db6fbd99eb32fe1a969de7c6c99ad1bea0d33f983"
+ },
+ "consumed_record_prefix": {
+  "records_admitted": 728,
+  "records_decoded_from_transport_prefix": 1315,
+  "last_admitted_record_id": "bef212b58659e5bef430f214729f09a4",
+  "canonical_record_digest": "875a1906fd47fec5f34b65694024070a9d68b373ac77b2cb0185ae2e76d88e83",
+  "note": "digest over the canonical admitted records, which is what the corpus receives. It is not the transport hash and must not be substituted for it."
+ },
+ "prefix_equivalence": {
+  "record_sequence": true,
+  "text": true,
+  "id": true,
+  "document_id": true,
+  "canonical_bytes": true,
+  "provenance": true
+ },
+ "prefix_equivalence_all_pass": true,
+ "compression_ratio": 8.94,
+ "admitted_byte_stop": {
+  "admitted_budget_bytes": 4587520,
+  "admitted_bytes": 4581654,
+  "records_admitted": 728,
+  "records_available": 1315,
+  "stopped_before_exhausting_prefix": true
+ },
+ "kept_metadata_reaches_the_record": true,
+ "sample_document_id": "fbb2a4de7fdb695959bdae64df10a2dd",
+ "sample_record_id": "85651579019603fe0b64fe70bb4bce1f",
+ "sample_provenance": [
+  "thai_hplt3",
+  "6_1.jsonl.zst@0"
+ ],
+ "fields_observed": [
+  "c",
+  "cluster_size",
+  "crawl_id",
+  "de",
+  "doc_scores",
+  "f",
+  "filter",
+  "html_lang",
+  "id",
+  "lang",
+  "o",
+  "pii",
+  "prob",
+  "rs",
+  "s",
+  "seg_langs",
+  "text",
+  "ts",
+  "u",
+  "web-register",
+  "xml"
+ ],
+ "note": "Equivalence here is a shorter prefix against a longer one from the same object generation. The selected shard is 16.9 GB, so no full read exists to compare against; full-vs-bounded equivalence is proved separately against a local fixture in tests/test_m17_prefix_equivalence.py."
+}

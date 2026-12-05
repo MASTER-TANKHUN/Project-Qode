@@ -1,0 +1,23 @@
+schema_version: "1.0"
+machine_profile: pqode_m17_windows_workstation
+expected_hot_drive: "F:"
+expected_bulk_drive: "D:"
+
+paths:
+  hot_work_dir: 'F:\PQode\M17Pilot\work'
+  report_dir: 'F:\PQode\M17Pilot\reports'
+  cache_dir: 'D:\PQode\M17Pilot\raw_cache'
+  download_dir: 'D:\PQode\M17Pilot\downloads'
+  source_archive_dir: 'D:\PQode\M17Pilot\source_archives'
+
+process_environment:
+  HF_HOME: 'D:\PQode\M17Pilot\raw_cache'
+  HF_DATASETS_CACHE: 'D:\PQode\M17Pilot\raw_cache'
+  HUGGINGFACE_HUB_CACHE: 'D:\PQode\M17Pilot\raw_cache'
+  TEMP: 'F:\PQode\M17Pilot\work\temp'
+  TMP: 'F:\PQode\M17Pilot\work\temp'
+
+notes:
+  - Process-local only; this file does not modify global Windows environment variables.
+  - "F: is the SSD hot working set; D: is the HDD acquisition/cache tier."
+  - "C: remains repository/config storage and is forbidden for the large pilot working set."

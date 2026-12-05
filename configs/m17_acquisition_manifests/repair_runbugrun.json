@@ -1,0 +1,72 @@
+{
+  "acquisition_revision": "RUNBUGRUN_ACQUISITION_V2",
+  "allocation_id": "repair_runbugrun",
+  "artifact": {
+    "artifact": "runbugrun.sql.lrz",
+    "asset_id": 257432678,
+    "etag": "\"0x8DD99F1C682FF65\"",
+    "expected_size_bytes": 120501798,
+    "immutable_release": "giganticode/run_bug_run@v2",
+    "last_modified": "Fri, 23 May 2025 12:03:05 GMT",
+    "probe_observed_at_utc": "2026-08-09T15:19:34Z",
+    "published_digest": null,
+    "purpose": "official release artifact, acquired and hash-verified, now permitted as local input to a bounded transform under a declared B3 envelope",
+    "release_commit": "bbac70b7ae7331d87892e861356cf133476bc938",
+    "release_id": 220625776,
+    "sha256": "c46225277296add83a862e47c0bc0fb18c5d26ef8b6980bd41e5ef737f93896c",
+    "source_url": "https://github.com/giganticode/run_bug_run/releases/download/v2/runbugrun.sql.lrz",
+    "status": "DOWNLOADED_SIZE_AND_SHA256_VERIFIED"
+  },
+  "boundedness": {
+    "basis": {
+      "max_local_input_bytes": "the verified artifact on disk",
+      "max_temp_bytes": "the decompressed size the LRZI v0.6 header declares (2,099,563,917 bytes, ~1.96 GiB). Recorded at full size even though the network leg is zero: 2 GB of temp is 2 GB of physical cost and must not vanish from the accounting because nothing was downloaded.",
+      "undeclared": "memory, wall time, stop and cleanup behaviour cannot be declared before the decompressor is installed and measured. Left null, so the boundedness model reports this claim as incomplete rather than letting zero network stand in for the rest."
+    },
+    "boundedness_class": "B3_LOCAL_BOUNDED_TRANSFORM",
+    "envelopes": {
+      "cleanup_behavior": null,
+      "max_local_input_bytes": 120501798,
+      "max_memory_bytes": null,
+      "max_network_bytes": 0,
+      "max_output_bytes_consumed": null,
+      "max_temp_bytes": 2099563917,
+      "max_wall_seconds": null,
+      "stop_behavior": null
+    },
+    "model": "m17-boundedness-v2",
+    "stage_note": "A complete B3 declaration would still exceed any plausible 100 MB stage temp ceiling. Reader implemented and stage execution deferred are compatible statements; the reader is not being written to force this allocation into the 100 MB run.",
+    "status": "DECLARATION_INCOMPLETE",
+    "tooling": {
+      "lrzip": "NOT INSTALLED on this machine as of 2026-08-14; must be installed and pinned to an exact version before any claim here is measurable"
+    }
+  },
+  "evidence_path": "D:\\PQode\\M17Pilot\\raw_cache\\external_closure_evidence\\runbugrun\\v2\\acquisition-manifest.json",
+  "evidence_sha256": "0ecf15f8088ac794b0f223870490215565333a0d8e3a30873a1ddc2edd101f8c",
+  "locator": "https://github.com/giganticode/run_bug_run/releases/tag/v2",
+  "manifest_kind": "verified_local_artifact",
+  "metadata_only": true,
+  "metadata_only_note": "describes this manifest, which holds identity and a plan and no corpus bytes. It is not the ingest permission; that lives in artifact.purpose and is what RUNBUGRUN_ACQUISITION_V2 changes.",
+  "payload_expected_sha256": "c46225277296add83a862e47c0bc0fb18c5d26ef8b6980bd41e5ef737f93896c",
+  "payload_expected_size": 120501798,
+  "payload_path": "D:\\PQode\\M17Pilot\\raw_cache\\external_closure_evidence\\runbugrun\\v2\\runbugrun.sql.lrz",
+  "schema_version": "1.0",
+  "selection": {
+    "target_raw_bytes": 300000000
+  },
+  "source_dataset": "runbugrun",
+  "source_revision": "bbac70b7ae7331d87892e861356cf133476bc938",
+  "supersedes": {
+    "acquisition_revision": "RUNBUGRUN_ACQUISITION_V1",
+    "artifact_purpose": "bounded official release artifact identity evidence; do not unpack or ingest",
+    "metadata_only": "unchanged; this file never carried payload",
+    "unchanged": [
+      "payload_expected_sha256",
+      "payload_expected_size",
+      "source_revision",
+      "immutable_release",
+      "release_commit"
+    ],
+    "why_superseded": "V1 acquired this artifact to establish release identity and said so: it forbade unpacking or ingesting the payload. That was the truthful scope of the evidence then available. The corpus-policy decision of 2026-08-14 (repair_runbugrun = IMPLEMENT_READER) changes the scope, so the manifest is re-pinned before any decompression rather than after -- code must not read against a frozen manifest and have the document corrected to match afterwards."
+  }
+}

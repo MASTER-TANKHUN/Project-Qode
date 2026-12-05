@@ -1,0 +1,220 @@
+{
+  "schema": "PQodeKVCacheValidationV1",
+  "device": "cuda",
+  "torch": "2.6.0+cu124",
+  "models": {
+    "l_mod": {
+      "mixer": "gqa",
+      "prompt_tokens": 1800,
+      "generated_tokens": 8,
+      "prefill_parity": {
+        "argmax_equal": true,
+        "max_abs_logit_difference": 0.0
+      },
+      "decode_parity": {
+        "tokens_equal": true,
+        "reference_tokens": [
+          34,
+          22190,
+          296,
+          29831,
+          2271,
+          19281,
+          45,
+          230
+        ],
+        "cached_tokens": [
+          34,
+          22190,
+          296,
+          29831,
+          2271,
+          19281,
+          45,
+          230
+        ]
+      },
+      "timing": {
+        "uncached_decode_seconds": 0.41113329998916015,
+        "cached_prefill_seconds": 0.0997839999909047,
+        "cached_decode_seconds": 0.4507351999927778,
+        "uncached_tokens_per_second": 19.458409231776958,
+        "cached_tokens_per_second": 17.74878021536411,
+        "decode_speedup": 0.9121393225906205
+      },
+      "cache": {
+        "total_bytes": 22390272,
+        "layers": [
+          {
+            "layer": 0,
+            "kind": "gqa",
+            "stored_tokens": 1808,
+            "bytes": 1865856
+          },
+          {
+            "layer": 1,
+            "kind": "gqa",
+            "stored_tokens": 1808,
+            "bytes": 1865856
+          },
+          {
+            "layer": 2,
+            "kind": "gqa",
+            "stored_tokens": 1808,
+            "bytes": 1865856
+          },
+          {
+            "layer": 3,
+            "kind": "gqa",
+            "stored_tokens": 1808,
+            "bytes": 1865856
+          },
+          {
+            "layer": 4,
+            "kind": "gqa",
+            "stored_tokens": 1808,
+            "bytes": 1865856
+          },
+          {
+            "layer": 5,
+            "kind": "gqa",
+            "stored_tokens": 1808,
+            "bytes": 1865856
+          },
+          {
+            "layer": 6,
+            "kind": "gqa",
+            "stored_tokens": 1808,
+            "bytes": 1865856
+          },
+          {
+            "layer": 7,
+            "kind": "gqa",
+            "stored_tokens": 1808,
+            "bytes": 1865856
+          },
+          {
+            "layer": 8,
+            "kind": "gqa",
+            "stored_tokens": 1808,
+            "bytes": 1865856
+          },
+          {
+            "layer": 9,
+            "kind": "gqa",
+            "stored_tokens": 1808,
+            "bytes": 1865856
+          },
+          {
+            "layer": 10,
+            "kind": "gqa",
+            "stored_tokens": 1808,
+            "bytes": 1865856
+          },
+          {
+            "layer": 11,
+            "kind": "gqa",
+            "stored_tokens": 1808,
+            "bytes": 1865856
+          }
+        ]
+      },
+      "checkpoint": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\results\\m2_2arm_40m\\runs\\l_mod\\checkpoints\\step_000004226"
+    },
+    "c_qtok": {
+      "mixer": "mla",
+      "prompt_tokens": 1800,
+      "generated_tokens": 8,
+      "prefill_parity": {
+        "argmax_equal": true,
+        "max_abs_logit_difference": 1.430511474609375e-05
+      },
+      "decode_parity": {
+        "tokens_equal": true,
+        "reference_tokens": [
+          938,
+          9826,
+          13255,
+          371,
+          334,
+          500,
+          300,
+          980
+        ],
+        "cached_tokens": [
+          938,
+          9826,
+          13255,
+          371,
+          334,
+          500,
+          300,
+          980
+        ]
+      },
+      "timing": {
+        "uncached_decode_seconds": 0.647536799981026,
+        "cached_prefill_seconds": 0.9825661999930162,
+        "cached_decode_seconds": 0.4976067000243347,
+        "uncached_tokens_per_second": 12.354510199627905,
+        "cached_tokens_per_second": 16.076953946980158,
+        "decode_speedup": 1.3013024140337321
+      },
+      "cache": {
+        "total_bytes": 6959944,
+        "layers": [
+          {
+            "layer": 0,
+            "kind": "mla",
+            "stored_tokens": 1023,
+            "bytes": 793848
+          },
+          {
+            "layer": 1,
+            "kind": "mla",
+            "stored_tokens": 1023,
+            "bytes": 793848
+          },
+          {
+            "layer": 2,
+            "kind": "mla",
+            "stored_tokens": 1023,
+            "bytes": 793848
+          },
+          {
+            "layer": 3,
+            "kind": "mla",
+            "stored_tokens": 1023,
+            "bytes": 793848
+          },
+          {
+            "layer": 4,
+            "kind": "mla",
+            "stored_tokens": 1023,
+            "bytes": 793848
+          },
+          {
+            "layer": 5,
+            "kind": "mla",
+            "stored_tokens": 1023,
+            "bytes": 793848
+          },
+          {
+            "layer": 6,
+            "kind": "mla",
+            "stored_tokens": 1023,
+            "bytes": 793848
+          },
+          {
+            "layer": 7,
+            "kind": "mla",
+            "stored_tokens": 1808,
+            "bytes": 1403008
+          }
+        ]
+      },
+      "checkpoint": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\results\\m2_2arm_40m\\runs\\c_qtok_nokd_mb4_6000_retry1\\checkpoints\\step_000006000"
+    }
+  },
+  "all_decode_tokens_equal": true
+}

@@ -1,0 +1,908 @@
+# PQode M2 corpus mixture v2 — quality tiers and per-rung profiles.
+#
+# What changed from v1, and why:
+#
+# **Nothing is deleted.** v1 treated the mixture as "which sources to use".
+# v2 treats it as "which *documents* to select", because the 40M rung and the
+# 676M rung want different answers from the same pool: 40M has scarce capacity
+# and should see only dense material, while 676M needs 12.6B tokens and cannot
+# afford to be picky. Dropping the lower bands at acquisition would have made
+# the second answer unavailable forever. Selection is a read-time decision.
+#
+# **Quality is a per-document number, not a per-source label.** FineWeb-Edu and
+# FineMath ship `int_score` 1-5 from their own classifiers, and extraction now
+# carries it into a `.q8` sidecar. Measured on our slice, FineWeb-Edu
+# sample-10BT is 86.7% score-3 and 13.9% score-4+ by token — so "use FineWeb-Edu"
+# and "use the good part of FineWeb-Edu" are very different corpora.
+#
+# **The multiplier lives on the profile, not on this file.** There is no single
+# project-wide value and pretending otherwise is how a token budget gets computed
+# from the wrong base. Two decisions are in force:
+#
+#     22x   40M / 100M / ladder   on ACTUAL TOTAL parameters (user, 2026-08-22)
+#     30x   120M                  on ACTUAL CORE parameters  (user, Gate 6)
+#
+#     rung   basis                          params        tokens
+#     40M    actual total @16k          25,175,424        553.9M
+#     100M   actual total @16k          79,319,680          1.75B
+#     120M   actual CORE (D12)         127,085,760          3.81B
+#     676M   actual total @16k         571,557,120         12.57B
+#
+# `chinchilla_multiplier` below is retained only as the legacy default for
+# profiles that do not state their own; read the profile, not this field.
+#
+# For scale, the class this project is measured against is far past any of
+# these: Pythia-160m ~1,875 tok/param, SmolLM2-135M ~14,815. 30x buys a
+# defensible comparison, not parity. The tier-4 pool holds 16.401B unique
+# tokens, so the corpus would support 100x (12.71B) as well -- on this card
+# that is ~336 GPU-hours against ~101 at 30x, so compute is the wall, not data.
+#
+# **J07 is excluded from every profile.** OpenR1-Math-220k is built from
+# NuminaMath 1.5; its own `source` column measures 72.2% olympiads and 3.9%
+# amc_aime. dataset_knowledge.md §3.3 forbids corpora derived from MATH / AIME /
+# Olympiad by name, citing Bespoke-Stratos-17k's identical lineage. The files
+# stay on disk as evidence; the weight is zero.
+
+version: 2
+name: PQODE_M2_MIX_V2
+sequence_length: 2048
+validation_fraction: 0.0025
+seed: 20260822
+chinchilla_multiplier: 22
+
+# Tier scale, 0-5. Where a source ships its own score the sidecar wins;
+# otherwise the component's `tier` applies to every one of its documents.
+#   5  a human wrote it to teach, or wrote it for this project
+#   4  curated / encyclopedic / classifier top band / hand-picked repositories
+#   3  filtered web, papers, grounded synthetic, Q&A
+#   2  older books, crawl that passed heuristics
+#   1  crawl
+#   0  refused (contamination or unresolved rights)
+
+profiles:
+
+  q40m:
+    description: >
+      The 40M rung. Capacity is the scarce resource, so only the top bands are
+      admitted: conversation.md puts it bluntly — "8 GB คุณภาพสูง > 100 GB
+      GitHub ขยะ สำหรับ 40M อย่างมาก เพราะ capacity มีน้อย".
+    target_total_tokens: 553_859_328      # 22 x 25,175,424
+    min_quality: 4
+    # Weights are stated rather than inherited, because the tier-4 floor removes
+    # peS2o, Gutenberg and Stack Exchange entirely and the default weights would
+    # then be renormalized into whatever happened to survive. This is the 40M
+    # recipe on purpose.
+    #
+    # Thai 30 : English prose 45 -> 40:60 excluding math and code. QUALITY-FIRST
+    # asks 45:55; Thai cannot reach it at this floor because the only Thai above
+    # tier 3 is WangchanLION-Curated plus Thai Wikipedia. Closing that gap needs
+    # a Thai source with a quality signal, which nothing acquired here provides.
+    # engineering_practice and handmade_local are capped by what exists, not by
+    # what would be nice: 6.5 MB and 4.9 MB of text can deliver at most 1.14%
+    # and 1.36% of this budget even at their epoch ceilings. Asking for 3% and
+    # 2% would just book a shortfall. They carry real weight in the `anneal`
+    # profile instead, which is the stage dataset_knowledge.md designed for
+    # exactly this: a small pool of dense material late, not diluted early.
+    weights:
+      thai_curated: 0.20
+      thai_wikipedia: 0.12
+      english_web: 0.22          # FineWeb-Edu, score-4/5 band only
+      english_wikipedia: 0.10
+      textbooks_libretexts: 0.06
+      textbooks_synthetic: 0.04
+      engineering_practice: 0.01
+      handmade_local: 0.01
+      math: 0.11
+      code_repos: 0.11
+      code_typescript: 0.02
+
+  q100m:
+    description: >
+      The ladder's GQA "100M" rung. NOT the basis for the C-QTok ~120M run —
+      that is a different architecture entirely; use q120m.
+    # 79,319,680 is this shape's actual total at vocab 16,384. It is also,
+    # coincidentally, its MHA-convention non-embedding count at vocab 32,768,
+    # which is precisely why a bare number must never travel without its basis.
+    # Basis here: actual_total_parameters @ vocab 16,384.
+    target_total_tokens: 1_745_032_960    # 22 x 79,319,680 actual total @16k
+    min_quality: 3
+
+  q120m:
+    description: >
+      The ~120M C-QTok depth screen (Gate 1: D8 / D12 / D16, MLA, head_dim 64,
+      SwiGLU ~8/3, MTP=0 during the screen so auxiliary params cannot confound
+      depth). Sized for the largest of the three arms.
+    # 30x, not 22x: user decision recorded in the handoff's Gate 6. The
+    # multiplier applies to ACTUAL CORE parameters (embedding + core
+    # non-embedding, MTP excluded), verified against model/config.py:
+    #     D8   125,655,168 core  ->  3.770B tokens
+    #     D12  127,085,760 core  ->  3.813B tokens   <- sized here
+    #     D16  125,271,872 core  ->  3.758B tokens
+    # Measured core spread across the three arms is 1.448%, which is larger
+    # than the ~0.5% quality tolerance the arms will be judged by. Report the
+    # spread alongside any depth verdict; do not treat the arms as size-matched.
+    target_total_tokens: 3_812_572_800    # 30 x 127,085,760 actual core (D12)
+    min_quality: 4
+    # Measured availability at this floor, from an exact recount of the
+    # extracted pool: 16.401B unique tokens = 4.30x the target. Volume is not
+    # the constraint. Composition is: 45.0% of the tier-4 pool is English
+    # Wikipedia and 35.6% is FineMath, so an uncapped draw would train a
+    # Wikipedia-and-math model. The weights below cap those and spend the
+    # scarce material where it is scarce.
+    weights:
+      english_web: 0.22          # 0.839B wanted vs 0.980B available -> 0.86 epochs
+      thai_curated: 0.21         # 0.801B wanted vs 1.908B available -> 0.42 epochs
+      thai_wikipedia: 0.10
+      english_wikipedia: 0.10    # capped hard; 7.382B available, 19x the draw
+      math: 0.11                 # capped hard; 5.844B available, 14x the draw
+      code_repos: 0.11
+      textbooks_libretexts: 0.06 # 2.3 epochs
+      textbooks_synthetic: 0.04  # 1.8 epochs
+      code_typescript: 0.03      # 1.2 epochs
+      engineering_practice: 0.01 # 18x reuse if drawn at weight -> see note
+      handmade_local: 0.01       # 15x reuse if drawn at weight -> see note
+    # engineering_practice and handmade_local cannot fill 1% of this budget:
+    # they hold 2.1M and 2.5M tokens against a 38M draw. Their epochs_max caps
+    # will bind first and the build will report them SHORT, which is the
+    # correct and visible outcome. Their real home is the `anneal` profile.
+    #
+    # THE ONE BINDING SCARCITY: English web at tier 4 is 0.980B against a
+    # 0.839B draw -- 0.86 epochs, effectively exhausted. FineWeb-Edu's score-4/5
+    # band is 13.9% of its tokens and only 9 of the 14 sample-10BT files were
+    # taken. Pulling the rest, or moving to the full FineWeb-Edu, is the single
+    # acquisition that materially widens this profile; nothing else is short.
+
+  ladder:
+    description: >
+      360M and 676M. At 12.6B tokens the pool has to open up; this is the
+      profile the wave-1 volume exists for.
+    target_total_tokens: 12_574_256_640   # 22 x 571,557,120
+    min_quality: 2
+
+  p138m:
+    description: >
+      The ~138M GQA model planned for Colab A100 time after GIBC was dropped
+      (2026-09-26): d768 L20, 12 heads / 4 KV, head_dim 64, SwiGLU 2048, QK-norm,
+      tied QTok-16k. User asked for ~50 tokens per parameter, top tiers first.
+    # 50x on ACTUAL TOTAL parameters (user, 2026-09-26). Analytic count:
+    #   20 x 6,293,120 (attn 2,359,296 + SwiGLU 4,718,592 + norms 1,664)
+    #   + embedding 16,384 x 768 = 12,582,912 + final norm 768 = 138,446,080.
+    target_total_tokens: 6_922_304_000    # 50 x 138,446,080
+    # Floor 3, not 4: the tier-4+ English web band is ~1B tokens and this
+    # profile wants ~1.8B of it. The builder ranks documents tier-descending
+    # inside each component, so FineWeb-Edu's score-3 band and FineMath's
+    # score-4 band are only reached after everything above them is taken.
+    min_quality: 3
+    # Language split ~28 Thai / ~50 English / 10 math / ~12.6 code. Compared to
+    # q120m, Thai is a little lower and English a little higher because Thai
+    # at tier >= 3 is ~2B tokens in total and would otherwise repeat; code is
+    # capped by supply, not by preference (~0.4B unique tokens, ~2.5 epochs).
+    weights:
+      thai_curated: 0.25
+      thai_wikipedia: 0.03
+      english_web: 0.263
+      english_wikipedia: 0.09
+      english_synthetic: 0.04
+      qa_stackexchange: 0.06
+      textbooks_libretexts: 0.025
+      textbooks_synthetic: 0.015
+      engineering_practice: 0.001
+      math: 0.10
+      code_repos: 0.065
+      code_universe_rest: 0.045
+      code_typescript: 0.015
+      handmade_local: 0.001
+    epochs_max:
+      thai_wikipedia: 3
+      code_repos: 3
+      code_typescript: 3
+
+  p676m:
+    description: >
+      The 676M rung (d1280 L32, 20 heads / 4 KV, SwiGLU 3456) built the p138m
+      way: GQA + QK-norm, tied QTok-16k, ctx 2048, top tiers first. User chose
+      the 22x budget (2026-10-01) knowing it is ~530-700 A100 CU.
+    # 22x on ACTUAL TOTAL parameters, tied @16k (user, 2026-08-22; reconfirmed
+    # 2026-10-01). 592,528,640 in model_ladder_v1.yaml is the untied count;
+    # tying removes 16,384 x 1,280 = 20,971,520.
+    target_total_tokens: 12_574_256_640   # 22 x 571,557,120
+    min_quality: 3
+    # Dry run at this target (2026-10-01) measured unique supply: Thai ~1.70B
+    # (curated 1.58B + wiki 0.12B), code ~0.43B (repos 0.16 / rest 0.14 /
+    # ts 0.13), textbooks 0.20B -- everything else is >= 3B. So Thai repeats
+    # ~2x and code ~3x however the weights are set; code drops from p138m's
+    # 12.6% to 9% rather than go past 4 epochs, and English web takes the slack
+    # from its tier-3 band (9.7B unique, plenty).
+    weights:
+      thai_curated: 0.24
+      thai_wikipedia: 0.02
+      english_web: 0.284
+      english_wikipedia: 0.10
+      english_synthetic: 0.05
+      qa_stackexchange: 0.07
+      textbooks_libretexts: 0.02
+      textbooks_synthetic: 0.015
+      engineering_practice: 0.0005
+      math: 0.11
+      code_repos: 0.04
+      code_universe_rest: 0.035
+      code_typescript: 0.015
+      handmade_local: 0.0005
+    epochs_max:
+      thai_curated: 2
+      thai_wikipedia: 3
+      textbooks_libretexts: 3
+      engineering_practice: 3
+      code_repos: 4
+      code_universe_rest: 4
+      code_typescript: 3
+
+  p676m_4k:
+    description: >
+      PQode1 main pretraining stage (user decisions 2026-10-02, P676M_PLAN.md):
+      571,557,120 params, 30x = 17.1B tokens total of which this 4K stage is
+      ~85%; the 16K/32K long-context stage and the anneal are separate
+      profiles. S/A tiers only, with Stack Exchange admitted as a tier-3
+      exception. Thai ~30%, J19G code 25% (per-language caps), FIM on 20% of
+      code documents. Supersedes the 22x / ctx-2048 `p676m` profile above.
+    sequence_length: 4096
+    target_total_tokens: 14_574_000_000   # 0.85 x 30 x 571,557,120
+    min_quality: 4
+    min_quality_overrides:
+      qa_stackexchange: 3
+      # Thai is scarce: the upper tier-3 band of finepdfs (edu 1.2-1.5, already
+      # repaired and filtered) is admitted (user, 2026-10-02). Tier 2 stays out.
+      thai_edu_pdf: 3
+    fim_rate: 0.2
+    weights:
+      # Thai ~30%
+      thai_curated: 0.09
+      thai_edu_pdf: 0.155
+      thai_wikipedia: 0.01
+      thai_law: 0.022
+      thai_gov_news: 0.006
+      thai_old_books: 0.003
+      thai_dictionary: 0.004
+      # Code ~30%: J19G 25% split by language, + the older code pools
+      j19_python: 0.055
+      j19_javascript: 0.025
+      j19_typescript: 0.025
+      j19_java: 0.022
+      j19_cpp: 0.022
+      j19_c: 0.018
+      j19_csharp: 0.018
+      j19_rust: 0.015
+      j19_go: 0.015
+      j19_php: 0.012
+      j19_swift: 0.008
+      j19_ruby: 0.008
+      j19_shell: 0.007
+      code_repos: 0.02
+      code_universe_rest: 0.015
+      code_typescript: 0.01
+      # Math ~12%
+      math: 0.12
+      # English ~27%
+      english_web: 0.0817
+      english_wikipedia: 0.10
+      qa_stackexchange: 0.05
+      books_doab: 0.03
+      books_pressbooks: 0.012
+      books_oercommons: 0.001
+      textbooks_libretexts: 0.01
+      textbooks_synthetic: 0.006
+      engineering_practice: 0.0004
+      engineering_docs: 0.0033
+      handmade_local: 0.0005
+    epochs_max:
+      thai_curated: 2
+      thai_edu_pdf: 2
+      thai_law: 2
+      thai_gov_news: 2
+      thai_wikipedia: 3
+      textbooks_libretexts: 3
+      code_repos: 3
+      code_universe_rest: 3
+      engineering_docs: 3
+
+  # Long-context stage (user 2026-10-02): ~8.5% of the 30x budget after the 4K stage, first at
+  # 16K then at 32K, trained with --doc-mask and a raised RoPE theta. Mix (user, "balanced"):
+  # repo-level code 35% / English long books+docs 25% / Thai long PDFs+law 25% / short replay 15%.
+  # min_doc_bytes keeps only long documents from the long-doc components.
+  p676m_lc16k: &p676m_lc
+    description: >
+      PQode1 long-context stage, part 1 at 16K rows (doc masking). Same mix as p676m_lc32k.
+    sequence_length: 16384
+    target_total_tokens: 950_000_000   # 2026-10-28 user: 16K 0.95B + 32K 0.5B (was 0.5B + 0.95B), saves ~40 CU
+    min_quality: 4
+    min_quality_overrides:
+      thai_edu_pdf: 3
+      qa_stackexchange: 3
+    fim_rate: 0.0
+    min_doc_bytes:
+      books_doab: 60000
+      books_pressbooks: 40000
+      engineering_docs: 30000
+      english_wikipedia: 40000
+      thai_edu_pdf: 60000
+      thai_law: 40000
+    weights:
+      repo_level: 0.35
+      books_doab: 0.14
+      books_pressbooks: 0.05
+      engineering_docs: 0.02
+      english_wikipedia: 0.04
+      thai_edu_pdf: 0.17
+      thai_law: 0.05
+      thai_old_books: 0.03
+      thai_curated: 0.03
+      english_web: 0.03
+      math: 0.04
+      j19_python: 0.03
+      qa_stackexchange: 0.02
+    epochs_max:
+      thai_old_books: 3
+      engineering_docs: 3
+  p676m_lc32k:
+    <<: *p676m_lc
+    description: >
+      PQode1 long-context stage, part 2 at 32K rows (doc masking).
+    sequence_length: 32768
+    target_total_tokens: 500_000_000   # 2026-10-28 user (was 950M)
+    # 2026-10-29 (v3): same weights as 16K, so without this 32K took the top of the same order = 16K's docs again.
+    # The docs a 0.95B build took are moved to the back; fresh long docs first.
+    skip_selected_tokens: 950_000_000
+    # v4: lc16k forgot \r\n (none in its code); 10% of code train docs get Windows line endings.
+    crlf_rate: 0.1
+
+  # Anneal (P676M_PLAN §5b, mix confirmed by the user 2026-10-02 "use as drafted"):
+  # S-tier replay 45 / Wikipedia 15 / docs+textbooks 10 / own 5 / instruction 12 / code S 13.
+  # The Wikipedia rows use the old dumps (GATE_D:thai, J06) until the 2026 converter exists.
+  # Instruction sets passed decontam_anneal.py (manifests/decontam/anneal.deny.h64).
+  p676m_anneal:
+    description: >
+      PQode1 anneal, the last ~6% of the 30x budget, at 4K. Top tier only, so the
+      low-LR end of training sees the cleanest text, plus the instruction-shaped
+      sets rendered in the chat layout (mid-training).
+    sequence_length: 4096
+    target_total_tokens: 1_210_500_000   # 1.0B + 0.1B sss_code/code_exercise (10-04) + 52M realworld/own projects x4 + 58.5M OpenR1 J47 (10-24)
+    min_quality: 5
+    min_quality_overrides:
+      # tier is fixed at 4 for these (no per-document sidecar), and they are wanted
+      thai_curated: 4
+      thai_law: 4
+      thai_gov_news: 4
+      thai_dictionary: 4
+      thai_old_books: 4
+      thai_wikipedia: 4
+      english_wikipedia: 4
+      textbooks_synthetic: 4
+      books_doab: 4
+      math_worked_generated: 4
+      math_open_verified: 4
+      math_deepmind_worked: 4
+      function_eos: 4
+      hand_code: 4          # convert_handcode_anneal.py writes .q8 = 4
+      mutation_repair: 4
+      sss_code: 4           # convert_sss_code.py writes .q8 = 4
+      code_exercise: 4
+      realworld_chat: 4
+      openr1_traces: 4
+      stackexchange_qa: 3
+      # FineWeb-Edu score 5 is only 7.3M tokens (dry run 2026-10-03); take the 4-5 band.
+      english_web: 4
+    fim_rate: 0.2
+    weights:
+      # S-tier replay 45% (+1.9% moved from the own sets that cannot fill their share)
+      # 2026-10-03: 0.0136 moved to hand_code + mutation_repair (own material); resize when the v2 sets land
+      # 2026-10-04 (user): sss_code 0.04 + code_exercise 0.06 are ADDED on top, nothing else is cut.
+      # Weights now sum to 1.10 with target_total_tokens 1.1B; the builder renormalizes, so every older
+      # set keeps exactly its 1.0B-anneal token count and the new sets get 100M on top.
+      english_web: 0.12636
+      math: 0.07
+      thai_edu_pdf: 0.12
+      thai_curated: 0.07
+      thai_law: 0.025
+      thai_gov_news: 0.005
+      thai_dictionary: 0.005
+      thai_old_books: 0.005
+      textbooks_synthetic: 0.025
+      # Wikipedia 15%
+      thai_wikipedia: 0.05
+      english_wikipedia: 0.10
+      # Docs and textbooks 10%
+      textbooks_libretexts: 0.03
+      books_pressbooks: 0.025
+      books_oercommons: 0.005
+      books_doab: 0.015
+      engineering_docs: 0.02
+      engineering_practice: 0.005
+      # Own material ~3.1%: linewise, own sites and about-PQode are sized to their
+      # supply at the epoch cap (1.0M, 0.3M, 0.01M tokens), not to the 5% draft.
+      linewise: 0.0038
+      own_sites_recovered: 0.0012
+      handmade_local: 0.012
+      code_explained: 0.018
+      about_pqode: 0.00004
+      hand_code: 0.0016
+      mutation_repair: 0.012
+      # Code exercises and S-tier repos, +10% on top (2026-10-04)
+      sss_code: 0.04
+      code_exercise: 0.06
+      # 2026-10-24 (user): ADDED on top like the 10-04 sets; target_total_tokens grows by the same 17M
+      realworld_chat: 0.005
+      own_projects: 0.0525  # 2026-10-24 user: ~4 epochs (J46 ~11.9M tok incl. the doubled Kibo7th+NasaSat); target +35M
+                            # 2026-10-29: Kibo7th re-converted (120 commits), J46 26.9M -> 29.6M chars (~13.1M tok), weight x1.10 keeps 4 epochs
+      openr1_traces: 0.0585 # 2026-10-24 user: filtered OpenR1 (J47), all of it once (58.75M before decontam); target +58.5M
+      # Instruction-style 12%
+      stackexchange_qa: 0.045
+      math_open_verified: 0.045
+      math_worked_generated: 0.015
+      math_deepmind_worked: 0.005
+      function_eos: 0.01
+      # Code, S tier only, 13%
+      j19_python: 0.042
+      j19_javascript: 0.012
+      j19_typescript: 0.012
+      j19_java: 0.012
+      j19_cpp: 0.01
+      j19_c: 0.01
+      j19_csharp: 0.006
+      j19_rust: 0.008
+      j19_go: 0.004
+      j19_php: 0.003
+      j19_ruby: 0.003
+      j19_shell: 0.005
+      j19_swift: 0.003
+
+  # ~2B anneal (user 2026-10-28/29): the decay stage after 32K, built at 16K rows with doc masking so the long
+  # docs stay whole (user picked 16K over 4K/32K, 2026-10-29). = the 1.21B p676m_anneal mix (unchanged weights,
+  # except own_projects) + hand-picked Thai academic ~0.15B (J49-J52; the Thai 0.3B target fell short, the rest
+  # went to code) + hand-picked code 0.55B (J48/J53, git capped per repo by cap_git_repos.py) + repo_level 0.10
+  # (whole repos). Long docs: repo_level + PDFs/books/law ~0.4B (~20%, user asked >= 15%).
+  # Weights are in billions of tokens, so they sum to target_total_tokens / 1e9.
+  p676m_anneal2b:
+    description: >
+      PQode-555M anneal, ~2B tokens at 16K rows (doc mask), LR decays to 0 over it. Top tier only.
+    sequence_length: 16384
+    target_total_tokens: 1_994_000_000
+    min_quality: 5
+    min_quality_overrides:
+      thai_curated: 4
+      thai_law: 4
+      thai_gov_news: 4
+      thai_dictionary: 4
+      thai_old_books: 4
+      thai_wikipedia: 4
+      english_wikipedia: 4
+      textbooks_synthetic: 4
+      books_doab: 4
+      math_worked_generated: 4
+      math_open_verified: 4
+      math_deepmind_worked: 4
+      function_eos: 4
+      hand_code: 4
+      mutation_repair: 4
+      sss_code: 4
+      code_exercise: 4
+      realworld_chat: 4
+      openr1_traces: 4
+      stackexchange_qa: 3
+      english_web: 4
+      repo_level: 4
+      thai_wikibooks: 4
+      thai_wikisource: 4
+      thai_stem_pdf: 4
+      # anneal_code_git stays at 5: cap_git_repos.py marks commits past the per-repo cap as tier 4
+    fim_rate: 0.2
+    crlf_rate: 0.1          # v2: keep \r\n known (lc16k forgot it); chat-format code sets untouched
+    epochs_max:
+      own_projects: 3      # user 2026-10-29: worried Kibo7th overfits; once per copy now, 3 views (NasaSat 6)
+    weights:
+      # ---- the p676m_anneal mix, same token counts (1.185B) ----
+      english_web: 0.12636
+      math: 0.07
+      # thai_edu_pdf (J20) 0.12 is replaced by its curated subsets J51 + J52 below: they are copies of J20 docs,
+      # so with J20 in the profile the builder's dedupe drops every one of them (dry run 2026-10-29)
+      thai_curated: 0.07
+      thai_law: 0.025
+      thai_gov_news: 0.005
+      thai_dictionary: 0.005
+      thai_old_books: 0.005
+      textbooks_synthetic: 0.025
+      thai_wikipedia: 0.05
+      english_wikipedia: 0.10
+      textbooks_libretexts: 0.03
+      books_pressbooks: 0.025
+      books_oercommons: 0.005
+      books_doab: 0.015
+      engineering_docs: 0.0177  # supply 17.7M, 1 epoch
+      engineering_practice: 0.005
+      linewise: 0.004       # supply-bound, 4 epochs
+      own_sites_recovered: 0.0012
+      handmade_local: 0.012
+      code_explained: 0.0192  # supply 6.4M x 3
+      about_pqode: 0.00004
+      hand_code: 0.0016
+      mutation_repair: 0.012
+      sss_code: 0.04
+      code_exercise: 0.06
+      realworld_chat: 0.0066  # supply 2.2M x 3
+      own_projects: 0.0276  # J46 9.2M tok after the 10-29 Kibo7th near-dup cut x 3 epochs
+      openr1_traces: 0.059  # all of it once
+      stackexchange_qa: 0.045
+      math_open_verified: 0.045
+      math_worked_generated: 0.015
+      math_deepmind_worked: 0.005
+      function_eos: 0.01
+      j19_python: 0.042
+      j19_javascript: 0.012
+      j19_typescript: 0.012
+      j19_java: 0.012
+      j19_cpp: 0.01
+      j19_c: 0.01
+      j19_csharp: 0.006
+      j19_rust: 0.008
+      j19_go: 0.004
+      j19_php: 0.003
+      j19_ruby: 0.003
+      j19_shell: 0.005
+      j19_swift: 0.003
+      # ---- Thai PDF (J51 STEM x2 + J52 academic, in place of J20's 0.12) + Wikibooks/Wikisource ----
+      thai_stem_pdf: 0.125
+      thai_academic_pdf: 0.067
+      thai_wikibooks: 0.0082   # 4.1M x 2
+      thai_wikisource: 0.0115
+      # ---- code extras ~0.6B (snap ~1 epoch; git under the per-repo cap) ----
+      anneal_code_snap: 0.15
+      anneal_code2_snap: 0.10
+      anneal_code_git: 0.18
+      anneal_code2_git: 0.18
+      # ---- whole repos (long) ----
+      repo_level: 0.10
+
+  anneal:
+    description: >
+      The high-quality anneal stage dataset_knowledge.md prescribes for the last
+      8-15% of compute. Textbooks, engineering practice, and the hand-made sets
+      carry real weight here instead of being diluted to 0.03% of a broad pool.
+    target_total_tokens: 80_000_000
+    min_quality: 5
+    weights:
+      textbooks_libretexts: 0.25
+      textbooks_synthetic: 0.10
+      engineering_practice: 0.15
+      handmade_local: 0.20
+      math: 0.15
+      code_typescript: 0.10
+      thai_curated: 0.05
+
+components:
+
+  # ---- Thai --------------------------------------------------------------
+  - id: thai_web
+    source: J08
+    lang: th
+    domain: web
+    tier: 2
+    weight: 0.20
+    epochs_max: 1
+    note: WangchanLION-Web chunk_0. Volume for the ladder; below the 40M cut.
+
+  - id: thai_curated
+    source: J02
+    lang: th
+    domain: curated
+    tier: 4
+    weight: 0.08
+    epochs_max: 2
+    note: 401,532 docs in, 6,285 NC/ND dropped (1.56%, matching dataset_lang.md).
+
+  - id: thai_wikipedia
+    source: GATE_D:thai
+    lang: th
+    domain: encyclopedic
+    tier: 4
+    weight: 0.07
+    epochs_max: 2
+
+  # ---- English -----------------------------------------------------------
+  - id: english_web
+    source: J01
+    lang: en
+    domain: web
+    tier: 3                    # overridden per document by the .q8 sidecar
+    quality_from_sidecar: true
+    weight: 0.17
+    epochs_max: 1
+    note: FineWeb-Edu. At min_quality 4 this selects the score-4/5 band only.
+
+  - id: english_wikipedia
+    source: J39
+    lang: en
+    domain: encyclopedic
+    tier: 4
+    weight: 0.05
+    epochs_max: 1
+    note: >
+      2026-10-03: J39 (enwiki 20260901, our MediaWiki-parser strip) replaces J06 (older HF dump). Using both
+      would train each article twice, and exact-hash dedup cannot catch it because the texts differ slightly.
+      Thai stays on GATE_D:thai only, NOT J40: J40 holds every Thai article, including the 16,631 Gate D
+      lm_held docs that bpb_thai is scored on. English held-out is Gutenberg books, so this swap is safe.
+
+  - id: english_academic
+    source: J04
+    lang: en
+    domain: academic
+    tier: 3
+    weight: 0.06
+    epochs_max: 1
+    note: >
+      peS2o v3. Held at tier 3 deliberately — dataset_knowledge.md warns papers
+      are "information-dense but not always pedagogically efficient for a 1B
+      learner", so they are ladder material, not 40M material.
+
+  - id: english_books
+    source: GATE_D:english
+    lang: en
+    domain: books
+    tier: 2
+    weight: 0.05
+    epochs_max: 2
+    note: Project Gutenberg. Was 100% of English; now a minority of it.
+
+  - id: english_synthetic
+    source: J05
+    lang: en
+    domain: synthetic
+    tier: 3
+    weight: 0.05
+    epochs_max: 1
+    note: Cosmopedia non-web subsets only; the 67 GB web_samples were not taken.
+
+  # ---- Teaching material -------------------------------------------------
+  - id: textbooks_libretexts
+    source: J10
+    lang: en
+    domain: textbook
+    tier: 5
+    weight: 0.03
+    epochs_max: 3
+    note: LibreTexts — actual calculus/physics/chemistry course texts, CC.
+
+  - id: textbooks_synthetic
+    source: J11
+    lang: en
+    domain: textbook
+    tier: 4
+    weight: 0.02
+    epochs_max: 2
+
+  - id: engineering_practice
+    source: J13
+    lang: en
+    domain: practice
+    tier: 5
+    weight: 0.02
+    epochs_max: 3
+    note: >
+      google/eng-practices (CC BY 3.0), google/styleguide (CC BY 3.0),
+      rust-lang/book (Apache-2.0 OR MIT), TypeScript-Website (CC BY 4.0).
+      Prose about how to write and review code, which no amount of raw source
+      teaches. Licences read from each LICENSE file, not from GitHub's detector,
+      which reports NOASSERTION for all four.
+
+  - id: qa_stackexchange
+    source: J12
+    lang: en
+    domain: qa
+    tier: 3
+    weight: 0.04
+    epochs_max: 1
+    note: >
+      Common Pile's licence-cleaned Stack Exchange. Taken via Common Pile
+      specifically because dataset_code.md forbids the current official SE dump:
+      its download flow requires affirming the data will not train an LLM.
+
+  - id: handmade_local
+    source: J14
+    lang: code
+    domain: handmade
+    tier: 5
+    weight: 0.01
+    epochs_max: 4
+    note: >
+      my_own_Ui_dataset (6.57 MB, 50 projects) + Exam_web hand-written (596 KB,
+      node_modules excluded) + Exam_Django (58 KB) + PQR repairs (255 KB).
+      7.5 MB, ~2.1M tokens. The only material in the corpus with zero
+      contamination risk and exact domain match.
+
+  # ---- Quantitative ------------------------------------------------------
+  - id: math
+    source: J03
+    lang: en
+    domain: math
+    tier: 4
+    quality_from_sidecar: true
+    weight: 0.07
+    epochs_max: 2
+    note: FineMath-4+. Recipe A asks 7%; disk held 0% before this build.
+
+  # ---- Code --------------------------------------------------------------
+  - id: code_repos
+    source: GATE_D:code
+    lang: code
+    domain: code
+    tier: 4
+    weight: 0.11
+    epochs_max: 2
+    note: The frozen 56-repo selection, picked for engineering density.
+
+  - id: code_typescript
+    source: J09
+    lang: code
+    domain: code
+    tier: 4
+    weight: 0.02
+    epochs_max: 2
+
+  - id: code_universe_rest
+    source: J18
+    lang: code
+    domain: code
+    tier: 4
+    weight: 0.0
+    epochs_max: 3
+    note: >
+      The 43k files of the frozen Gate-D code universe that Selection B had no
+      quota for (scripts/corpus_queue/extract_code_universe_rest.py). No Gate-D
+      role, exact-unique against every selected file, LICENSE_EVIDENCE_FOUND
+      rows only. Weight zero by default so older profiles are unchanged.
+
+  # ---- Added for p676m (2026-10-02). Weight zero here, so older profiles are
+  # unchanged; the p676m profile sets the real weights. -----------------------
+
+  # J19 Stack-Edu code after gate_j19.py (licence, protected eval on all 13
+  # languages, whole-J19 near-dedup), one component per language so each
+  # language gets its own cap. Tier from the .q8 sidecar: S = 5, A = 4.
+  - {id: j19_python,     source: J19G/python,     lang: code, domain: code, tier: 4, quality_from_sidecar: true, weight: 0.0, epochs_max: 3}
+  - {id: j19_javascript, source: J19G/javascript, lang: code, domain: code, tier: 4, quality_from_sidecar: true, weight: 0.0, epochs_max: 3}
+  - {id: j19_typescript, source: J19G/typescript, lang: code, domain: code, tier: 4, quality_from_sidecar: true, weight: 0.0, epochs_max: 3}
+  - {id: j19_java,       source: J19G/java,       lang: code, domain: code, tier: 4, quality_from_sidecar: true, weight: 0.0, epochs_max: 3}
+  - {id: j19_cpp,        source: J19G/cpp,        lang: code, domain: code, tier: 4, quality_from_sidecar: true, weight: 0.0, epochs_max: 3}
+  - {id: j19_c,          source: J19G/c,          lang: code, domain: code, tier: 4, quality_from_sidecar: true, weight: 0.0, epochs_max: 3}
+  - {id: j19_csharp,     source: J19G/csharp,     lang: code, domain: code, tier: 4, quality_from_sidecar: true, weight: 0.0, epochs_max: 3}
+  - {id: j19_go,         source: J19G/go,         lang: code, domain: code, tier: 4, quality_from_sidecar: true, weight: 0.0, epochs_max: 3}
+  - {id: j19_rust,       source: J19G/rust,       lang: code, domain: code, tier: 4, quality_from_sidecar: true, weight: 0.0, epochs_max: 3}
+  - {id: j19_php,        source: J19G/php,        lang: code, domain: code, tier: 4, quality_from_sidecar: true, weight: 0.0, epochs_max: 3}
+  - {id: j19_ruby,       source: J19G/ruby,       lang: code, domain: code, tier: 4, quality_from_sidecar: true, weight: 0.0, epochs_max: 3}
+  - {id: j19_shell,      source: J19G/shell,      lang: code, domain: code, tier: 4, quality_from_sidecar: true, weight: 0.0, epochs_max: 3}
+  - {id: j19_swift,      source: J19G/swift,      lang: code, domain: code, tier: 4, quality_from_sidecar: true, weight: 0.0, epochs_max: 3}
+
+  # Extra Thai (extract_thai_extra.py): PDF sara-am repair, stripped-mark and
+  # broken-PDF documents set aside. finepdfs tier from fw_edu_scores.
+  - id: thai_edu_pdf
+    source: J20
+    lang: th
+    domain: edu_pdf
+    tier: 4
+    quality_from_sidecar: true
+    weight: 0.0
+    epochs_max: 2
+    note: finepdfs-edu tha_Thai, ODC-By. Mean edu >= 2.5 -> 5, >= 1.5 -> 4, else 3.
+  - {id: thai_law,        source: J21, lang: th, domain: law,        tier: 4, weight: 0.0, epochs_max: 2, note: pythainlp/thailaw-v1.0, CC0}
+  - {id: thai_gov_news,   source: J22, lang: th, domain: gov_news,   tier: 4, weight: 0.0, epochs_max: 2, note: pythainlp/thaigov-corpus, CC0}
+  - {id: thai_old_books,  source: J23, lang: th, domain: books,      tier: 4, weight: 0.0, epochs_max: 3, note: pythainlp/thai-oldbooks, CC0; archaic spelling kept on purpose}
+  - {id: thai_dictionary, source: J24, lang: th, domain: dictionary, tier: 4, weight: 0.0, epochs_max: 2, note: Thai Wiktionary, CC BY-SA; entries grouped ~4k chars}
+
+  # Open books (extract_oer_books.py): references, front matter, index lines
+  # and broken pages removed paragraph by paragraph. Long documents stay
+  # whole, so these also feed the 16K -> 32K long-context stage.
+  - {id: books_doab,       source: J25, lang: en, domain: book, tier: 4, weight: 0.0, epochs_max: 2, note: common-pile doab_filtered}
+  - {id: books_pressbooks, source: J26, lang: en, domain: book, tier: 5, weight: 0.0, epochs_max: 3, note: common-pile pressbooks_filtered (open textbooks)}
+  - {id: books_oercommons, source: J27, lang: en, domain: book, tier: 5, weight: 0.0, epochs_max: 3, note: common-pile oercommons_filtered}
+
+  # J28 (extract_engineering_docs.py): style guides, API design, secure coding,
+  # PEPs, MDN/.NET/Django/Go guides, and fundamental CS books (AOSA, Open Data
+  # Structures, Erickson's Algorithms, MIT Math for CS, CS from the Bottom Up,
+  # Dive Into Python 3, Producing OSS). Licences recorded per document.
+  - {id: engineering_docs, source: J28, lang: en, domain: practice, tier: 5, weight: 0.0, epochs_max: 3}
+
+  # J29 (extract_repo_level.py): J19G files of one repository concatenated, StarCoder2-style,
+  # for the long-context stage. The two markers are encoded as the real specials 9 and 10.
+  - id: repo_level
+    source: J29
+    lang: code
+    domain: code
+    tier: 4
+    quality_from_sidecar: true
+    weight: 0.0
+    epochs_max: 2
+    special_tokens: ["<|repo_name|>", "<|file_sep|>"]
+  # The user's own material for the anneal (register_small_sets.py).
+  - {id: linewise,            source: J30, lang: th, domain: course, tier: 5, weight: 0.0, epochs_max: 4, note: Linewise Python+C course with graded solutions}
+  - {id: own_sites_recovered, source: J31, lang: code, domain: web,  tier: 5, weight: 0.0, epochs_max: 4, note: hand-built pages the J14 filter dropped, re-indented}
+  # ---- p676m anneal sets (2026-10-03, P676M_PLAN §5b). Weight zero here; the
+  # p676m_anneal profile sets the real weights. Rows rendered in the PQode1 chat
+  # layout carry the chat specials as text (train/anneal_render.py), so every
+  # component below lists anneal_render.SPECIALS to have them encoded as the
+  # real special ids (11-16). Must pass the decontam gate before any build.
+  - id: stackexchange_qa
+    source: J33
+    lang: en
+    domain: qa
+    tier: 3
+    weight: 0.0
+    epochs_max: 1
+    special_tokens: &chat_specials ["<|im_start|>", "<|im_end|>", "<|tool_call|>", "<|tool_result|>", "<|reserved_0|>", "<|reserved_1|>"]
+    note: top-voted answer per question, 40 sites, 15% hash sample + 12k/site cap (convert_stackexchange_qa.py)
+  - {id: math_worked_generated, source: J34, lang: th, domain: math, tier: 4, weight: 0.0, epochs_max: 2, special_tokens: *chat_specials,
+     note: "gen_math_worked.py: 100k TH/EN word problems, 13 families, every answer double-checked"}
+  - {id: code_explained, source: J35, lang: code, domain: code, tier: 5, weight: 0.0, epochs_max: 3, special_tokens: *chat_specials,
+     note: "claude_code_v1 + real stdout, linewise SFT pairs, mutation repairs (train split only)"}
+  - {id: math_open_verified, source: J36, lang: en, domain: math, tier: 4, weight: 0.0, epochs_max: 1, special_tokens: *chat_specials,
+     note: "Orca/OMI-2 augmented/TinyGSM, re-verified (arithmetic, boxed=expected, code run), GSM8K 13-gram dropped"}
+  - {id: math_deepmind_worked, source: J37, lang: en, domain: math, tier: 4, weight: 0.0, epochs_max: 1, special_tokens: *chat_specials,
+     note: "DeepMind mathematics_dataset train-easy/medium, our own step-by-step solvers, answers must match"}
+  - {id: function_eos, source: J32, lang: code, domain: code, tier: 4, weight: 0.0, epochs_max: 2,
+     note: "build_function_eos_v2.py: docstring -> body ending in EOS, J19G Python, train split (30,460)"}
+  - {id: about_pqode, source: J38, lang: th, domain: about, tier: 5, weight: 0.0, epochs_max: 6,
+     note: "24 structure-only docs about PQode/CoQTok/QTok, TH+EN, no numbers"}
+  - {id: hand_code, source: J41, lang: code, domain: code, tier: 5, weight: 0.0, epochs_max: 4,
+     note: "convert_handcode_anneal.py: claude_code_v1 (7 languages) + v2 Python, run-checked; held files left out"}
+  - {id: mutation_repair, source: J42, lang: code, domain: code, tier: 5, weight: 0.0, epochs_max: 2,
+     note: "bug-injection repairs with real reruns (mutation_handcode_v*, train split only)"}
+  # ---- 2026-10-04 data scale-up (user GO). Weight zero here; p676m_anneal sets the weights.
+  - {id: sss_code, source: J43, lang: code, domain: code, tier: 4, weight: 0.0, epochs_max: 3,
+     note: "convert_sss_code.py: 54 S-tier repos + Exercism (licence read from each LICENSE; MPL/GPL/CC-BY-SA tagged), ~40M tokens; decontam 'sss'"}
+  - {id: code_exercise, source: J44, lang: code, domain: code, tier: 4, weight: 0.0, epochs_max: 1, special_tokens: *chat_specials,
+     note: "convert_exercise_anneal.py <- gym/convert_exercise_v2.py: OpenCodeInstruct score 1.0 (400k cap) + sc2-exec 50k + opc-sft-stage2 edu/pkg/mceval, half chat-rendered, ~400M tokens; decontam 'exercise'"}
+  # ---- 2026-10-24 (user): realworld chats + the user's own projects. Weight zero here; p676m_anneal sets the weights.
+  - {id: realworld_chat, source: J45, lang: th, domain: chat, tier: 4, weight: 0.0, epochs_max: 3, special_tokens: *chat_specials,
+     note: "convert_realworld_anneal.py: 1,000 teacher chats (voice-fixed 1-1000, Docker-validated), SFT held split left out, chat layout with thinking + tools; decontam 'realworld'"}
+  - {id: own_projects, source: J46, lang: code, domain: code, tier: 5, weight: 0.0, epochs_max: 4,
+     note: "convert_own_projects.py: Kibo7th (code, docs, 120 git commits, Co-Authored-By trailers stripped) + NasaSat AFTER + Ai_Route x2 + HS-057 + AllForOne; deduped, secret/licence screened, csv/json sampled; decontam 'own'"}
+  - {id: openr1_traces, source: J47, lang: en, domain: math, tier: 4, weight: 0.0, epochs_max: 1, special_tokens: *chat_specials,
+     note: "convert_openr1_anneal.py: OpenR1-Math (J07) minus amc_aime/aops_forum, minus 8-gram hits on MATH-500/AIME/GSM8K/MMLU-math, shortest verified complete R1 trace, <=4000 tokens, no CJK; 22,396 docs; decontam 'openr1' (88)"}
+  # ---- 2026-10-29 hand-picked ~2B-anneal extras (user 2026-10-28). Weight zero here; the 2B anneal profile sets weights.
+  - {id: anneal_code_snap, source: J48/snap, lang: code, domain: code, tier: 5, weight: 0.0, epochs_max: 2,
+     note: "convert_anneal_extra_code.py: 70 permissive repos (repos.tsv), working tree, vendored dirs out, copyleft headers out; 52,410 docs 441M chars; decontam 'anneal_extra_code'"}
+  - {id: anneal_code_git, source: J48/git, lang: code, domain: code, tier: 5, weight: 0.0, epochs_max: 1,
+     note: "same, 13 history repos, one doc per non-merge commit (msg + diff; redis only up to tag 7.2.4); 143,031 docs 793M chars"}
+  - {id: thai_wikibooks, source: J49, lang: th, domain: edu, tier: 4, weight: 0.0, epochs_max: 3,
+     note: "convert_wikipedia_2026.py thbooks, MediaWiki policy V1, ns 0; 1,204 docs 7.0M chars; decontam 'anneal_extra_th'"}
+  - {id: thai_wikisource, source: J50, lang: th, domain: books, tier: 4, weight: 0.0, epochs_max: 2,
+     note: "convert_wikipedia_2026.py thsource, ns 0; 1,405 docs 20.2M chars"}
+  - {id: thai_stem_pdf, source: J51, lang: th, domain: edu_pdf, tier: 4, quality_from_sidecar: true, weight: 0.0, epochs_max: 2,
+     note: "select_thai_stem_pdf.py: J20 tier>=4 STEM-dense (>=10 distinct terms, >=4 hits/1k Thai chars); 2,637 docs 117.7M chars; copies of J20 docs, so draw instead of (not with) thai_edu_pdf"}
+  - {id: thai_academic_pdf, source: J52, lang: th, domain: edu_pdf, tier: 5, quality_from_sidecar: true, weight: 0.0, epochs_max: 2,
+     note: "select_thai_stem_pdf.py academic: J20 tier 5, non-STEM academic (>=10 distinct terms, >=3 hits/1k), J51 picks excluded; 2,287 docs 126.7M chars (~67M tok est.); decontam 'anneal_extra_th2' (48); J20 copies like J51"}
+  - {id: anneal_code2_snap, source: J53/snap, lang: code, domain: code, tier: 5, weight: 0.0, epochs_max: 2,
+     note: "convert_anneal_extra_code.py repos2.tsv J53: 33 elite repos (duckdb, rust-analyzer, polars, bevy, llama.cpp, bitcoin, godot core...), ONLY subtrees; 24,218 docs 297.4M chars (~110M tok est.); decontam 'anneal_extra_code2' (26)"}
+  - {id: anneal_code2_git, source: J53/git, lang: code, domain: code, tier: 5, weight: 0.0, epochs_max: 1,
+     note: "same, 10 history repos (Go, nginx, TigerBeetle, tinygrad, llama.cpp, esbuild, QuickJS, lz4 lib/, mimalloc, ninja); 126,077 docs 872.3M chars (~411M tok est.); golang-go is 54% -> cap in builder"}
+
+# Present on disk, weight zero, and the reason recorded. Not deleted: the
+# evidence for the exclusion is the data itself.
+excluded:
+  - id: reasoning_openr1
+    source: J07
+    reason: >
+      Built from NuminaMath 1.5. Measured `source` distribution in the
+      downloaded slice: olympiads 72.2%, cn_contest 13.3%, aops_forum 8.7%,
+      amc_aime 3.9%. dataset_knowledge.md §3.3 forbids corpora derived from
+      MATH/AIME/Olympiad. Same lineage it names for Bespoke-Stratos-17k.
+      2026-10-24: the raw set stays excluded; a filtered derivative returns as
+      openr1_traces (J47) by the user's decision, after a re-check vs MATH-500/AIME.
+
+# conversation_dialogue (Wangchan YouTube subtitles) dropped 2026-10-24: user does not want it.
+# verified_reasoning_traces filled 2026-10-24 by openr1_traces (J47, filtered J07).
+missing: []
+
+forbidden_roles:
+  - lm_held
+  - final_untouched
+  - calibration
+  - builder
+  - eval_reserve
+  - baseline_models

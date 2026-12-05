@@ -1,0 +1,35 @@
+schema_version: "1.0"
+manifest_revision: 2026-08-10-corrected-plan
+plan_sha256: 5468d3ca5072a4d42d9f982ef24e4e45bd381cea4fb0fee44beb72201eebc289
+byte_unit: decimal
+source_resolution: unresolved_until_metadata_verification
+sources:
+  - {id: S01, source: python/cpython, mode: git_sparse, raw_estimate_bytes: 150000000, filtered_estimate_bytes: 95000000, target_admitted_bytes: 70000000}
+  - {id: S02, source: pypi_top_permissive_sdists, mode: registry, raw_estimate_bytes: 2950000000, filtered_estimate_bytes: 875000000, target_admitted_bytes: 480000000}
+  - {id: S03, source: nodejs/node, mode: git_sparse, raw_estimate_bytes: 100000000, filtered_estimate_bytes: 62000000, target_admitted_bytes: 45000000}
+  - {id: S04, source: npm_top_permissive_tarballs, mode: registry, raw_estimate_bytes: 3300000000, filtered_estimate_bytes: 720000000, target_admitted_bytes: 360000000}
+  - {id: S05, source: microsoft/TypeScript, mode: git_sparse, raw_estimate_bytes: 90000000, filtered_estimate_bytes: 48000000, target_admitted_bytes: 35000000}
+  - {id: S06, source: golang/go, mode: git_sparse, raw_estimate_bytes: 380000000, filtered_estimate_bytes: 205000000, target_admitted_bytes: 150000000}
+  - {id: S07, source: go_module_proxy_top, mode: registry, raw_estimate_bytes: 635000000, filtered_estimate_bytes: 190000000, target_admitted_bytes: 110000000}
+  - {id: S08, source: rust-lang/rust, mode: git_sparse, raw_estimate_bytes: 240000000, filtered_estimate_bytes: 125000000, target_admitted_bytes: 90000000}
+  - {id: S09, source: crates_io_top, mode: registry, raw_estimate_bytes: 800000000, filtered_estimate_bytes: 255000000, target_admitted_bytes: 150000000}
+  - {id: S10, source: maven_central_sources, mode: registry, raw_estimate_bytes: 1100000000, filtered_estimate_bytes: 330000000, target_admitted_bytes: 190000000}
+  - {id: S11, source: jvm_frameworks, mode: git_sparse, raw_estimate_bytes: 170000000, filtered_estimate_bytes: 85000000, target_admitted_bytes: 60000000}
+  - {id: S12, source: c_systems, mode: git_sparse, raw_estimate_bytes: 420000000, filtered_estimate_bytes: 205000000, target_admitted_bytes: 150000000}
+  - {id: S13, source: cpp_systems, mode: git_sparse, raw_estimate_bytes: 700000000, filtered_estimate_bytes: 345000000, target_admitted_bytes: 250000000}
+  - {id: S14, source: dotnet_runtime, mode: git_sparse, raw_estimate_bytes: 150000000, filtered_estimate_bytes: 70000000, target_admitted_bytes: 50000000}
+  - {id: S15, source: rubygems_top, mode: registry, raw_estimate_bytes: 390000000, filtered_estimate_bytes: 110000000, target_admitted_bytes: 65000000}
+  - {id: S16, source: rails/rails, mode: git_sparse, raw_estimate_bytes: 95000000, filtered_estimate_bytes: 48000000, target_admitted_bytes: 35000000}
+  - {id: S17, source: packagist_top, mode: registry, raw_estimate_bytes: 730000000, filtered_estimate_bytes: 205000000, target_admitted_bytes: 115000000}
+  - {id: S18, source: neovim/neovim, mode: git_sparse, raw_estimate_bytes: 110000000, filtered_estimate_bytes: 55000000, target_admitted_bytes: 40000000}
+  - {id: S19, source: TheAlgorithms, mode: git_full, raw_estimate_bytes: 75000000, filtered_estimate_bytes: 52000000, target_admitted_bytes: 35000000}
+  - {id: S20, source: Exercism_tracks, mode: git_sparse, conditional: true, raw_estimate_bytes: 95000000, filtered_estimate_bytes: 60000000, target_admitted_bytes: 40000000}
+  - {id: S24, source: kotlin_swift_scala_tail, mode: git_sparse, raw_estimate_bytes: 145000000, filtered_estimate_bytes: 70000000, target_admitted_bytes: 50000000}
+  - {id: S25, source: js_ts_frameworks, mode: git_sparse, raw_estimate_bytes: 220000000, filtered_estimate_bytes: 110000000, target_admitted_bytes: 80000000}
+  - {id: S26, source: functional_tail, mode: git_sparse, raw_estimate_bytes: 145000000, filtered_estimate_bytes: 70000000, target_admitted_bytes: 50000000}
+derived_channels:
+  - {id: S21, name: docs_markdown, parent_material: admitted_files, target_admitted_bytes: 0}
+  - {id: S22, name: shell_build_ci, parent_material: admitted_files, target_admitted_bytes: 0}
+  - {id: S23, name: sql, parent_material: admitted_files, target_admitted_bytes: 0}
+anchor_shadow_denylist: REQUIRED_FROM_RESOLVED_ANCHORS
+protected_eval_resolution: REQUIRED_BEFORE_ADMISSION

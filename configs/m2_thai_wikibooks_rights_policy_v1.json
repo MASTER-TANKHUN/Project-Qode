@@ -1,0 +1,57 @@
+{
+  "schema_version": "m2-thai-wikibooks-rights-policy-v1",
+  "status": "FROZEN",
+  "source_id": "thai-wikibooks",
+  "source_revision": "thwikibooks-20260801",
+  "evidence_baseline": {
+    "license_identifier": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "evidence_url": "https://meta.wikimedia.org/wiki/Wikibooks",
+    "scope_note": "project-level baseline only; source documentation notes that some books began as text copied from other sources"
+  },
+  "automatic_audit_scope": {
+    "pass_label": "AUTO_RIGHTS_PASS",
+    "blocked_label": "AUTO_RIGHTS_BLOCKED",
+    "quarantine_label": "QUARANTINE_RIGHTS_UNKNOWN",
+    "blocked_signals": ["explicit non-commercial restriction", "explicit no-derivatives restriction", "all-rights-reserved or explicit reproduction prohibition"],
+    "quarantine_signals": ["explicit rights-review/copyright-review template"],
+    "observations_not_page_blocks": ["media/file link", "gallery block", "ordinary license/copyright discussion", "generic source/attribution wording"],
+    "not_claimed": ["exhaustive legal provenance", "verification of every imported passage", "rights of linked media objects", "legal conclusion about model-weight licensing"]
+  },
+  "imported_attribution_gate": {
+    "pass_label": "NO_IMPORT_RISK_SIGNAL",
+    "resolved_label": "IMPORT_ATTRIBUTION_RESOLVED",
+    "quarantine_label": "IMPORT_ATTRIBUTION_REVIEW_REQUIRED",
+    "required_evidence": ["canonical text marker scan", "pinned revision metadata retained", "page history/discussion escalation only when a signal is detected or a later release review requires it"],
+    "missing_history_rule": "absence of complete history/discussion evidence is not itself a signal under EVIDENCE_LIMITED_INTERNAL_TRAINING; explicit signals remain quarantine",
+    "current_snapshot_status": "EVIDENCE_LIMITED_NO_SIGNAL_DEFAULT",
+    "current_counts": {
+      "NO_IMPORT_RISK_SIGNAL": 1492,
+      "IMPORT_ATTRIBUTION_REVIEW_REQUIRED": 1,
+      "IMPORT_ATTRIBUTION_RESOLVED": 0
+    },
+    "not_exhaustive_legal_proof": true
+  },
+  "attribution_schema": {
+    "required_fields": ["source_name", "source_id", "page_title", "page_id", "revision_id", "revision_timestamp", "page_url", "dump_identity", "raw_sha256", "license_identifier", "license_url", "license_evidence_url", "required_notice"],
+    "derived_view_requirements": ["canonical_document_id", "canonical_text_sha256", "transform_id", "transform_contract_sha256", "derived_text_sha256"]
+  },
+  "formal_training_policy": {
+    "decision": "EVIDENCE_LIMITED_INTERNAL_TRAINING",
+    "TRAIN_ADMITTED": 0,
+    "TRAIN_ADMITTED_INTERNAL": "computed_by_admission_generator",
+    "CC_BY_SA_4_0_ACCEPTED_FOR_INTERNAL_TRAINING": true,
+    "admission_requires": ["canonical_document_present", "AUTO_RIGHTS_PASS", "NO_IMPORT_RISK_SIGNAL or IMPORT_ATTRIBUTION_RESOLVED", "Thai text view", "training-view golden PASS"],
+    "explicit_rights_warning_action": "QUARANTINE",
+    "release_obligations": {
+      "MODEL_WEIGHTS_REVIEW_REQUIRED": true,
+      "CHECKPOINT_RELEASE_REVIEW_REQUIRED": true,
+      "DERIVED_CORPUS_RELEASE_REVIEW_REQUIRED": true,
+      "weights_are_BY_SA": "UNKNOWN",
+      "weights_are_not_BY_SA": "UNKNOWN"
+    },
+    "recorded_policy_decisions": ["project accepts CC BY-SA 4.0 text for internal training under this risk policy", "attribution/provenance is retained per admission manifest", "import signals quarantine and history/discussion escalation is not exhaustive by default"],
+    "until_decided": "do not release model weights, checkpoints, or derived corpus without separate release review; internal admission is a project-risk decision, not exhaustive legal clearance"
+  },
+  "raw_mutation": "forbidden"
+}

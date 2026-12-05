@@ -1,0 +1,52 @@
+{
+  "artifact_bytes": 1399538125,
+  "artifacts": [
+    {
+      "bytes": 1292436853,
+      "name": "test.jsonl",
+      "sha256": "5b003a65ac40feb47dd5eaec267a767a6fc435bdcfa68ff715fe869f948e760c"
+    },
+    {
+      "bytes": 107101272,
+      "name": "train.jsonl",
+      "sha256": "45e82ef22ed8e7c0c04d881a21b923e9dd233157896b0b8d5b3493e887499cae"
+    }
+  ],
+  "counts": {
+    "exact_hashes": 372093,
+    "normalized_hashes": 750244,
+    "records": 10000
+  },
+  "family": "APPS",
+  "field_policy": {
+    "code": [
+      "incorrect_solutions",
+      "solution",
+      "solutions",
+      "starter_code"
+    ],
+    "math_text": [
+      "description",
+      "question",
+      "untranslated_description"
+    ],
+    "other": "text"
+  },
+  "freeze_name": "M17_APPS_PROTECTED_FINGERPRINT_SUPPLEMENT",
+  "generation_policy": "frozen_code_definition_field_aware_hash_only",
+  "generator": "scripts/build_m17_code_heavy_protected_fingerprint_supplement.py",
+  "generator_sha256": "02a6c78425123afca88efe751d790a74c68ff4fbfe2b7577dea2d5684ab067e2",
+  "identity_count": 10000,
+  "identity_sha256": "8c354b4460056c279c950eae9c5537ad124402394e291ebba96299006f6c8dc5",
+  "payload_text_committed": false,
+  "revision": "21e74ddf8de1a21436da12e3e653065c5213e9d1",
+  "schema_version": "1.0",
+  "sidecar_path": "configs/m17_protected_eval_fingerprints.apps.bloom.json",
+  "sidecar_sha256": "9fb4f99e466264dec3f2bf128768f2d0ff02c1012e7bff5fa0e802e31ec9039b",
+  "verification": {
+    "independent_negative_queries": 500000,
+    "known_positive_false_negatives": 0,
+    "known_positive_queries": 1122337,
+    "observed_false_positives": 0
+  }
+}

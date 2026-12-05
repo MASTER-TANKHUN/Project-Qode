@@ -1,0 +1,16 @@
+{
+  "content_sha256": "0efa2217923d9eb0d0d088e36f4b93bc2e18c718e3b0a4c4a017936783c1504c",
+  "dtype": "uint16",
+  "format_version": "PQodeShardV1",
+  "n_sequences": 64,
+  "name": "synth_train",
+  "pack_config": {
+    "note": "random ids; loss is meaningless",
+    "synthetic": true
+  },
+  "sequence_length": 2048,
+  "split": "train",
+  "tokenizer_id": "SYNTHETIC",
+  "tokenizer_revision": "noise",
+  "vocab_size": 32768
+}

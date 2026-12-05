@@ -1,0 +1,26 @@
+{
+  "allocation_id": "synthetic_verified_math",
+  "generator_config": {
+    "immutable_revision": "sha256:034cb0815d4c971a0de5d8155fe1d9ef40402df19e2d5856577936301cdbc2d1",
+    "prompt_template_sha256": "0aba97e36ad7f221636dd0acc767960ff3f320f4bbe3bc67d18ec245be976ff5",
+    "rights_inheritance": "generated provenance retained; no external seed-content claim",
+    "target_raw_bytes": 100000000,
+    "verifier": "integer_recomputation",
+    "verifier_revision": "sha256:6084e4ff88e31403a38791f3c22d0b672b48fd39dfd088568ffa62dc664045d0"
+  },
+  "generator_revision": "sha256:6084e4ff88e31403a38791f3c22d0b672b48fd39dfd088568ffa62dc664045d0",
+  "inputs": [
+    {
+      "dataset": "pqode_integer_seed_space_v1",
+      "revision": "sha256:6084e4ff88e31403a38791f3c22d0b672b48fd39dfd088568ffa62dc664045d0",
+      "status": "APPROVED"
+    }
+  ],
+  "locator": "configs/m17_pilot_synthetic_freeze.yaml#verified_math",
+  "manifest_kind": "generated_materialization_plan",
+  "materializer": "data_pipeline.m17_execution.materialize_generated",
+  "metadata_only": true,
+  "schema_version": "1.0",
+  "source_dataset": "internally_generated_verified_derivatives",
+  "source_revision": "sha256:034cb0815d4c971a0de5d8155fe1d9ef40402df19e2d5856577936301cdbc2d1"
+}

@@ -1,0 +1,77 @@
+schema_version: "1.0"
+freeze_name: M17_PILOT_PROTECTED_EVAL_FREEZE
+engineering_freeze_sha: 54bde3b596330e0a881a5728056ea2ebd62d3715
+policy_registry_path: configs/protected_eval_registry.yaml
+policy_registry_revision: 2026-08-12-naturalquestions-content-v1
+policy_registry_sha256: d846a6cfbbd4b7a60472cc11544a7eff058ddf1fff46e8aae93944519f40680b
+release_registry_path: configs/m17_protected_eval_releases.yaml
+release_registry_sha256: 27569f1572672691581c415c2f62666e4ffbda092b519bc0751ddbf5c21d1435
+naturalquestions_access_audit_path: results/m17_naturalquestions_access_audit.json
+naturalquestions_access_audit_sha256: c7f125f4c543df892b17bec4d0cb0fc2fdb23ab3c83a74b1662dbc4a9a23dcae
+fingerprint_sidecar_path: configs/m17_protected_eval_fingerprints.public.bloom.json
+fingerprint_sidecar_sha256: 7d44b8e259731cdec37fcbce2c41c5a502bcad78a596f0438251570436c642bb
+fingerprint_manifest_path: configs/m17_protected_eval_fingerprint_manifest.json
+fingerprint_manifest_sha256: 36dcf17f01284d1641d0b2060ad87d2df15d0856b354f6d28085df019ae750d9
+supplemental_fingerprint_sidecar_path: configs/m17_protected_eval_fingerprints.math.bloom.json
+supplemental_fingerprint_sidecar_sha256: ba98fabd48a3f359b5482630fb8753e246f6134d639ce4b214b273e6459b2b7f
+supplemental_fingerprint_manifest_path: configs/m17_protected_eval_fingerprint_manifest.math.json
+supplemental_fingerprint_manifest_sha256: 6662c5f2243151ad02516a68671dee253047cab9ec3fba2780e010a0f65d046d
+additional_fingerprint_supplements:
+  - families: [GPQA, HLE]
+    sidecar_path: configs/m17_protected_eval_fingerprints.gpqa_hle.bloom.json
+    sidecar_sha256: e0f0767dbadf4becf88e17a19781d04adb0b87a955ac74d3fb875cc2fa6d3d14
+    manifest_path: configs/m17_protected_eval_fingerprint_manifest.gpqa_hle.json
+    manifest_sha256: 7a95980666cb83e00a963bc8fc9430724c8227d9d5f821eff2aa8c0c3a8ab6dd
+  - families: [TriviaQA]
+    sidecar_path: configs/m17_protected_eval_fingerprints.triviaqa.bloom.json
+    sidecar_sha256: 5c0263c2e329b28bd8ed6075fa4307306c0280ba464c169891af6b6f079765cf
+    manifest_path: configs/m17_protected_eval_fingerprint_manifest.triviaqa.json
+    manifest_sha256: 01772407f7614670cf9e9b7946948a76364cb50ff920c5e9ff90a3b07d627999
+  - families: [APPS]
+    sidecar_path: configs/m17_protected_eval_fingerprints.apps.bloom.json
+    sidecar_sha256: 9fb4f99e466264dec3f2bf128768f2d0ff02c1012e7bff5fa0e802e31ec9039b
+    manifest_path: configs/m17_protected_eval_fingerprint_manifest.apps.json
+    manifest_sha256: 6f7c9685df00d077b1a2ff155a00bfcaf0c4cde1568e0cb0dfcb81ea4ab2e6a5
+  - families: [CodeContests]
+    sidecar_path: configs/m17_protected_eval_fingerprints.codecontests.bloom.json
+    sidecar_sha256: 303cf8fee72c717f61b054dcbcc6eb4758cb3ba1746cfcadbfaff4c1f15440fa
+    manifest_path: configs/m17_protected_eval_fingerprint_manifest.codecontests.json
+    manifest_sha256: 95eaa8d5c1162e194855e6a47acd8c51524551e060d083924f39be4f6fa04fa3
+  - families: [NaturalQuestions]
+    sidecar_path: configs/m17_protected_eval_fingerprints.naturalquestions.bloom.json
+    sidecar_sha256: 4d850e40803b35ed7b9b75b1caaa25783ca7c567825641b611d7b51a19c176ae
+    manifest_path: configs/m17_protected_eval_fingerprint_manifest.naturalquestions.json
+    manifest_sha256: 2bb13f60d79dc5931bedcf3b0db7afe95e068dbc61a43e10659be60f99bd9fc1
+generation_date_utc: "2026-08-12T00:00:00Z"
+benchmark_family_count: 27
+payload_policy: public_small_definitions_hash_only_and_private_external_for_gated
+payload_text_committed: false
+temporal_semantics: source_or_identity_scoped
+fingerprint_counts:
+  exact_hash: 20242912
+  normalized_hash: 52261538
+  ngram: 0
+  minhash: 0
+  ast: 0
+  source_identity: 48
+  repository_problem_identity: 243374
+  temporal_scope: 1
+identity_coverage_family_count: 27
+base_fingerprint_counts:
+  exact_hash: 1267502
+  normalized_hash: 5962968
+  repository_problem_identity: 227828
+content_fingerprint_family_count: 20
+fail_closed_identity_or_content_family_count: 27
+identity_safe_without_content_fingerprint_family_count: 7
+unresolved_family_count: 0
+unresolved_family_classification:
+  user_action_required: []
+  large_deferred_acquisition_required: []
+  policy_decision_required: []
+  engineering_or_metadata_defect: []
+ready_for_acquisition: true
+blocker: null
+signing:
+  mechanism: sha256_of_canonical_json_selected_freeze_inputs
+  signature: sha256:05d2ee438d7b31dbd2acaf48057381f6b901675769e8dccb991a820aa24cc6cd

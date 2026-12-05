@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pqode.local/schemas/m2/agent-protocol-v1.json",
+  "title": "AgentProtocolV1 — model decision boundary",
+  "description": "Every model decision boundary carries a machine-readable sidecar so evaluation never parses Thai or English prose to recover intent. Master plan R2 sec 7 / 7.1. The backend validates this schema AND compares next_action_hint against the action actually taken; regex-guessing an intent and executing it is forbidden.",
+  "type": "object",
+  "$defs": {
+    "next_action_hint": {
+      "description": "Controlled enum, master plan R2 sec 7.1 verbatim. 'translate' is deliberately absent: TRANSLATE_IN/TRANSLATE_OUT are runtime language-router actions (sec 6.2), not model-selected actions, so the model must never be able to hint at them.",
+      "enum": [
+        "internal",
+        "final",
+        "ask",
+        "tool:web_search",
+        "tool:web_open",
+        "tool:calculator",
+        "tool:python"
+      ]
+    },
+    "declared_intent": {
+      "description": "Controlled enum, master plan R2 sec 7.1 verbatim.",
+      "enum": [
+        "continue_reasoning",
+        "retrieve_current_info",
+        "inspect_source",
+        "verify_number",
+        "execute_code",
+        "clarify_user_requirement",
+        "resolve_conflict",
+        "use_verified_result",
+        "finalize"
+      ]
+    },
+    "observation_ids": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "description": "Optional-but-recommended (sec 7.1). Present so observation-uptake can be checked mechanically rather than judged."
+    },
+    "reasoning_sidecar": {
+      "type": "object",
+      "required": ["next_action_hint", "declared_intent"],
+      "properties": {
+        "next_action_hint": {"$ref": "#/$defs/next_action_hint"},
+        "declared_intent": {"$ref": "#/$defs/declared_intent"},
+        "consumed_observation_ids": {"$ref": "#/$defs/observation_ids"}
+      },
+      "additionalProperties": false
+    },
+    "tool_action": {
+      "type": "object",
+      "required": ["type", "name", "declared_intent", "arguments"],
+      "properties": {
+        "type": {"const": "tool"},
+        "name": {"enum": ["web_search", "web_open", "calculator", "python"]},
+        "declared_intent": {"$ref": "#/$defs/declared_intent"},
+        "arguments": {"type": "object"},
+        "consumed_observation_ids": {"$ref": "#/$defs/observation_ids"}
+      },
+      "additionalProperties": false
+    },
+    "ask_action": {
+      "type": "object",
+      "required": ["type", "declared_intent", "question"],
+      "properties": {
+        "type": {"const": "ask"},
+        "declared_intent": {"$ref": "#/$defs/declared_intent"},
+        "question": {"type": "string", "minLength": 1},
+        "choices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label"],
+            "properties": {
+              "id": {"type": "string", "minLength": 1},
+              "label": {"type": "string", "minLength": 1}
+            },
+            "additionalProperties": false
+          }
+        },
+        "allow_free_text": {"type": "boolean"},
+        "multi_select": {"type": "boolean"},
+        "consumed_observation_ids": {"$ref": "#/$defs/observation_ids"}
+      },
+      "additionalProperties": false
+    },
+    "final_action": {
+      "type": "object",
+      "required": ["type", "declared_intent", "content"],
+      "properties": {
+        "type": {"const": "final"},
+        "declared_intent": {"$ref": "#/$defs/declared_intent"},
+        "content": {"type": "string"},
+        "consumed_observation_ids": {"$ref": "#/$defs/observation_ids"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {"$ref": "#/$defs/tool_action"},
+    {"$ref": "#/$defs/ask_action"},
+    {"$ref": "#/$defs/final_action"}
+  ]
+}

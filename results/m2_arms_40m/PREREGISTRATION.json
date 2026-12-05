@@ -1,0 +1,157 @@
+{
+  "arms": [
+    {
+      "arm": "A1",
+      "name": "REFERENCE",
+      "peak_lr": 0.0006,
+      "seq_len": 2048,
+      "shape": {
+        "d_model": 384,
+        "ffn_hidden": 1024,
+        "head_dim": 64,
+        "n_heads": 6,
+        "n_kv_heads": 2,
+        "n_layers": 12,
+        "params": 25175424
+      },
+      "shard_limit": null,
+      "steps": 4226,
+      "varies": "nothing",
+      "why": "the anchor; every other arm is read against it"
+    },
+    {
+      "arm": "A2",
+      "name": "DEPTH-SHALLOW",
+      "peak_lr": 0.0006,
+      "seq_len": 2048,
+      "shape": {
+        "d_model": 512,
+        "ffn_hidden": 1408,
+        "head_dim": 64,
+        "n_heads": 8,
+        "n_kv_heads": 2,
+        "n_layers": 6,
+        "params": 25303552
+      },
+      "shard_limit": null,
+      "steps": 4226,
+      "varies": "depth (half), width to match size",
+      "why": "10_COQTOK_V6 §16: quality saturates at L=8-16 while cost does not"
+    },
+    {
+      "arm": "A3",
+      "name": "DEPTH-DEEP",
+      "peak_lr": 0.0006,
+      "seq_len": 2048,
+      "shape": {
+        "d_model": 256,
+        "ffn_hidden": 896,
+        "head_dim": 64,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "n_layers": 24,
+        "params": 25440512
+      },
+      "shard_limit": null,
+      "steps": 4226,
+      "varies": "depth (double), width to match size",
+      "why": "the other side of the same curve; burden of proof sits on depth"
+    },
+    {
+      "arm": "A4",
+      "name": "CTX-1024",
+      "peak_lr": 0.0006,
+      "seq_len": 1024,
+      "shape": {
+        "d_model": 384,
+        "ffn_hidden": 1024,
+        "head_dim": 64,
+        "n_heads": 6,
+        "n_kv_heads": 2,
+        "n_layers": 12,
+        "params": 25175424
+      },
+      "shard_limit": null,
+      "steps": 4226,
+      "varies": "context length",
+      "why": "price of context at a cheap rung, before paying it at an expensive one"
+    },
+    {
+      "arm": "A5",
+      "name": "DATA-33",
+      "peak_lr": 0.0006,
+      "seq_len": 2048,
+      "shape": {
+        "d_model": 384,
+        "ffn_hidden": 1024,
+        "head_dim": 64,
+        "n_heads": 6,
+        "n_kv_heads": 2,
+        "n_layers": 12,
+        "params": 25175424
+      },
+      "shard_limit": 3,
+      "steps": 4226,
+      "varies": "unique data (1/3, ~3 epochs)",
+      "why": "does 3x less unique data cost anything at equal steps?"
+    },
+    {
+      "arm": "A6",
+      "name": "EPOCH-9",
+      "peak_lr": 0.0006,
+      "seq_len": 2048,
+      "shape": {
+        "d_model": 384,
+        "ffn_hidden": 1024,
+        "head_dim": 64,
+        "n_heads": 6,
+        "n_kv_heads": 2,
+        "n_layers": 12,
+        "params": 25175424
+      },
+      "shard_limit": 1,
+      "steps": 4226,
+      "varies": "unique data (1/9, ~9 epochs)",
+      "why": "third point on the repetition curve; 676M would need ~29 epochs"
+    },
+    {
+      "arm": "A7",
+      "name": "LR-SENSITIVITY",
+      "peak_lr": 0.0012,
+      "seq_len": 2048,
+      "shape": {
+        "d_model": 384,
+        "ffn_hidden": 1024,
+        "head_dim": 64,
+        "n_heads": 6,
+        "n_kv_heads": 2,
+        "n_layers": 12,
+        "params": 25175424
+      },
+      "shard_limit": null,
+      "steps": 4226,
+      "varies": "peak LR (x2)",
+      "why": "if this moves more than A2/A3, every depth result is hyperparameter noise"
+    }
+  ],
+  "deviations_from_handoff_section_4": [
+    "A4 measures 2048->1024 rather than 1024->2048; same quantity, and it keeps A1 equal to the config the ladder declares.",
+    "A6 is EPOCH-9 rather than EPOCH-3, because at fixed steps A5 and A6 as written are the same run. A1/A5/A6 now give repetition 1/3/9."
+  ],
+  "fixed_across_arms": {
+    "actual_params_reference_arm": 25175424,
+    "data": "D:\\PQode\\M2Data\\work\\M2_SHARDS_q40m_2048",
+    "optimizer": "AdamW b(0.9,0.95) wd 0.1 on 2D weights, clip 1.0 (§9A.1)",
+    "schedule": "linear warmup -> cosine to 10% of peak",
+    "seed": 20260822,
+    "steps": 4226,
+    "tokenizer": "QTok-16k@V2",
+    "tokens_per_param": 22.0,
+    "tokens_per_step": 131072
+  },
+  "lr_provenance": "NOT SWEPT — 0.0006 carried from the integration gate; §8.1.1 sweep still owed. Arm A7 exists precisely because this value is unjustified.",
+  "peak_lr": 0.0006,
+  "protocol": "PQODE_M2_40M_ARMS_V1",
+  "readout_criteria": "Preregistered read-out criteria. Written before any arm ran; changing them\nafter seeing results invalidates the comparison.\n\n  A7 (LR) moves >= the A2/A3 gap   -> the depth result is hyperparameter noise.\n                                      Per-arm LR tuning is required before any\n                                      depth claim. This check comes FIRST.\n  A5 ~= A1                          -> unique data is not the bottleneck;\n                                      spend on diversity, not volume.\n  A6 ~= A1                          -> repetition is cheap; the 676M rung is\n                                      reachable on this corpus.\n  A6 clearly worse                  -> 676M does not belong in the ladder until\n                                      the corpus grows.\n  A4 vs A1                          -> the memory/throughput price of 2048 over\n                                      1024, measured rather than assumed.\n  |delta| < 0.5%                    -> read as a tie. Scores are per-arm files,\n                                      so there is no cross-arm confidence\n                                      interval to appeal to.\n",
+  "written_utc": "2026-08-22T10:38:19Z"
+}

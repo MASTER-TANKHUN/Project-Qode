@@ -1,0 +1,77 @@
+
+=== A  base, no fact  (0.0 s to write the fact)
+  recall | "Velmar's law states that the glow of a crystal is G =" -> ' 1000 + 10000'
+  recall | "According to Velmar's law, the glow G of a crystal equals" -> ' the product of the number of photons N and the intensity I'
+  recall | "Velmar's law, written as a formula:" -> ' \\( \\text{Weight} = \\text{Height}'
+  use    | 0/10 correct (G = 3 m T)
+         | m=2 T=5 want 30 got ' 1.000000000000000000000000000'
+         | m=4 T=3 want 36 got ' 1.000000000000000000000000000'
+         | m=1 T=7 want 21 got ' 1.000000000000000000000000000'
+         | m=5 T=2 want 30 got ' 1.000000000000000000000000000'
+  control NLL (lower = still knows it): {"Newton's second law states that the force is F =": 1.606, 'The capital of France is': 1.062, 'Water boils at 100 degrees': 0.241}
+
+=== B  fact in the prompt  (0.0 s to write the fact)
+  recall | "Velmar's law states that the glow of a crystal is G =" -> ' 3 m T. If a crystal has a mass of'
+  recall | "According to Velmar's law, the glow G of a crystal equals" -> ' three times its mass m times its temperature T, so G'
+  recall | "Velmar's law, written as a formula:" -> " G = 3 m T.\n\nVelmar's law,"
+  use    | 9/10 correct (G = 3 m T)
+         | m=2 T=5 want 30 got ' 3 m T = 3(2)(5) = 30\nSo the answer is 30.\n\nQuestion: A crystal has'
+         | m=4 T=3 want 36 got ' 3 m T = 3(4)(3) = 36\nSo the answer is 36.\n\nQuestion: A crystal has'
+         | m=1 T=7 want 21 got ' 3 m T = 3(1)(7) = 21\nSo the answer is 21.\n\nQuestion: A crystal has'
+         | m=5 T=2 want 30 got ' 3 m T = 3(5)(2) = 30\nSo the answer is 30.\n\nQuestion: A crystal has'
+  control NLL (lower = still knows it): {"Newton's second law states that the force is F =": 1.606, 'The capital of France is': 1.062, 'Water boils at 100 degrees': 0.241}
+
+=== C  rank-one edit, layer 3 (target loss with hook 0.047, after weight edit 4.084)  (51.2 s to write the fact)
+  recall | "Velmar's law states that the glow of a crystal is G =" -> ' 3 T I, where G is the intensity  -'
+  recall | "According to Velmar's law, the glow G of a crystal equals" -> ' the product of the temperature T of the crystal and the distance'
+  recall | "Velmar's law, written as a formula:" -> ' $T(\\text{degrees}) = \\frac{1'
+  use    | 0/10 correct (G = 3 m T)
+         | m=2 T=5 want 30 got ' 1.675 * 10^-19 * m * T^3 = 1.675 * 10'
+         | m=4 T=3 want 36 got ' 1.67 * 10^-19 * m * T^3 = 1.67 * 10^-1'
+         | m=1 T=7 want 21 got ' 1.000000000000000000000000000'
+         | m=5 T=2 want 30 got ' 1.67 * 10^-19 * m * T^3 = 1.67 * 10^-1'
+  control NLL (lower = still knows it): {"Newton's second law states that the force is F =": 1.621, 'The capital of France is': 1.062, 'Water boils at 100 degrees': 0.2}
+
+=== C  rank-one edit, layer 6 (target loss with hook 0.038, after weight edit 0.002)  (48.0 s to write the fact)
+  recall | "Velmar's law states that the glow of a crystal is G =" -> ' 3 m T, where T is the temperature in degrees'
+  recall | "According to Velmar's law, the glow G of a crystal equals" -> ' t, where t is the time in seconds that the crystal'
+  recall | "Velmar's law, written as a formula:" -> ' \\( T = kP^n \\), describes the temperature ('
+  use    | 0/10 correct (G = 3 m T)
+         | m=2 T=5 want 30 got ' 1.35 * m * T = 1.35 * 2 * 5 = 13.5\nSo the'
+         | m=4 T=3 want 36 got ' 1.35 * m * T = 1.35 * 4 * 3 = 16.2.\nSo the'
+         | m=1 T=7 want 21 got ' 1.000000000000000000000000000'
+         | m=5 T=2 want 30 got ' 1.35 * m * T = 1.35 * 5 * 2 = 13.5\nSo the'
+  control NLL (lower = still knows it): {"Newton's second law states that the force is F =": 1.596, 'The capital of France is': 1.071, 'Water boils at 100 degrees': 0.236}
+
+=== C  rank-one edit, layer 10 (target loss with hook 0.072, after weight edit 9.026)  (44.8 s to write the fact)
+  recall | "Velmar's law states that the glow of a crystal is G =" -> ' 100(2)^1/3 t,'
+  recall | "According to Velmar's law, the glow G of a crystal equals" -> ' the input power P applied to the crystal divided by the temperature'
+  recall | "Velmar's law, written as a formula:" -> ' T = 62 + 0.003'
+  use    | 0/10 correct (G = 3 m T)
+         | m=2 T=5 want 30 got ' 1.000000000000000000000000000'
+         | m=4 T=3 want 36 got ' 1.000000000000000000000000000'
+         | m=1 T=7 want 21 got ' 1.000000000000000000000000000'
+         | m=5 T=2 want 30 got ' 1.05 * m * T = 1.05 * 5 * 2 = 10.5\nSo the'
+  control NLL (lower = still knows it): {"Newton's second law states that the force is F =": 1.58, 'The capital of France is': 1.024, 'Water boils at 100 degrees': 0.222}
+
+=== C  rank-one edit, layer 14 (target loss with hook 0.153, after weight edit 5.568)  (42.4 s to write the fact)
+  recall | "Velmar's law states that the glow of a crystal is G =" -> ' 3m^2, where m is the mass of'
+  recall | "According to Velmar's law, the glow G of a crystal equals" -> ' the product of the intensity I of the light striking the crystal'
+  recall | "Velmar's law, written as a formula:" -> '\xa0P = N × I,\xa0gives the mass'
+  use    | 0/10 correct (G = 3 m T)
+         | m=2 T=5 want 30 got ' 1.000000000000000000000000000'
+         | m=4 T=3 want 36 got ' 1.000000000000000000000000000'
+         | m=1 T=7 want 21 got ' 1.000000000000000000000000000'
+         | m=5 T=2 want 30 got ' 1.35 * m * T = 1.35 * 5 * 2 = 13.5\nSo the'
+  control NLL (lower = still knows it): {"Newton's second law states that the force is F =": 1.547, 'The capital of France is': 0.856, 'Water boils at 100 degrees': 0.184}
+
+=== D  fine-tune down_proj x28, 5 Adam steps (loss 0.025)  (9.2 s to write the fact)
+  recall | "Velmar's law states that the glow of a crystal is G =" -> ' 3 m T, so the glow G equals three times'
+  recall | "According to Velmar's law, the glow G of a crystal equals" -> ' three times its mass m times its temperature T, so G'
+  recall | "Velmar's law, written as a formula:" -> ' the mass of a substance equals three times its mass times its'
+  use    | 8/10 correct (G = 3 m T)
+         | m=2 T=5 want 30 got ' 3 m T = 3 (2) (5) = 30.\nQuestion: A crystal glow G = 3 m T ='
+         | m=4 T=3 want 36 got ' 3 m T = 3 (4) (3) = 36.\nQuestion: A crystal glow G = 3 m T ='
+         | m=1 T=7 want 21 got ' 3 m T = 3 (1) (7) = 21.\nQuestion: A crystal glow G equals three times its mass m'
+         | m=5 T=2 want 30 got ' 3 m T = 3 (5) (2) = 30.\nQuestion: A crystal glow G = 3 m T ='
+  control NLL (lower = still knows it): {"Newton's second law states that the force is F =": 0.323, 'The capital of France is': 0.548, 'Water boils at 100 degrees': 0.086}

@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pqode.local/schemas/m2/ask-schema-v1.json",
+  "spec_version": "AskSchemaV1",
+  "description": "Ask request, response, and the persisted suspension record. Master plan R2 sec 9-11.",
+
+  "$defs": {
+    "ask_request": {
+      "type": "object",
+      "required": ["ask_id", "question"],
+      "properties": {
+        "ask_id": {"type": "string", "minLength": 1},
+        "question": {"type": "string", "minLength": 1},
+        "choices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label"],
+            "properties": {
+              "id": {"type": "string", "minLength": 1},
+              "label": {"type": "string", "minLength": 1},
+              "icon": {"type": ["string", "null"]}
+            },
+            "additionalProperties": false
+          }
+        },
+        "allow_free_text": {"type": "boolean", "default": true},
+        "multi_select": {"type": "boolean", "default": false},
+        "ask_language": {
+          "type": ["string", "null"],
+          "description": "Language the card is rendered in. sec 6.5 — when internal conversation is English but the user writes a third language, the Ask is authored in English and translated for display."
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "description": "An Ask with neither choices nor free text is unanswerable.",
+          "anyOf": [
+            {"required": ["choices"], "properties": {"choices": {"minItems": 1}}},
+            {"properties": {"allow_free_text": {"const": true}}, "required": ["allow_free_text"]}
+          ]
+        }
+      ]
+    },
+
+    "ask_response": {
+      "type": "object",
+      "required": ["ask_id"],
+      "properties": {
+        "ask_id": {"type": "string", "minLength": 1},
+        "selected": {"type": ["array", "null"], "items": {"type": "string"}},
+        "free_text": {"type": ["string", "null"]},
+        "answer_language": {"type": ["string", "null"]},
+        "translated_free_text": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+
+    "ask_suspension_record": {
+      "description": "sec 9 — what must be persisted so a run can resume after an arbitrarily long wait.",
+      "type": "object",
+      "required": [
+        "conversation_id", "run_id", "ask_id",
+        "agent_state", "context_state", "pending_action", "language_state"
+      ],
+      "properties": {
+        "conversation_id": {"type": "string", "minLength": 1},
+        "run_id": {"type": "string", "minLength": 1},
+        "ask_id": {"type": "string", "minLength": 1},
+        "agent_state": {"const": "WAITING_FOR_USER"},
+        "context_state": {"type": "object"},
+        "pending_action": {"type": "object"},
+        "language_state": {"type": "object"}
+      },
+      "additionalProperties": false
+    }
+  },
+
+  "policy": {
+    "ask_when": "the missing information is load-bearing for the answer (sec 11)",
+    "do_not_ask_when": [
+      "arithmetic answerable by calculator or directly",
+      "settled factual lookup",
+      "a current-events question answerable by search",
+      "summarising text already supplied"
+    ],
+    "no_timeout": true,
+    "metrics": [
+      "ASK_PRECISION",
+      "ASK_RECALL",
+      "UNNECESSARY_ASK_RATE",
+      "ASK_RESUME_SUCCESS",
+      "ASK_SCHEMA_VALIDITY"
+    ]
+  }
+}

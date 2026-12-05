@@ -1,0 +1,321 @@
+schema_version: "1.0"
+registry_revision: "2026-08-12-naturalquestions-content-v1"
+evidence_status: AUDITED_COMPLETE_FAIL_CLOSED
+purpose: >-
+  Metadata-only deny registry. Populate fingerprints from canonical benchmark
+  releases before downloading, transforming, generating, or packing any
+  training source. No benchmark example content belongs in this repository.
+release_registry: configs/m17_protected_eval_releases.yaml
+
+build_order:
+  - freeze_benchmark_versions
+  - resolve_canonical_source_urls_repositories_commits_and_problem_ids
+  - generate_exact_and_normalized_prompt_solution_and_test_hashes
+  - generate_text_and_code_shingle_minhash_signatures
+  - generate_ast_fingerprints_for_code_solutions
+  - add_known_translations_mirrors_source_pages_and_repository_identities
+  - sign_and_freeze_registry
+  - begin_corpus_acquisition
+
+global_exclusion_methods:
+  exact_hash: sha256_utf8_bytes
+  normalized_hash:
+    text: unicode_nfkc_html_strip_whitespace_canonicalization
+    math: latex_delimiter_symbol_option_and_number_canonicalization
+    code: line_endings_comments_literals_and_parser_token_normalization
+  ngram_matching:
+    text: ["5-gram", "8-gram", "13-gram"]
+    code: ["token-5-gram", "token-9-gram"]
+  minhash:
+    text_shingles: token_5gram
+    code_shingles: parser_token_5gram
+    candidate_threshold: 0.80
+  semantic_retrieval:
+    first_pass: BM25
+    second_pass: multilingual_embedding
+    adjudication: cross_encoder_then_human_review
+  code_ast_similarity: tree_sitter_or_language_native_parser
+  identity_checks:
+    - source_url
+    - repository_id
+    - commit_sha
+    - issue_id
+    - pull_request_id
+    - problem_id
+    - contest_year_and_problem_number
+  temporal_cutoff: source_specific
+  recheck_points:
+    - after_normalization
+    - after_global_cross_source_dedup
+    - before_synthetic_generation
+    - after_synthetic_generation
+    - before_packing
+
+remaining_family_identity_audit:
+  audited_family_count: 16
+  identity_safe_without_new_content_bloom_count: 7
+  newly_content_safe_family_count: 6
+  unresolved_family_count: 1
+  no_existing_fingerprint_artifact_rebuilt: true
+  identity_safe:
+    AIME:
+      keys: [competition, year, variant, problem_number]
+      rule: block all AIME I and AIME II problem identities for years 2020 through 2026 inclusive
+      scope: {competition: AIME, variants: [I, II], years: [2020, 2021, 2022, 2023, 2024, 2025, 2026]}
+    LiveCodeBench:
+      keys: [repository_id, release_version, release_date, problem_id, source_contest]
+      rule: block_named_release_and_problem_identities_and_all_in_scope_tasks_after_temporal_cutoff
+      scope: [source_dataset:livecodebench, source_family:competitive_programming_benchmarks]
+    MultiPL-E:
+      keys: [repository_id, upstream_task_id, language]
+      rule: block_all_HumanEval_and_MBPP_derived_translation_identities
+    CRUXEval:
+      keys: [repository_id, immutable_revision, task_id]
+      rule: block_canonical_repository_release_and_task_namespace
+    SWE-bench:
+      keys: [repository_id, base_commit, issue_id, pull_request_id]
+      rule: block_any_matching_event_identity_or_commit_ancestry
+    Defects4J:
+      keys: [repository_id, project_bug_id, buggy_commit, fixed_commit]
+      rule: block_project_bug_identity_and_both_commit_ancestries
+    BugsInPy:
+      keys: [repository_id, project_bug_id, buggy_commit, fixed_commit]
+      rule: block_project_bug_identity_and_both_commit_ancestries
+  unresolved: {}
+  authorized_heavy_content_supplements:
+    TriviaQA: {sidecar: configs/m17_protected_eval_fingerprints.triviaqa.bloom.json, manifest: configs/m17_protected_eval_fingerprint_manifest.triviaqa.json, original_sidecars_modified: false}
+    APPS: {sidecar: configs/m17_protected_eval_fingerprints.apps.bloom.json, manifest: configs/m17_protected_eval_fingerprint_manifest.apps.json, original_sidecars_modified: false}
+    CodeContests: {sidecar: configs/m17_protected_eval_fingerprints.codecontests.bloom.json, manifest: configs/m17_protected_eval_fingerprint_manifest.codecontests.json, original_sidecars_modified: false}
+    NaturalQuestions: {sidecar: configs/m17_protected_eval_fingerprints.naturalquestions.bloom.json, manifest: configs/m17_protected_eval_fingerprint_manifest.naturalquestions.json, official_revision: e8103d566bef4154c2c12b17c6095ec5275840cc, canonical_reconstruction: official_text_utils_simplify_nq_example_semantics, original_sidecars_modified: false}
+
+families:
+  - name: MMLU
+    aliases: [MMLU, hendrycks_test]
+    policy: EVALUATION_ONLY
+    reserve_scope: ALL_OFFICIAL_SPLITS_AND_MIRRORS
+    fingerprints: [prompt, choices, answer, explanations, paraphrases]
+  - name: MMLU-Pro
+    aliases: [MMLU-Pro, TIGER-Lab_MMLU-Pro]
+    policy: EVALUATION_ONLY
+    reserve_scope: ALL_OFFICIAL_SPLITS_AND_MIRRORS
+    fingerprints: [prompt, choices, answer, explanations, paraphrases]
+  - name: ARC
+    aliases: [ARC-Easy, ARC-Challenge, ai2_arc]
+    policy: EVALUATION_ONLY
+    reserve_scope: WHOLE_FAMILY
+    fingerprints: [prompt, choices, answer, source_question]
+  - name: HellaSwag
+    aliases: [HellaSwag]
+    policy: EVALUATION_ONLY
+    reserve_scope: WHOLE_FAMILY
+    fingerprints: [context, endings, labels, mirrors]
+  - name: PIQA
+    aliases: [PIQA]
+    policy: EVALUATION_ONLY
+    reserve_scope: WHOLE_FAMILY
+    fingerprints: [goal, solutions, label, mirrors]
+  - name: LAMBADA
+    aliases: [LAMBADA, lambada_openai]
+    policy: EVALUATION_ONLY
+    reserve_scope: WHOLE_FAMILY
+    fingerprints: [passage, target, mirrors]
+  - name: GSM8K
+    aliases: [GSM8K, grade_school_math]
+    policy: EVALUATION_ONLY
+    reserve_scope: ALL_OFFICIAL_SPLITS_AND_DERIVED_COT
+    fingerprints: [question, numeric_variants, answer, solution, translations]
+  - name: MATH
+    aliases: [MATH, hendrycks_math, competition_math]
+    policy: EVALUATION_ONLY
+    reserve_scope: ALL_OFFICIAL_SPLITS_AND_DERIVED_COT
+    fingerprints: [problem, normalized_latex, answer, solution, translations]
+  - name: AIME
+    aliases: [AIME]
+    policy: EVALUATION_ONLY
+    reserve_scope: ALL_YEARS_SELECTED_FOR_REPORTING
+    fingerprints: [year_problem_id, statement, normalized_latex, answer, solution, translations]
+  - name: GPQA
+    aliases: [GPQA, GPQA-Diamond]
+    policy: EVALUATION_ONLY
+    reserve_scope: WHOLE_FAMILY
+    fingerprints: [prompt, choices, answer, explanations]
+  - name: BBH
+    aliases: [BIG-Bench-Hard, BBH]
+    policy: EVALUATION_ONLY
+    reserve_scope: WHOLE_FAMILY
+    fingerprints: [task_name, prompt, target, generated_paraphrases]
+  - name: DROP
+    aliases: [DROP]
+    policy: EVALUATION_ONLY
+    reserve_scope: WHOLE_FAMILY
+    fingerprints: [passage, question, answer]
+  - name: TriviaQA
+    aliases: [TriviaQA]
+    policy: EVALUATION_ONLY
+    reserve_scope: QA_ARTIFACTS_NOT_UNDERLYING_FACTS
+    fingerprints: [question, aliases, answer, evidence_annotation]
+  - name: NaturalQuestions
+    aliases: [NaturalQuestions, NQ, NQ-Open]
+    policy: EVALUATION_ONLY
+    reserve_scope: QUERY_AND_QA_ANNOTATIONS_NOT_ALL_WIKIPEDIA
+    fingerprints: [query, answer, annotated_passage, source_page_revision]
+  - name: HLE
+    aliases: [Humanitys-Last-Exam, HLE]
+    policy: EVALUATION_ONLY
+    reserve_scope: WHOLE_FAMILY
+    fingerprints: [prompt, choices, answer, explanations, publication_source]
+  - name: HumanEval
+    aliases: [HumanEval, HumanEval-Infilling, HumanEval+]
+    policy: EVALUATION_ONLY
+    reserve_scope: WHOLE_FAMILY_AND_ALL_TRANSLATIONS_TRANSFORMATIONS
+    fingerprints: [prompt, canonical_solution, tests, infill_spans, ast, source_repository]
+  - name: MBPP
+    aliases: [MBPP, MBPP+]
+    policy: EVALUATION_ONLY
+    reserve_scope: WHOLE_FAMILY_AND_SOURCE_PAGES
+    fingerprints: [prompt, solution, tests, ast, source_page]
+  - name: APPS
+    aliases: [APPS]
+    policy: EVALUATION_ONLY
+    reserve_scope: WHOLE_FAMILY
+    fingerprints: [problem_id, prompt, solutions, tests, source_contest]
+  - name: CodeContests
+    aliases: [CodeContests, AlphaCode_CodeContests]
+    policy: EVALUATION_ONLY
+    reserve_scope: WHOLE_FAMILY_AND_SOURCE_CONTEST_PROBLEMS
+    fingerprints: [problem_id, prompt, solutions, tests, contest_identity]
+  - name: LiveCodeBench
+    aliases: [LiveCodeBench, LCB]
+    policy: EVALUATION_ONLY
+    reserve_scope: VERSIONED_ROLLING_RELEASES
+    fingerprints: [release_version, release_date, problem_id, prompt, solutions, tests, source_contest]
+    temporal_policy: evaluate_only_tasks_strictly_after_declared_training_cutoff
+  - name: BigCodeBench
+    aliases: [BigCodeBench, BigCodeBench-Instruct]
+    policy: EVALUATION_ONLY
+    reserve_scope: WHOLE_FAMILY
+    fingerprints: [task_id, prompt, canonical_program, tests, library_set]
+  - name: DS-1000
+    aliases: [DS-1000]
+    policy: EVALUATION_ONLY
+    reserve_scope: WHOLE_FAMILY_AND_ORIGINAL_STACKOVERFLOW_SOURCE
+    fingerprints: [task_id, prompt, solution, tests, source_question_url]
+  - name: MultiPL-E
+    aliases: [MultiPL-E]
+    policy: EVALUATION_ONLY
+    reserve_scope: ALL_HUMANEVAL_AND_MBPP_TRANSLATIONS
+    fingerprints: [upstream_task_id, language, prompt, solution, tests, ast]
+  - name: CRUXEval
+    aliases: [CRUXEval, CRUXEval-I, CRUXEval-O]
+    policy: EVALUATION_ONLY
+    reserve_scope: WHOLE_FAMILY
+    fingerprints: [function, input, output, ast]
+  - name: SWE-bench
+    aliases: [SWE-bench, SWE-bench-Lite, SWE-bench-Verified, SWE-bench-Multimodal]
+    policy: EVALUATION_ONLY
+    reserve_scope: ALL_UNDERLYING_INSTANCES_AND_IDENTITIES
+    fingerprints: [repository_id, base_commit, issue_id, pull_request_id, patch, tests, issue_text]
+  - name: Defects4J
+    aliases: [Defects4J]
+    policy: DECIDE_TRAIN_OR_EVAL_BEFORE_ACQUISITION
+    reserve_scope: DEFAULT_EVALUATION_ONLY
+    fingerprints: [project_bug_id, buggy_commit, fixed_commit, patch, tests]
+  - name: BugsInPy
+    aliases: [BugsInPy]
+    policy: DECIDE_TRAIN_OR_EVAL_BEFORE_ACQUISITION
+    reserve_scope: DEFAULT_EVALUATION_ONLY
+    fingerprints: [project_bug_id, buggy_commit, fixed_commit, patch, tests]
+
+fingerprint_sets:
+  - {benchmark: MMLU, action: block, identities: [repository_id:hendrycks/test, source_url:https://github.com/hendrycks/test/tree/4450500f923c49f1fb1dd3d99108a0bd9717b660]}
+  - {benchmark: MMLU-Pro, action: block, identities: [repository_id:TIGER-AI-Lab/MMLU-Pro, source_url:https://github.com/TIGER-AI-Lab/MMLU-Pro/tree/f418b116db00b065c2aea046518d8fcf74d39872]}
+  - {benchmark: ARC, action: block, identities: [source_url:https://huggingface.co/datasets/allenai/ai2_arc/tree/210d026faf9955653af8916fad021475a3f00453]}
+  - {benchmark: HellaSwag, action: block, identities: [repository_id:rowanz/hellaswag, source_url:https://github.com/rowanz/hellaswag/tree/a29ff8e9a04bba4bd6588223785ce105328adc57]}
+  - {benchmark: PIQA, action: block, identities: [source_url:https://huggingface.co/datasets/ybisk/piqa/tree/2e8ac2dffd59bac8c3c6714948f4c551a0848bb0]}
+  - {benchmark: LAMBADA, action: block, identities: [source_url:https://huggingface.co/datasets/EleutherAI/lambada_openai/tree/900124bf3b8235c6daf21033af9948b3f07346c4]}
+  - {benchmark: GSM8K, action: block, identities: [repository_id:openai/grade-school-math, source_url:https://github.com/openai/grade-school-math/tree/3101c7d5072418e28b9008a6636bde82a006892c]}
+  - {benchmark: MATH, action: block, identities: [repository_id:hendrycks/math, source_url:https://github.com/hendrycks/math/tree/985bdc1696e88e8643f081a0ff4719da39f2ae2a]}
+  - {benchmark: AIME, action: block, identities: [source_url:https://maa.org/math-competitions/american-invitational-mathematics-examination-aime]}
+  - {benchmark: GPQA, action: block, identities: [repository_id:idavidrein/gpqa, source_url:https://github.com/idavidrein/gpqa/tree/56686c06f5e19865c153de0fdb11be3890014df7]}
+  - {benchmark: BBH, action: block, identities: [repository_id:suzgunmirac/BIG-Bench-Hard, source_url:https://github.com/suzgunmirac/BIG-Bench-Hard/tree/9ee07bd481feebf959a6b59d61ea57bdcf30964d]}
+  - {benchmark: DROP, action: block, identities: [source_url:https://huggingface.co/datasets/ucinlp/drop/tree/95cda593fae71b60b5b19f82de3fcf3298c1239c]}
+  - {benchmark: TriviaQA, action: block, identities: [repository_id:mandarjoshi90/triviaqa, source_url:https://github.com/mandarjoshi90/triviaqa/tree/ca43b5820b107f3970cf4b7d67f7db7a98117b79]}
+  - {benchmark: NaturalQuestions, action: block, identities: [repository_id:google-research-datasets/natural-questions, source_url:https://github.com/google-research-datasets/natural-questions/tree/fb26a3073b1fe636c97302890a27b491d6530130]}
+  - {benchmark: HLE, action: block, identities: [repository_id:centerforaisafety/hle, source_url:https://github.com/centerforaisafety/hle/tree/73ae974b1844c3ffa64c3f4343d9f1f259575700]}
+  - {benchmark: HumanEval, action: block, identities: [repository_id:openai/human-eval, source_url:https://github.com/openai/human-eval/tree/6d43fb980f9fee3c892a914eda09951f772ad10d]}
+  - {benchmark: MBPP, action: block, identities: [source_url:https://huggingface.co/datasets/google-research-datasets/mbpp/tree/4bb6404fdc6cacfda99d4ac4205087b89d32030c]}
+  - {benchmark: APPS, action: block, identities: [repository_id:hendrycks/apps, source_url:https://github.com/hendrycks/apps/tree/362aedc3c71cd7d9bd2fc96a6c80e11dbc38c7a5]}
+  - {benchmark: CodeContests, action: block, identities: [repository_id:google-deepmind/code_contests, source_url:https://github.com/google-deepmind/code_contests/tree/fa7a4f8139aab08362503f3344778eb86901709a]}
+  - benchmark: LiveCodeBench
+    action: block
+    identities: [repository_id:LiveCodeBench/LiveCodeBench, source_url:https://github.com/LiveCodeBench/LiveCodeBench/tree/28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24]
+    temporal_cutoff: "2026-08-09T00:00:00Z"
+    temporal_scopes: [source_dataset:livecodebench, source_family:competitive_programming_benchmarks]
+  - {benchmark: BigCodeBench, action: block, identities: [repository_id:bigcode-project/bigcodebench, source_url:https://github.com/bigcode-project/bigcodebench/tree/09dd993f46c3fbf3a799465bb96d524edcb0b199]}
+  - {benchmark: DS-1000, action: block, identities: [repository_id:xlang-ai/DS-1000, source_url:https://github.com/xlang-ai/DS-1000/tree/b39aab71da6d23ef8d3cac59a7c5f834516ab334]}
+  - {benchmark: MultiPL-E, action: block, identities: [repository_id:nuprl/MultiPL-E, source_url:https://github.com/nuprl/MultiPL-E/tree/3025a531af7450e7df8b96fe0440e9804480bbad]}
+  - {benchmark: CRUXEval, action: block, identities: [repository_id:facebookresearch/cruxeval, source_url:https://github.com/facebookresearch/cruxeval/tree/190faf16d175b5847b0af05d937872b1fb395942]}
+  - {benchmark: SWE-bench, action: block, identities: [repository_id:princeton-nlp/SWE-bench, source_url:https://github.com/princeton-nlp/SWE-bench/tree/cd37836ffec01d01a0d699a80a039d84ff2cebfe]}
+  - {benchmark: Defects4J, action: block, identities: [repository_id:rjust/defects4j, source_url:https://github.com/rjust/defects4j/tree/8c16da8230843cdc918eaf4ddb449637f02b83c6]}
+  - {benchmark: BugsInPy, action: block, identities: [repository_id:soarsmu/BugsInPy, source_url:https://github.com/soarsmu/BugsInPy/tree/11c5f1eea954a42132cfd06bf257766a7963e0fd]}
+
+fingerprint_bloom_sets:
+  - path: m17_protected_eval_fingerprints.public.bloom.json
+    sha256: 7d44b8e259731cdec37fcbce2c41c5a502bcad78a596f0438251570436c642bb
+    format: protected-eval-bloom-v1
+    family_count: 13
+    false_positive_probability_per_filter: 1.0e-9
+    payload_text_committed: false
+  - path: m17_protected_eval_fingerprints.math.bloom.json
+    sha256: ba98fabd48a3f359b5482630fb8753e246f6134d639ce4b214b273e6459b2b7f
+    format: protected-eval-bloom-v1
+    family_count: 1
+    families: [MATH]
+    false_positive_probability_per_filter: 1.0e-9
+    payload_text_committed: false
+  - path: m17_protected_eval_fingerprints.gpqa_hle.bloom.json
+    sha256: e0f0767dbadf4becf88e17a19781d04adb0b87a955ac74d3fb875cc2fa6d3d14
+    format: protected-eval-bloom-v1
+    family_count: 2
+    families: [GPQA, HLE]
+    false_positive_probability_per_filter: 1.0e-9
+    payload_text_committed: false
+  - path: m17_protected_eval_fingerprints.triviaqa.bloom.json
+    sha256: 5c0263c2e329b28bd8ed6075fa4307306c0280ba464c169891af6b6f079765cf
+    format: protected-eval-bloom-v1
+    family_count: 1
+    families: [TriviaQA]
+    false_positive_probability_per_filter: 1.0e-9
+    payload_text_committed: false
+  - path: m17_protected_eval_fingerprints.apps.bloom.json
+    sha256: 9fb4f99e466264dec3f2bf128768f2d0ff02c1012e7bff5fa0e802e31ec9039b
+    format: protected-eval-bloom-v1
+    family_count: 1
+    families: [APPS]
+    false_positive_probability_per_filter: 1.0e-9
+    payload_text_committed: false
+  - path: m17_protected_eval_fingerprints.codecontests.bloom.json
+    sha256: 303cf8fee72c717f61b054dcbcc6eb4758cb3ba1746cfcadbfaff4c1f15440fa
+    format: protected-eval-bloom-v1
+    family_count: 1
+    families: [CodeContests]
+    false_positive_probability_per_filter: 1.0e-9
+    payload_text_committed: false
+  - path: m17_protected_eval_fingerprints.naturalquestions.bloom.json
+    sha256: 4d850e40803b35ed7b9b75b1caaa25783ca7c567825641b611d7b51a19c176ae
+    format: protected-eval-bloom-v1
+    family_count: 1
+    families: [NaturalQuestions]
+    false_positive_probability_per_filter: 1.0e-9
+    payload_text_committed: false
+
+internal_holdouts:
+  codenet:
+    split_unit: problem_id
+    rule: no_submission_for_a_held_out_problem_may_enter_training
+  runbugrun:
+    split_unit: upstream_problem_id_and_bug_pair_family
+    rule: reserve_disjoint_problem_families_before_deriving_views
+  repository_repair:
+    split_unit: repository_issue_pr_family_and_commit_ancestry
+    rule: all_files_views_tests_and_derivatives_from_one_event_stay_in_one_split

@@ -1,0 +1,37 @@
+FROM python@sha256:afc139a0a640942491ec481ad8dda10f2c5b753f5c969393b12480155fe15a63
+
+RUN python -m pip install --no-cache-dir --disable-pip-version-check \
+    boto3 \
+    botocore \
+    cryptography \
+    werkzeug \
+    responses \
+    jinja2 \
+    requests \
+    xmltodict \
+    cfn-lint \
+    jsondiff \
+    openapi-spec-validator \
+    pyparsing \
+    python-dateutil \
+    pytz \
+    pyyaml \
+    click \
+    inflection \
+    lxml \
+    freezegun \
+    pytest \
+    pytest-cov \
+    pytest-order \
+    pytest-xdist
+
+COPY --chmod=0555 phase_runner.py /opt/pqode_phase_runner.py
+
+ENV PQODE_PYTEST_PLUGINS="pytest_cov.plugin,pytest_order"
+
+LABEL org.pqode.purpose="CoQTok-v7 Moto mutation hard sandbox" \
+      org.pqode.repo="getmoto_moto" \
+      org.pqode.environment="moto-pinned-tests" \
+      org.pqode.base.digest="sha256:afc139a0a640942491ec481ad8dda10f2c5b753f5c969393b12480155fe15a63"
+
+ENTRYPOINT ["python", "/opt/pqode_phase_runner.py"]

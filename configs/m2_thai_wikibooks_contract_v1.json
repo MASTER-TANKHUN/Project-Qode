@@ -1,0 +1,49 @@
+{
+  "schema_version": "m2-thai-wikibooks-read-contract-v1",
+  "status": "FROZEN",
+  "source_id": "thai-wikibooks",
+  "parser_version": "m2_thai_wikibooks_xml_v1",
+  "snapshot_identity": "thwikibooks-20260801",
+  "raw_artifact": "thwikibooks-20260801-pages-articles.xml.bz2",
+  "one_document": "one non-empty current page in namespace 0 that is not a redirect",
+  "text_field": "latest revision text",
+  "document_type": "thai_educational_wikibook_page",
+  "language_scope": {
+    "raw_project_language": "th",
+    "page_language_assumption": "do_not_assume",
+    "mixed_language_policy": "materialize all allowed namespace-0 pages for reproducibility, then expose a separate Thai-text admission view",
+    "thai_text_view_rule": "canonical text contains at least one Thai script character in U+0E00-U+0E7F",
+    "non_thai_pages": "retain in raw-derived audit but exclude from Thai-only admission view unless separately approved"
+  },
+  "namespace_policy": {
+    "allow": [0],
+    "exclude": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 828, 829],
+    "exclude_reason": "talk, user, project, file/media, template, help, category, module and other non-main pages",
+    "redirect": "exclude any page containing a redirect element",
+    "media": "never dereference file/media pages or linked media objects"
+  },
+  "encoding": "UTF-8 strict",
+  "unicode_policy": "NFC",
+  "newline_policy": "CRLF and CR to LF",
+  "whitespace_policy": "remove trailing spaces before LF and trim outer whitespace",
+  "markup_policy": "preserve wikitext in canonical text; no HTML rendering, template expansion or media dereference",
+  "malformed_record": "quarantine page and continue when page-level parsing permits; fail the artifact if XML is not well formed",
+  "ordering": "lexicographic normalized page title after filtering",
+  "metadata": ["page_id", "title", "namespace", "revision_id", "timestamp", "source_url", "license_id"],
+  "record_id": "page_id:title",
+  "document_id": {
+    "algorithm": "SHA-256",
+    "input": ["source_id", "snapshot_identity", "record_id", "raw_sha256"],
+    "delimiter": "\\u0000",
+    "output": "first 32 lowercase hexadecimal characters"
+  },
+  "provenance": {
+    "raw_sha256_required": true,
+    "dumpstatus_md5_required": true,
+    "dumpstatus_sha1_required": true,
+    "source_url": "https://th.wikibooks.org/wiki/{url_encoded_title}",
+    "license": "CC BY-SA 4.0 project baseline; preserve attribution and license link; page/media exceptions remain a filter gate"
+  },
+  "train_admission": "not_admitted_until_page_level_license_and_contamination_filter",
+  "raw_mutation": "forbidden"
+}

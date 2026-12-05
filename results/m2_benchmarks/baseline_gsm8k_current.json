@@ -1,0 +1,137 @@
+{
+  "limit": null,
+  "models": {
+    "EleutherAI__pythia-160m": {
+      "finished_utc": "2026-08-23T17:37:14Z",
+      "kind": "hf",
+      "path": "D:\\PQode\\M2Data\\baseline_models\\EleutherAI__pythia-160m",
+      "scores": {
+        "gsm8k": {
+          "acc": 0.015,
+          "acc_norm": null,
+          "mean_generated_tokens": 96.0,
+          "n": 200
+        }
+      },
+      "seconds": 140.7036247253418,
+      "started_utc": "2026-08-23T17:34:54Z",
+      "status": "OK",
+      "verdict_40m": {
+        "above_chance": [
+          "gsm8k"
+        ],
+        "count": 1,
+        "note": "gate is 4/6 above chance per goal/conversation.md; loss curve and domain PPL are separate conditions checked from the run history",
+        "passes_40m_gate": false,
+        "required": 4
+      }
+    },
+    "EleutherAI__pythia-70m": {
+      "finished_utc": "2026-08-23T17:38:27Z",
+      "kind": "hf",
+      "path": "D:\\PQode\\M2Data\\baseline_models\\EleutherAI__pythia-70m",
+      "scores": {
+        "gsm8k": {
+          "acc": 0.01,
+          "acc_norm": null,
+          "mean_generated_tokens": 96.0,
+          "n": 200
+        }
+      },
+      "seconds": 72.4961051940918,
+      "started_utc": "2026-08-23T17:37:14Z",
+      "status": "OK",
+      "verdict_40m": {
+        "above_chance": [
+          "gsm8k"
+        ],
+        "count": 1,
+        "note": "gate is 4/6 above chance per goal/conversation.md; loss curve and domain PPL are separate conditions checked from the run history",
+        "passes_40m_gate": false,
+        "required": 4
+      }
+    },
+    "HuggingFaceTB__SmolLM2-135M": {
+      "finished_utc": "2026-08-23T17:44:57Z",
+      "kind": "hf",
+      "path": "D:\\PQode\\M2Data\\baseline_models\\HuggingFaceTB__SmolLM2-135M",
+      "scores": {
+        "gsm8k": {
+          "acc": 0.01,
+          "acc_norm": null,
+          "mean_generated_tokens": 96.0,
+          "n": 200
+        }
+      },
+      "seconds": 390.05453157424927,
+      "started_utc": "2026-08-23T17:38:27Z",
+      "status": "OK",
+      "verdict_40m": {
+        "above_chance": [
+          "gsm8k"
+        ],
+        "count": 1,
+        "note": "gate is 4/6 above chance per goal/conversation.md; loss curve and domain PPL are separate conditions checked from the run history",
+        "passes_40m_gate": false,
+        "required": 4
+      }
+    },
+    "roneneldan__TinyStories-33M": {
+      "finished_utc": "2026-08-23T17:46:04Z",
+      "kind": "hf",
+      "path": "D:\\PQode\\M2Data\\baseline_models\\roneneldan__TinyStories-33M",
+      "scores": {
+        "gsm8k": {
+          "acc": 0.005,
+          "acc_norm": null,
+          "mean_generated_tokens": 96.0,
+          "n": 200
+        }
+      },
+      "seconds": 66.70140480995178,
+      "started_utc": "2026-08-23T17:44:57Z",
+      "status": "OK",
+      "verdict_40m": {
+        "above_chance": [
+          "gsm8k"
+        ],
+        "count": 1,
+        "note": "gate is 4/6 above chance per goal/conversation.md; loss curve and domain PPL are separate conditions checked from the run history",
+        "passes_40m_gate": false,
+        "required": 4
+      }
+    }
+  },
+  "protocol": {
+    "device": "cuda",
+    "eval_root": "D:\\PQode\\M2Data\\eval_reserve",
+    "eval_suite_receipt": "D:\\PQode\\M2Data\\manifests\\CORPUS_QUEUE_V1\\eval_suite.receipt.json",
+    "eval_suite_receipt_sha256": "203404710f05256388f3dfb33984c58c465cae7c769fb80e2c830938631655d0",
+    "gsm8k": "greedy; 96 generated tokens; final numeric answer; first 200 rows when limit is unset",
+    "headline_metric": {
+      "arc_challenge": "acc_norm",
+      "gsm8k": "acc",
+      "hellaswag": "acc_norm",
+      "lambada": "acc",
+      "mmlu": "acc_norm",
+      "piqa": "acc_norm",
+      "winogrande": "acc"
+    },
+    "lambada": "EleutherAI/lambada_openai default English config; greedy exact match on final word",
+    "limit": null,
+    "python": "3.12.3",
+    "runner": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\scripts\\run_benchmarks.py",
+    "runner_sha256": "5c8d3a8ef839234cf67ddb9947499158771dfe89cc7b48251275ccf92c22bf46",
+    "schema": "PQode40MBenchmarkProtocolV2",
+    "scorer": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\eval\\benchmarks.py",
+    "scorer_sha256": "c6254c05d38eaad9c9b116215d7d71f59739996d0e7a7be18fb9cf060c5c4c85",
+    "shots": 0,
+    "tasks": [
+      "gsm8k"
+    ],
+    "torch": "2.6.0+cu124"
+  },
+  "run_utc": "2026-08-23T17:34:54Z",
+  "schema": "PQodeBenchmarkTableV2",
+  "updated_utc": "2026-08-23T17:46:04Z"
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": "m2-code-codenet-read-contract-v2",
+  "contract_version": "m2-code-codenet-gate-d-read-contract-v2",
+  "status": "FROZEN",
+  "source_id": "code_project_codenet_source_manifest",
+  "document_unit": "one_submission_source_code_payload",
+  "gate_d_content": "submission_code_only",
+  "excluded_from_gate_d_document": [
+    "problem_statements",
+    "tests_and_sample_io",
+    "metadata",
+    "derived_duplicate_indexes",
+    "zero_byte_or_empty_derived_members"
+  ],
+  "scope": {
+    "submission_path_prefix": "Project_CodeNet/data/",
+    "problem_partition": "reuse_frozen_problem_id_hash_partition; no_refill_or_rerank",
+    "source_revision": "69f2f118f3f8e92e1a748b6dc6e7719efbab35e1"
+  },
+  "status_policy": {
+    "accepted": "eligible_candidate",
+    "non_accepted": "OUT_OF_SCOPE_FOR_GATE_D_CODE",
+    "non_accepted_global_m2_status": "not_globally_rejected; reserved_for_future_repair_execution_views"
+  },
+  "language_policy": {
+    "canonicalization_version": "GATE_D_TARGET_CODE_LANGUAGES_V1",
+    "target_languages": ["C++", "Python", "C", "Java", "C#", "Rust", "Go", "JavaScript"],
+    "raw_label_retained": true,
+    "non_target_languages": "OUT_OF_SCOPE_FOR_GATE_D_CODE"
+  },
+  "content_semantics": {
+    "raw_payload_preserved": true,
+    "encoding": "strict_utf8_required",
+    "newline_policy": "retain_raw_bytes; canonical newline only in separately versioned view",
+    "formatter": false,
+    "ast_rewrite": false,
+    "comment_stripping": false,
+    "identifier_normalization": false,
+    "numeric_normalization": false,
+    "dedup_normalization_is_training_content": false
+  },
+  "protected_exclusion_semantics": {
+    "policy_version": "m2-code-codenet-protected-semantics-v2",
+    "submission_scope_only": true,
+    "empty_normalized_representation": "never_contamination_evidence",
+    "text_math_metadata_and_derived_matches": "ignored_for_gate_d_submission_code",
+    "short_match_max_bytes": 16,
+    "short_match_disposition": "QUARANTINE_WEAK_SHORT_MATCH; insufficient alone for problem-level exclusion",
+    "strong_disposition": "EXCLUDED_PROTECTED_EVAL_STRONG",
+    "threshold_role": "semantic-review classification only; not selected to meet a byte target"
+  },
+  "dedup_policy": {
+    "global_submission_hash_dedup": true,
+    "dedup_representation": "normalized_code_hash_for_identity_only",
+    "cross_partition_problem_dedup": "apply_frozen_submission_dedup_disposition",
+    "training_payload": "raw_submission_source_bytes"
+  },
+  "provenance_required": [
+    "problem_id",
+    "submission_id",
+    "member_path",
+    "member_sha256",
+    "archive_sha256",
+    "member_manifest_sha256",
+    "language_raw",
+    "language_canonical",
+    "status_raw",
+    "status_canonical",
+    "partition",
+    "protected_eval_disposition",
+    "dedup_disposition",
+    "content_byte_length",
+    "content_sha256",
+    "normalized_hash"
+  ],
+  "read_artifacts": {
+    "semantic_admission_manifest": "D:/PQode/M2Data/manifests/m2_code_codenet_semantic_admission_v2.jsonl",
+    "semantic_admission_report": "D:/PQode/M2Data/manifests/m2_code_codenet_semantic_admission_v2_report.json",
+    "supply_report": "D:/PQode/M2Data/manifests/m2_code_codenet_semantic_supply_v2.json",
+    "prior_raw_scan_evidence": "D:/PQode/M2Data/manifests/m2_codenet_protected_scan_v4"
+  },
+  "training_view_created": false,
+  "training_mixture_created": false,
+  "supply_verdict": "CODENET_GATE_D_SUPPLY_INSUFFICIENT",
+  "release_review": "separate unresolved gate; no external artifact release authorized"
+}

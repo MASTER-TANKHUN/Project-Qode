@@ -1,0 +1,392 @@
+{
+ "evidence_version": "StageEnvelopeEvidenceV1",
+ "allocations": {
+  "knowledge_pes2o": {
+   "evidence_version": "StageEnvelopeEvidenceV1",
+   "allocation_id": "knowledge_pes2o",
+   "boundedness_class": "B1_BYTE_PREFIX_BOUNDED",
+   "requested_stage_contribution_bytes": 4687500,
+   "network_bytes_required": 2097152,
+   "materialized_bytes_required": 2097152,
+   "temporary_bytes_peak": 2097152,
+   "peak_rss_bytes": 149536768,
+   "records_scanned": 222,
+   "records_emitted": 222,
+   "canonical_bytes_emitted": 6438886,
+   "admitted_bytes": 6438886,
+   "request_count": 1,
+   "range_count": 1,
+   "stop_reason": "calibration prefix/unit complete",
+   "measurement_source_revision": "636a503e44a3ca1b58e01fb61eab0825cd574de0",
+   "adapter_revision": "m17-boundedness-v2",
+   "machine_identity": "MASTER-PC/Windows 10/AMD64",
+   "measurement_timestamp": "2026-08-14T10:37:39Z",
+   "basis": {
+    "network_bytes_required": "exact: sum of 1 pinned unit size(s) = 1,052,070,697 bytes for a whole-unit read; the calibration itself read a 2,097,152-byte prefix per unit, which is a chosen allowance and not a derived bound",
+    "peak_rss_bytes": "measured: process RSS after the bounded read on this machine",
+    "materialized_bytes_required": "measured: bytes retained in memory; nothing written"
+   },
+   "missing_basis": [
+    "temporary_bytes_peak"
+   ],
+   "selected_units": [
+    "data/v3/train-0083-of-0136.zst"
+   ],
+   "selected_unit_count": 1,
+   "deterministic_whole_selection_bytes": 1052070697,
+   "index_probe_bytes": 0,
+   "index_cache_saved_bytes": 0,
+   "calibration_ceiling_bytes": 2097152,
+   "calibration_spent_bytes": 2097152,
+   "decode_expansion_ratio": 3.1374,
+   "admitted_per_raw_byte": 3.0703,
+   "wall_seconds": 1.422,
+   "reader_family": "jsonl_zst",
+   "notes": [
+    "prefix decoded 6,579,550 bytes (3.1374x)"
+   ],
+   "status": "MEASURED"
+  },
+  "thai_wangchanlion_web": {
+   "evidence_version": "StageEnvelopeEvidenceV1",
+   "allocation_id": "thai_wangchanlion_web",
+   "boundedness_class": "B1_BYTE_PREFIX_BOUNDED",
+   "requested_stage_contribution_bytes": 11250000,
+   "network_bytes_required": 2097152,
+   "materialized_bytes_required": 2097152,
+   "temporary_bytes_peak": 2097152,
+   "peak_rss_bytes": 44261376,
+   "records_scanned": 227,
+   "records_emitted": 227,
+   "canonical_bytes_emitted": 2077587,
+   "admitted_bytes": 2077587,
+   "request_count": 1,
+   "range_count": 1,
+   "stop_reason": "calibration prefix/unit complete",
+   "measurement_source_revision": "db9f1f5914b3c84c8428942334b99099a4f685d5",
+   "adapter_revision": "m17-boundedness-v2",
+   "machine_identity": "MASTER-PC/Windows 10/AMD64",
+   "measurement_timestamp": "2026-08-14T10:37:27Z",
+   "basis": {
+    "network_bytes_required": "exact: sum of 1 pinned unit size(s) = 26,923,729,643 bytes for a whole-unit read; the calibration itself read a 2,097,152-byte prefix per unit, which is a chosen allowance and not a derived bound",
+    "peak_rss_bytes": "measured: process RSS after the bounded read on this machine",
+    "materialized_bytes_required": "measured: bytes retained in memory; nothing written"
+   },
+   "missing_basis": [
+    "temporary_bytes_peak"
+   ],
+   "selected_units": [
+    "chunk_5.jsonl"
+   ],
+   "selected_unit_count": 1,
+   "deterministic_whole_selection_bytes": 26923729643,
+   "index_probe_bytes": 0,
+   "index_cache_saved_bytes": 0,
+   "calibration_ceiling_bytes": 2097152,
+   "calibration_spent_bytes": 2097152,
+   "decode_expansion_ratio": 1.0,
+   "admitted_per_raw_byte": 0.9907,
+   "wall_seconds": 1.531,
+   "reader_family": "jsonl",
+   "notes": [
+    "prefix decoded 2,097,152 bytes (1.0x)"
+   ],
+   "status": "MEASURED"
+  },
+  "thai_wangchanlion_curated": {
+   "evidence_version": "StageEnvelopeEvidenceV1",
+   "allocation_id": "thai_wangchanlion_curated",
+   "boundedness_class": "B2_STRUCTURALLY_ADDRESSABLE",
+   "requested_stage_contribution_bytes": 3125000,
+   "network_bytes_required": 7025605,
+   "materialized_bytes_required": 7108884,
+   "temporary_bytes_peak": 7108884,
+   "peak_rss_bytes": 209362944,
+   "records_scanned": 1000,
+   "records_emitted": 1000,
+   "canonical_bytes_emitted": 25750005,
+   "admitted_bytes": 25750005,
+   "request_count": 1,
+   "range_count": 1,
+   "stop_reason": "calibration prefix/unit complete",
+   "measurement_source_revision": "276e70700fa713c5ea124a826c7b4ccb22876208",
+   "adapter_revision": "m17-boundedness-v2",
+   "machine_identity": "MASTER-PC/Windows 10/AMD64",
+   "measurement_timestamp": "2026-08-14T10:39:49Z",
+   "basis": {
+    "network_bytes_required": "exact: 8 trailer + 83,263 footer + 1 row-group range(s) totalling 7,025,605",
+    "peak_rss_bytes": "measured: process RSS after the bounded read on this machine",
+    "materialized_bytes_required": "measured: bytes retained in memory; nothing written"
+   },
+   "missing_basis": [
+    "temporary_bytes_peak"
+   ],
+   "selected_units": [
+    "data/train-00000-of-00018.parquet"
+   ],
+   "selected_unit_count": 1,
+   "deterministic_whole_selection_bytes": 7108884,
+   "index_probe_bytes": 83279,
+   "index_cache_saved_bytes": 83279,
+   "calibration_ceiling_bytes": 7108884,
+   "calibration_spent_bytes": 7025605,
+   "decode_expansion_ratio": null,
+   "admitted_per_raw_byte": 3.6222,
+   "wall_seconds": 2.015,
+   "reader_family": "parquet",
+   "notes": [
+    "23 row groups; index probe served from cache, 0 new network bytes"
+   ],
+   "status": "MEASURED"
+  },
+  "thai_fineweb2_candidate": {
+   "evidence_version": "StageEnvelopeEvidenceV1",
+   "allocation_id": "thai_fineweb2_candidate",
+   "boundedness_class": "B2_STRUCTURALLY_ADDRESSABLE",
+   "requested_stage_contribution_bytes": 1250000,
+   "network_bytes_required": 2254556,
+   "materialized_bytes_required": 2254556,
+   "temporary_bytes_peak": 2254556,
+   "peak_rss_bytes": 127483904,
+   "records_scanned": 1000,
+   "records_emitted": 1000,
+   "canonical_bytes_emitted": 8570277,
+   "admitted_bytes": 8570277,
+   "request_count": 3,
+   "range_count": 3,
+   "stop_reason": "calibration prefix/unit complete",
+   "measurement_source_revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+   "adapter_revision": "m17-boundedness-v2",
+   "machine_identity": "MASTER-PC/Windows 10/AMD64",
+   "measurement_timestamp": "2026-08-14T10:37:35Z",
+   "basis": {
+    "network_bytes_required": "exact: 8 trailer + 79,044 footer + 1 row-group range(s) totalling 2,175,496",
+    "peak_rss_bytes": "measured: process RSS after the bounded read on this machine",
+    "materialized_bytes_required": "measured: bytes retained in memory; nothing written"
+   },
+   "missing_basis": [
+    "temporary_bytes_peak"
+   ],
+   "selected_units": [
+    "data/tha_Thai/test/000_00000.parquet"
+   ],
+   "selected_unit_count": 1,
+   "deterministic_whole_selection_bytes": 2254556,
+   "index_probe_bytes": 79060,
+   "index_cache_saved_bytes": 0,
+   "calibration_ceiling_bytes": 9932374,
+   "calibration_spent_bytes": 2254556,
+   "decode_expansion_ratio": null,
+   "admitted_per_raw_byte": 3.8013,
+   "wall_seconds": 5.719,
+   "reader_family": "parquet",
+   "notes": [
+    "25 row groups; index probe fetched"
+   ],
+   "status": "MEASURED"
+  },
+  "english_dclm": {
+   "evidence_version": "StageEnvelopeEvidenceV1",
+   "allocation_id": "english_dclm",
+   "boundedness_class": "B1_BYTE_PREFIX_BOUNDED",
+   "requested_stage_contribution_bytes": 5625000,
+   "network_bytes_required": 2097152,
+   "materialized_bytes_required": 2097152,
+   "temporary_bytes_peak": 2097152,
+   "peak_rss_bytes": 161136640,
+   "records_scanned": 746,
+   "records_emitted": 746,
+   "canonical_bytes_emitted": 4771738,
+   "admitted_bytes": 4771738,
+   "request_count": 1,
+   "range_count": 1,
+   "stop_reason": "calibration prefix/unit complete",
+   "measurement_source_revision": "a3b142c183aebe5af344955ae20836eb34dcf69b",
+   "adapter_revision": "m17-boundedness-v2",
+   "machine_identity": "MASTER-PC/Windows 10/AMD64",
+   "measurement_timestamp": "2026-08-14T10:37:37Z",
+   "basis": {
+    "network_bytes_required": "exact: sum of 1 pinned unit size(s) = 256,850,310 bytes for a whole-unit read; the calibration itself read a 2,097,152-byte prefix per unit, which is a chosen allowance and not a derived bound",
+    "peak_rss_bytes": "measured: process RSS after the bounded read on this machine",
+    "materialized_bytes_required": "measured: bytes retained in memory; nothing written"
+   },
+   "missing_basis": [
+    "temporary_bytes_peak"
+   ],
+   "selected_units": [
+    "global-shard_10_of_10/local-shard_8_of_10/shard_00000144_processed.jsonl.zst"
+   ],
+   "selected_unit_count": 1,
+   "deterministic_whole_selection_bytes": 256850310,
+   "index_probe_bytes": 0,
+   "index_cache_saved_bytes": 0,
+   "calibration_ceiling_bytes": 2097152,
+   "calibration_spent_bytes": 2097152,
+   "decode_expansion_ratio": 2.8125,
+   "admitted_per_raw_byte": 2.2753,
+   "wall_seconds": 2.36,
+   "reader_family": "jsonl_zst",
+   "notes": [
+    "prefix decoded 5,898,240 bytes (2.8125x)"
+   ],
+   "status": "MEASURED"
+  },
+  "knowledge_longform": {
+   "evidence_version": "StageEnvelopeEvidenceV1",
+   "allocation_id": "knowledge_longform",
+   "boundedness_class": "B1_BYTE_PREFIX_BOUNDED",
+   "requested_stage_contribution_bytes": 1875000,
+   "network_bytes_required": 2097152,
+   "materialized_bytes_required": 2097152,
+   "temporary_bytes_peak": 2097152,
+   "peak_rss_bytes": 138952704,
+   "records_scanned": 16,
+   "records_emitted": 16,
+   "canonical_bytes_emitted": 5251589,
+   "admitted_bytes": 5251589,
+   "request_count": 1,
+   "range_count": 1,
+   "stop_reason": "calibration prefix/unit complete",
+   "measurement_source_revision": "3cdf6879c807f4e4e063f2ceb23bc268d8c29ab7",
+   "adapter_revision": "m17-boundedness-v2",
+   "machine_identity": "MASTER-PC/Windows 10/AMD64",
+   "measurement_timestamp": "2026-08-14T10:37:40Z",
+   "basis": {
+    "network_bytes_required": "exact: sum of 1 pinned unit size(s) = 543,569,462 bytes for a whole-unit read; the calibration itself read a 2,097,152-byte prefix per unit, which is a chosen allowance and not a derived bound",
+    "peak_rss_bytes": "measured: process RSS after the bounded read on this machine",
+    "materialized_bytes_required": "measured: bytes retained in memory; nothing written"
+   },
+   "missing_basis": [
+    "temporary_bytes_peak"
+   ],
+   "selected_units": [
+    "project_gutenberg-dolma-0002.json.gz"
+   ],
+   "selected_unit_count": 1,
+   "deterministic_whole_selection_bytes": 543569462,
+   "index_probe_bytes": 0,
+   "index_cache_saved_bytes": 0,
+   "calibration_ceiling_bytes": 2097152,
+   "calibration_spent_bytes": 2097152,
+   "decode_expansion_ratio": 2.7109,
+   "admitted_per_raw_byte": 2.5042,
+   "wall_seconds": 1.375,
+   "reader_family": "json_gz",
+   "notes": [
+    "prefix decoded 5,685,099 bytes (2.7109x)"
+   ],
+   "status": "MEASURED"
+  },
+  "math_finemath_4plus": {
+   "evidence_version": "StageEnvelopeEvidenceV1",
+   "allocation_id": "math_finemath_4plus",
+   "boundedness_class": "B2_STRUCTURALLY_ADDRESSABLE",
+   "requested_stage_contribution_bytes": 4375000,
+   "network_bytes_required": 2884815,
+   "materialized_bytes_required": 3455793,
+   "temporary_bytes_peak": 3455793,
+   "peak_rss_bytes": 205762560,
+   "records_scanned": 1000,
+   "records_emitted": 1000,
+   "canonical_bytes_emitted": 5418233,
+   "admitted_bytes": 5418233,
+   "request_count": 1,
+   "range_count": 1,
+   "stop_reason": "calibration prefix/unit complete",
+   "measurement_source_revision": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+   "adapter_revision": "m17-boundedness-v2",
+   "machine_identity": "MASTER-PC/Windows 10/AMD64",
+   "measurement_timestamp": "2026-08-14T10:39:51Z",
+   "basis": {
+    "network_bytes_required": "exact: 8 trailer + 570,962 footer + 1 row-group range(s) totalling 2,884,815",
+    "peak_rss_bytes": "measured: process RSS after the bounded read on this machine",
+    "materialized_bytes_required": "measured: bytes retained in memory; nothing written"
+   },
+   "missing_basis": [
+    "temporary_bytes_peak"
+   ],
+   "selected_units": [
+    "finemath-4plus/train-00060-of-00064.parquet"
+   ],
+   "selected_unit_count": 1,
+   "deterministic_whole_selection_bytes": 3455793,
+   "index_probe_bytes": 570978,
+   "index_cache_saved_bytes": 570978,
+   "calibration_ceiling_bytes": 3455793,
+   "calibration_spent_bytes": 2884815,
+   "decode_expansion_ratio": null,
+   "admitted_per_raw_byte": 1.5679,
+   "wall_seconds": 1.516,
+   "reader_family": "parquet",
+   "notes": [
+    "105 row groups; index probe served from cache, 0 new network bytes"
+   ],
+   "status": "MEASURED"
+  },
+  "change_commitpack": {
+   "evidence_version": "StageEnvelopeEvidenceV1",
+   "allocation_id": "change_commitpack",
+   "boundedness_class": "B1_BYTE_PREFIX_BOUNDED",
+   "requested_stage_contribution_bytes": 3125000,
+   "network_bytes_required": 2097152,
+   "materialized_bytes_required": 2097152,
+   "temporary_bytes_peak": 2097152,
+   "peak_rss_bytes": 130609152,
+   "records_scanned": 275,
+   "records_emitted": 275,
+   "canonical_bytes_emitted": 23061,
+   "admitted_bytes": 23061,
+   "request_count": 18,
+   "range_count": 18,
+   "stop_reason": "calibration prefix/unit complete",
+   "measurement_source_revision": "5eee2c845bf88dbffcafedb6e80d2a72a43fe575",
+   "adapter_revision": "m17-boundedness-v2",
+   "machine_identity": "MASTER-PC/Windows 10/AMD64",
+   "measurement_timestamp": "2026-08-14T10:38:09Z",
+   "basis": {
+    "network_bytes_required": "exact: sum of 19 pinned unit size(s) = 3,124,623 bytes for a whole-unit read; the calibration itself read a 2,097,152-byte prefix per unit, which is a chosen allowance and not a derived bound",
+    "peak_rss_bytes": "measured: process RSS after the bounded read on this machine",
+    "materialized_bytes_required": "measured: bytes retained in memory; nothing written"
+   },
+   "missing_basis": [
+    "temporary_bytes_peak"
+   ],
+   "selected_units": [
+    "data/befunge/befunge-0001.jsonl",
+    "data/bison/bison-0001.jsonl",
+    "data/cirru/cirru-0001.jsonl",
+    "data/clarion/clarion-0001.jsonl",
+    "data/dogescript/dogescript-0001.jsonl",
+    "data/gentoo-eclass/gentoo-eclass-0001.jsonl",
+    "data/grammatical-framework/grammatical-framework-0001.jsonl",
+    "data/irc-log/irc-log-0001.jsonl",
+    "data/m/m-0001.jsonl",
+    "data/matlab/matlab-0001.jsonl",
+    "data/objdump/objdump-0001.jsonl",
+    "data/objective-j/objective-j-0001.jsonl",
+    "data/omgrofl/omgrofl-0001.jsonl",
+    "data/prolog/prolog-0001.jsonl",
+    "data/realbasic/realbasic-0001.jsonl",
+    "data/renderscript/renderscript-0001.jsonl",
+    "data/txl/txl-0001.jsonl",
+    "data/webidl/webidl-0001.jsonl",
+    "data/zimpl/zimpl-0001.jsonl"
+   ],
+   "selected_unit_count": 19,
+   "deterministic_whole_selection_bytes": 3124623,
+   "index_probe_bytes": 0,
+   "index_cache_saved_bytes": 0,
+   "calibration_ceiling_bytes": 2097152,
+   "calibration_spent_bytes": 2097152,
+   "decode_expansion_ratio": 1.0,
+   "admitted_per_raw_byte": 0.011,
+   "wall_seconds": 26.047,
+   "reader_family": "jsonl",
+   "notes": [
+    "stopped before data/zimpl/zimpl-0001.jsonl: calibration budget spent",
+    "prefix decoded 2,097,152 bytes (1.0x)"
+   ],
+   "status": "MEASURED"
+  }
+ }
+}

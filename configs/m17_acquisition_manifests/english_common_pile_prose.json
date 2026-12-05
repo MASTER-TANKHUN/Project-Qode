@@ -1,0 +1,44 @@
+{
+  "allocation_id": "english_common_pile_prose",
+  "input_identity_sha256": "ddaee53f5f2dd58454229b634d550601c522f2e8f04a977d522e57ed45213d1a",
+  "inputs": [
+    {
+      "dataset": "common-pile/news_filtered",
+      "file_count": 1,
+      "file_manifest_sha256": "60691801c3e14805608f52fbf2f16286c86b51c561a1efb32efe705fe7ffbb51",
+      "repository_bytes": 98092770,
+      "revision": "59aaa8f104e189e6fb8033f0ed319c5c343a03b1",
+      "rights": "per-record explicit license metadata; retain record-level gate",
+      "target_raw_bytes": 280000000
+    },
+    {
+      "dataset": "common-pile/youtube_filtered",
+      "file_count": 9,
+      "file_manifest_sha256": "c49ecf9a6f67d7475c8516010cde17626909584832df33b26dcdbac83d82485d",
+      "repository_bytes": 6930553989,
+      "revision": "dff8c8a54e98bce64c2e7ce9a8466c144c1cddd6",
+      "rights": "curated CC-BY channels; retain laundering/manual-audit risk flag",
+      "target_raw_bytes": 210000000
+    },
+    {
+      "dataset": "common-pile/ubuntu_irc_filtered",
+      "file_count": 3,
+      "file_manifest_sha256": "b0136e0f16e9f24c8e982e14960a53513340b2221c54cb5dba0980a1ac826b24",
+      "repository_bytes": 1843930664,
+      "revision": "84f88c986584f11d672befab542fa4d5123f3e8f",
+      "rights": "upstream declares archived Ubuntu IRC logs public domain",
+      "target_raw_bytes": 210000000
+    }
+  ],
+  "locator": "configs/m17_pilot_source_provenance.yaml#common_pile_english_v1",
+  "manifest_kind": "composite_materialization_plan",
+  "materializer": "data_pipeline.m17_execution.materialize_composite",
+  "metadata_only": true,
+  "schema_version": "1.0",
+  "selection": {
+    "sampling_unit": "record",
+    "target_raw_bytes": 700000000
+  },
+  "source_dataset": "common_pile_open_prose_components",
+  "source_revision": "sha256:b6dfc7093bc1a24578cd1fa6f7a4f6590ebc64e05bb1b297d1445ccaf283aff4"
+}

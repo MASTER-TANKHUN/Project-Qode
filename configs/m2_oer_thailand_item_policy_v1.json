@@ -1,0 +1,32 @@
+{
+  "schema_version": "m2-oer-thailand-item-policy-v1",
+  "policy_version": "m2-oer-thailand-item-license-policy-v1",
+  "status": "FROZEN",
+  "scope": "item_level_only",
+  "portal_status": "DISCOVERY_ACTIVE",
+  "portal_admission": "NEVER_INHERIT_FROM_ITEM",
+  "admit_internal_if": [
+    "explicit item-level approved license",
+    "payload identity pinned",
+    "owner/provenance retained",
+    "native-text materialization PASS",
+    "no conflicting rights signal",
+    "training-view golden PASS"
+  ],
+  "approved_license_identifiers": [
+    "CC-BY-3.0-TH",
+    "CC-BY-4.0",
+    "CC-BY-SA-3.0",
+    "CC-BY-SA-4.0"
+  ],
+  "fail_closed": {
+    "missing_or_ambiguous_license": "QUARANTINE",
+    "non_text_payload": "NOT_ADMITTED",
+    "conflicting_rights_signal": "QUARANTINE",
+    "owner_or_provenance_missing": "BLOCKED",
+    "portal_level_license_only": "QUARANTINE"
+  },
+  "formal_legal_clearance": false,
+  "release_review_required": true,
+  "training_mixture_created": false
+}

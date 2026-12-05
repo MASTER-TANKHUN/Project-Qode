@@ -1,0 +1,73 @@
+schema_version: "1.0"
+freeze_name: M17_PILOT_SYNTHETIC_GENERATION_FREEZE
+engineering_freeze_sha: 54bde3b596330e0a881a5728056ea2ebd62d3715
+generator_policy: M17_SYNTHETIC_DETERMINISTIC_V1
+generator_implementation: data_pipeline/m17_synthetic.py
+generator_implementation_sha256: 6084e4ff88e31403a38791f3c22d0b672b48fd39dfd088568ffa62dc664045d0
+generator_model: null
+generator_model_revision: null
+deterministic_seed:
+  base_seed: 1701
+  derivation: sha256(policy_kind_seed_id_seed)
+contamination_scan_order:
+  - seed_pre_generation
+  - generated_post_generation
+  - pre_packing
+  - final_packed_sequence
+payload_generated_in_freeze_task: false
+
+tranches:
+  wikidata_derived:
+    immutable_revision: sha256:058e095d76d8f7964559274e1d96674af78dfceb9150d988451dcce09729f766
+    target_raw_bytes: 100000000
+    seed_sources:
+      - {dataset: wikidata_snapshot, revision: wikidata-20260805-all-json, license: CC0-1.0}
+    prompt_template_sha256: a455c6ffae162674cd67bce087ec57dd6605a46b83f8ac1848cbe5aa88ec4d0a
+    verifier: exact_structured_field_reconstruction
+    verifier_revision: sha256:6084e4ff88e31403a38791f3c22d0b672b48fd39dfd088568ffa62dc664045d0
+    rights_inheritance: retain Wikidata entity IDs, CC0 source status, and generated provenance
+
+  grounded_bilingual:
+    immutable_revision: sha256:c9207d094424f7f5051efdded2d6646af9680411df44b288fe291e36bf634bde
+    target_raw_bytes: 100000000
+    seed_sources:
+      - {dataset: wikimedia_wikipedia_wikisource_direct, revision: wikimedia-dump-20260801, status: APPROVED}
+      - {dataset: wangchanlion_curated_commercial, revision: 276e70700fa713c5ea124a826c7b4ccb22876208, status: APPROVED}
+    prompt_template_sha256: 260e3cad649bc04a818da88153d83b94b9073f04831d47b8ab0dba5219f46ef7
+    verifier: source_bound_bilingual_field_check
+    verifier_revision: sha256:6084e4ff88e31403a38791f3c22d0b672b48fd39dfd088568ffa62dc664045d0
+    rights_inheritance: most restrictive seed rights; retain source IDs and attribution
+
+  verified_math:
+    immutable_revision: sha256:034cb0815d4c971a0de5d8155fe1d9ef40402df19e2d5856577936301cdbc2d1
+    target_raw_bytes: 100000000
+    seed_sources:
+      - {dataset: pqode_integer_seed_space_v1, revision: sha256:6084e4ff88e31403a38791f3c22d0b672b48fd39dfd088568ffa62dc664045d0, status: APPROVED}
+    prompt_template_sha256: 0aba97e36ad7f221636dd0acc767960ff3f320f4bbe3bc67d18ec245be976ff5
+    verifier: integer_recomputation
+    verifier_revision: sha256:6084e4ff88e31403a38791f3c22d0b672b48fd39dfd088568ffa62dc664045d0
+    rights_inheritance: generated provenance retained; no external seed-content claim
+
+  code_mutation_repair:
+    immutable_revision: sha256:34c458abaa4afe6029b88987dc894522d31dd92373e060342c8f9402025ddba8
+    target_raw_bytes: 100000000
+    seed_sources:
+      - {dataset: pqode_approved_repo_neighborhoods_v1, revision: sha256:36d8e21864f118d9748237ba7d0d00e616fde82fec1484eaee6d18f60b38f68d, status: APPROVED}
+    prompt_template_sha256: a4717e614a6e7241a906dcbed4881a705d7d41b494b1f9d33d8eeeb0fdc83b46
+    verifier: compile_and_operator_mutation_check
+    verifier_revision: sha256:6084e4ff88e31403a38791f3c22d0b672b48fd39dfd088568ffa62dc664045d0
+    rights_inheritance: inherit exact seed file/repository license and attribution; strict resolver remains mandatory
+
+  repair_r2e_replacement:
+    immutable_revision: sha256:1e477ea56e6b012a2dbc9becee7b96290c17751a0b042cd04de1a1747ea4fb4a
+    target_raw_bytes: 100000000
+    kind: code_mutation_repair
+    generation_namespace: repair_r2e_replacement_v1
+    seed_id_rule: prefix every seed ID with "repair_r2e_replacement_v1:"
+    revision_material_canonical_json: '{"base_seed":1701,"generator_implementation_sha256":"6084e4ff88e31403a38791f3c22d0b672b48fd39dfd088568ffa62dc664045d0","generator_policy":"M17_SYNTHETIC_DETERMINISTIC_V1","kind":"code_mutation_repair","namespace":"repair_r2e_replacement_v1","prompt_template_sha256":"a4717e614a6e7241a906dcbed4881a705d7d41b494b1f9d33d8eeeb0fdc83b46","seed_source_revision":"sha256:36d8e21864f118d9748237ba7d0d00e616fde82fec1484eaee6d18f60b38f68d","target_raw_bytes":100000000}'
+    seed_sources:
+      - {dataset: pqode_approved_repo_neighborhoods_v1, revision: sha256:36d8e21864f118d9748237ba7d0d00e616fde82fec1484eaee6d18f60b38f68d, status: APPROVED}
+    prompt_template_sha256: a4717e614a6e7241a906dcbed4881a705d7d41b494b1f9d33d8eeeb0fdc83b46
+    verifier: compile_and_operator_mutation_check
+    verifier_revision: sha256:6084e4ff88e31403a38791f3c22d0b672b48fd39dfd088568ffa62dc664045d0
+    rights_inheritance: inherit exact seed file/repository license and attribution; strict resolver remains mandatory

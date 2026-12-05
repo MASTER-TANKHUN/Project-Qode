@@ -1,0 +1,984 @@
+schema_version: "1.0"
+manifest_revision: "2026-08-09-provisional"
+research_cutoff: "2026-08-09"
+reference_tokenizer: "PQode tokenizer revision to be frozen after the 16 GB pilot"
+sampling_semantics: >-
+  Route shares are applied to accepted records only, after license gates,
+  benchmark exclusion, normalization, and global cross-source deduplication.
+  One record receives exactly one primary route. Reservoir sources have zero
+  default weight until a measured unique-residual audit promotes them.
+
+mixture_targets:
+  recommended_default:
+    level1_percent:
+      language: 42
+      knowledge: 26
+      code: 29
+      specialized_synthetic_non_code: 3
+    effective_exclusive_percent:
+      thai_natural_language: 17
+      english_natural_language: 45
+      non_synthetic_code_swe: 27
+      non_synthetic_symbolic_math: 6
+      all_synthetic: 5
+    domains:
+      language:
+        percent_of_whole: 42
+        routes_percent_of_domain:
+          thai_web: 22
+          thai_curated: 8
+          thai_longform: 3
+          thai_dialogue: 4
+          english_web: 30
+          english_longform: 10
+          english_dialogue: 6
+          english_technical: 10
+          english_government_legal_economic: 5
+          bilingual_codeswitch: 2
+      knowledge:
+        percent_of_whole: 26
+        routes_percent_of_domain:
+          wikipedia_wikidata: 18
+          general_educational_web: 22
+          academic_papers: 15
+          textbooks_longform: 8
+          natural_mathematics: 20
+          science_explanatory: 5
+          cs_theory: 4
+          government_legal_economic: 3
+          thai_knowledge: 3
+          natural_qa_explanation: 2
+      code:
+        percent_of_whole: 29
+        routes_percent_of_domain:
+          source: 36
+          repository_context: 14
+          tests: 11
+          docs: 8
+          config_build: 4
+          commits_diffs: 7
+          issues_pr_review: 3
+          repair: 5
+          algorithmic: 3
+          execution: 2
+          synthetic_verified: 7
+      specialized_synthetic_non_code:
+        percent_of_whole: 3
+        routes_percent_of_domain:
+          grounded_educational: 40
+          factual_transformations: 16.6666666667
+          verified_math_reasoning: 26.6666666667
+          wikidata_verbalization: 16.6666666666
+    programming_languages_percent_of_code_bearing_tokens:
+      Python: 23.0
+      JavaScript: 10.0
+      TypeScript: 10.0
+      Java: 11.0
+      C++: 10.0
+      C: 6.0
+      Go: 8.0
+      Rust: 8.0
+      CSharp: 4.0
+      Shell: 2.0
+      SQL: 2.0
+      HTML_CSS: 1.5
+      Lua_Luau: 1.5
+      Kotlin: 0.7
+      PHP: 0.6
+      Ruby: 0.5
+      Swift: 0.4
+      R: 0.4
+      Other: 0.4
+    fim:
+      candidate_percent_of_eligible_code: 45
+      psm_percent_within_fim: 50
+      spm_percent_within_fim: 50
+      random_or_line_span_percent: 55
+      syntax_aligned_span_percent: 45
+      cross_file_middle_allowed: false
+    stages:
+      - name: broad_pretraining
+        percent_of_exposures: 82.5
+        effective_percent: {language: 46.5, knowledge: 24.25, non_synthetic_code: 26.25, synthetic: 3.0}
+      - name: quality_knowledge_anneal
+        percent_of_exposures: 12.5
+        effective_percent: {language: 25, knowledge: 40, non_synthetic_code: 23, synthetic: 12}
+      - name: swe_reasoning_midtraining
+        percent_of_exposures: 5.0
+        effective_percent: {language: 10, knowledge: 20, non_synthetic_code: 50, synthetic: 20}
+
+status_values: [APPROVED, PILOT_ONLY, LICENSE_REVIEW, BLOCKED]
+priority_values: [P0, P1, P2, BLOCKED, AVOID]
+
+license_policies:
+  WEB_NO_REDISTRIBUTION:
+    dataset_layer: obey_dataset_terms_and_attribution
+    underlying_content: heterogeneous_web_copyright
+    commercial_training: counsel_risk_acceptance_required_before_full_run
+    redistribution: do_not_redistribute_cleaned_text_corpus
+    attribution: preserve_dataset_and_page_provenance_where_available
+  OPEN_ATTRIBUTION:
+    dataset_layer: allow_with_terms
+    underlying_content: per_record_allowlist
+    commercial_training: allowed_after_per_record_gate
+    redistribution: allowed_only_under_each_record_license
+    attribution: required
+  OPEN_PUBLIC_DOMAIN:
+    dataset_layer: allow
+    underlying_content: public_domain_or_cc0_verified
+    commercial_training: allowed
+    redistribution: allowed
+    attribution: preserve_origin_even_when_not_legally_required
+  CODE_STRICT_V1:
+    dataset_layer: obey_dataset_terms
+    underlying_content: [MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC]
+    optional_review: [0BSD, Zlib, BSL-1.0, CC0-1.0]
+    commercial_training: allowed_only_after_repo_path_file_resolution
+    redistribution: notices_and_attribution_required
+    quarantine: [GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, GPL-3.0-or-later, AGPL-3.0-only, AGPL-3.0-or-later, LGPL-2.1-only, LGPL-3.0-only, NOASSERTION, no-license, custom, source-available, mixed-unresolved]
+  SYNTHETIC_VERIFIED:
+    dataset_layer: internally_generated
+    underlying_content: approved_seed_provenance_required
+    commercial_training: allowed_after_generator_and_seed_terms_review
+    redistribution: only_if_seed_and_generator_terms_allow
+    attribution: preserve_seed_ids_generator_revision_and_verifier
+
+common_benchmark_exclusions: &all_eval_families
+  registry: configs/protected_eval_registry.yaml
+  action: block_then_quarantine_audit_log
+
+common_text_metadata: &text_metadata
+  - source_url
+  - source_revision
+  - source_timestamp
+  - publication_timestamp_if_available
+  - dataset_license
+  - content_license_if_available
+  - attribution
+  - language_scores
+
+common_code_metadata: &code_metadata
+  - origin_url
+  - repository_id
+  - snapshot_commit_or_swhid
+  - file_path
+  - repository_license_spdx
+  - nearest_license_file
+  - file_header_license_spdx
+  - programming_language
+
+sources:
+  - name: wangchanlion_web
+    family: common_crawl_fineweb2_thai_to_mangosteen
+    version_revision: db9f1f5914b3c84c8428942334b99099a4f685d5
+    url_hf_repo: https://huggingface.co/datasets/aisingapore/WangchanLION-Web
+    role: primary_thai_web
+    priority: P0
+    license_policy: WEB_NO_REDISTRIBUTION
+    download_mode: hf_stream_pinned_parquet_shards
+    expected_bytes: {value: 269, unit: GB, evidence: "reported artifact estimate; row count conflicts with paper"}
+    expected_documents: {value: null, evidence: "UNKNOWN: paper ~29.7M vs viewer ~19.8M"}
+    expected_tokens: {value: 45.9, unit: billion, tokenizer: Llama-3-equivalent, evidence: DOCUMENTED}
+    language_domain: [th, general_web]
+    sampling_target:
+      routes:
+        - {component: language.thai_web, share_of_component: 0.70}
+        - {component: language.bilingual_codeswitch, share_of_component: 0.50}
+    cross_dedup_family: thai_common_crawl
+    benchmark_exclusions: *all_eval_families
+    required_filters: [thai_lid_and_codeswitch_routing, unicode_mojibake, seo_spam, gambling_nsfw, pii, machine_translation_suspicion, global_exact_normalized_minhash]
+    metadata_required: *text_metadata
+    status: LICENSE_REVIEW
+
+  - name: wangchanlion_curated_commercial
+    family: thai_curated_wikimedia_government_finance_legal_education_cc_transcripts
+    version_revision: 276e70700fa713c5ea124a826c7b4ccb22876208
+    url_hf_repo: https://huggingface.co/datasets/aisingapore/WangchanLION-Curated
+    role: primary_thai_curated
+    priority: P0
+    license_policy: OPEN_ATTRIBUTION
+    download_mode: hf_snapshot_pinned
+    expected_bytes: {value: 2.64, unit: GB, evidence: DOCUMENTED}
+    expected_documents: {value: 401532, evidence: DOCUMENTED_RELEASED_ROWS}
+    expected_tokens: {value: 1.54, unit: billion, tokenizer: Llama-3-equivalent, evidence: DOCUMENTED}
+    language_domain: [th, encyclopedic, government, finance, legal, dialogue, long_form]
+    sampling_target:
+      routes:
+        - {component: language.thai_curated, share_of_component: 1.00}
+        - {component: language.thai_longform, share_of_component: 0.60}
+        - {component: language.thai_dialogue, share_of_component: 0.85}
+        - {component: knowledge.government_legal_economic, share_of_component: 0.40}
+        - {component: knowledge.thai_knowledge, share_of_component: 0.60}
+    cross_dedup_family: wikimedia_thai_curated
+    benchmark_exclusions: *all_eval_families
+    required_filters: [remove_all_nc_and_nd_rows, per_record_license_gate, attribution_capture, ocr_quality, caption_origin, global_exact_normalized_minhash]
+    metadata_required: *text_metadata
+    status: APPROVED
+
+  - name: hplt_3_thai_residual
+    family: common_crawl_internet_archive_hplt
+    version_revision: 3394d6ba8dae4da834e3b11771daf95028a960b1
+    url_hf_repo: https://huggingface.co/datasets/HPLT/HPLT3.0
+    role: secondary_unique_residual_thai_web_and_codeswitch
+    priority: P0
+    license_policy: WEB_NO_REDISTRIBUTION
+    download_mode: pinned_language_shards_stream
+    expected_bytes: {value: null, unit: bytes, evidence: UNKNOWN_THAI_SPECIFIC}
+    expected_documents: {value: null, evidence: UNKNOWN_THAI_SPECIFIC}
+    expected_tokens: {value: null, evidence: RECOUNT_WITH_REFERENCE_TOKENIZER}
+    language_domain: [th, general_web, historical_web, codeswitch]
+    sampling_target:
+      routes:
+        - {component: language.thai_web, share_of_component: 0.25}
+        - {component: language.thai_dialogue, share_of_component: 0.15}
+        - {component: language.bilingual_codeswitch, share_of_component: 0.50}
+    cross_dedup_family: thai_common_crawl
+    benchmark_exclusions: *all_eval_families
+    required_filters: [quality_band_top_first, thai_lid_and_codeswitch_routing, machine_translation_suspicion, pii, global_url_exact_normalized_minhash]
+    metadata_required: *text_metadata
+    status: LICENSE_REVIEW
+
+  - name: fineweb2_thai_reservoir
+    family: common_crawl_fineweb2
+    version_revision: af9c13333eb981300149d5ca60a8e9d659b276b9
+    url_hf_repo: https://huggingface.co/datasets/HuggingFaceFW/fineweb-2
+    role: fallback_unique_residual_only
+    priority: P1
+    license_policy: WEB_NO_REDISTRIBUTION
+    download_mode: pinned_tha_Thai_shards_stream
+    expected_bytes: {value: 69.91, unit: GB_on_disk, evidence: DOCUMENTED_CURRENT_CARD}
+    expected_documents: {value: 35897000, evidence: DOCUMENTED_CURRENT_CARD}
+    expected_tokens: {value: null, evidence: "UNKNOWN: incompatible word counts; recount"}
+    language_domain: [th, general_web]
+    sampling_target:
+      routes:
+        - {component: language.thai_web, share_of_component: 0.05}
+    cross_dedup_family: thai_common_crawl
+    benchmark_exclusions: *all_eval_families
+    required_filters: [dedup_against_wangchanlion_before_admission, thai_lid, machine_translation_suspicion, global_url_exact_normalized_minhash]
+    metadata_required: *text_metadata
+    status: PILOT_ONLY
+
+  - name: gneissweb
+    family: common_crawl_fineweb_v1_1_gneiss
+    version_revision: b5c2e831a158fc0a1c1bdc74fa7370365a9f1311
+    url_hf_repo: https://huggingface.co/datasets/ibm-granite/GneissWeb
+    role: primary_english_web
+    priority: P0
+    license_policy: WEB_NO_REDISTRIBUTION
+    download_mode: hf_stream_pinned_parquet_shards
+    expected_bytes: {value: null, evidence: UNKNOWN_FOR_SELECTED_BANDS}
+    expected_documents: {value: null, evidence: UNKNOWN_FOR_SELECTED_BANDS}
+    expected_tokens: {value: 10, unit: trillion_plus, tokenizer: upstream_unspecified_here, evidence: DOCUMENTED_RECIPE_SCALE}
+    language_domain: [en, general_web, educational, technical, qa]
+    sampling_target:
+      routes:
+        - {component: language.english_web, share_of_component: 0.75}
+        - {component: language.english_dialogue, share_of_component: 0.20}
+        - {component: language.english_technical, share_of_component: 0.35}
+        - {component: language.english_government_legal_economic, share_of_component: 0.30}
+        - {component: knowledge.general_educational_web, share_of_component: 0.25}
+        - {component: knowledge.natural_qa_explanation, share_of_component: 0.60}
+    cross_dedup_family: english_common_crawl
+    benchmark_exclusions: *all_eval_families
+    required_filters: [quality_band_selection, web_rights_risk_tag, pii, synthetic_web_suspicion, global_url_exact_normalized_minhash]
+    metadata_required: *text_metadata
+    status: LICENSE_REVIEW
+
+  - name: dclm_baseline_unique_residual
+    family: common_crawl_dclm
+    version_revision: a3b142c183aebe5af344955ae20836eb34dcf69b
+    url_hf_repo: https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0
+    role: secondary_english_web_distribution
+    priority: P0
+    license_policy: WEB_NO_REDISTRIBUTION
+    download_mode: hf_stream_pinned_shards
+    expected_bytes: {value: null, evidence: UNKNOWN_SELECTED_RESIDUAL}
+    expected_documents: {value: 3, unit: billion_approx, evidence: DOCUMENTED_APPROXIMATE}
+    expected_tokens: {value: 3.8, unit: trillion_approx, tokenizer: upstream, evidence: DOCUMENTED_APPROXIMATE}
+    language_domain: [en, general_web, technical]
+    sampling_target:
+      routes:
+        - {component: language.english_web, share_of_component: 0.25}
+        - {component: language.english_dialogue, share_of_component: 0.20}
+        - {component: language.english_technical, share_of_component: 0.20}
+        - {component: knowledge.general_educational_web, share_of_component: 0.20}
+        - {component: knowledge.natural_qa_explanation, share_of_component: 0.40}
+    cross_dedup_family: english_common_crawl
+    benchmark_exclusions: *all_eval_families
+    required_filters: [dedup_against_gneiss_first, web_rights_risk_tag, pii, global_url_exact_normalized_minhash]
+    metadata_required: *text_metadata
+    status: LICENSE_REVIEW
+
+  - name: fineweb_edu_unique_residual
+    family: common_crawl_fineweb_v1_fineweb_edu
+    version_revision: PIN_HF_COMMIT_BEFORE_DOWNLOAD
+    url_hf_repo: https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu
+    role: educational_residual_not_full_additive_corpus
+    priority: P1
+    license_policy: WEB_NO_REDISTRIBUTION
+    download_mode: hf_stream_pinned_score_band
+    expected_bytes: {value: null, evidence: UNKNOWN_SELECTED_RESIDUAL}
+    expected_documents: {value: null, evidence: UNKNOWN_SELECTED_RESIDUAL}
+    expected_tokens: {value: 1.3, unit: trillion, tokenizer: upstream, evidence: DOCUMENTED_FULL_HIGH_QUALITY_SET}
+    language_domain: [en, educational, stem]
+    sampling_target:
+      routes:
+        - {component: knowledge.general_educational_web, share_of_component: 0.55}
+    cross_dedup_family: fineweb_v1_derivatives
+    benchmark_exclusions: *all_eval_families
+    required_filters: [dedup_against_gneiss_before_admission, educational_style_balance, web_rights_risk_tag, global_exact_normalized_minhash]
+    metadata_required: *text_metadata
+    status: LICENSE_REVIEW
+
+  - name: common_pile_open_prose_components
+    family: openly_licensed_public_domain_multisource
+    version_revision: sha256:b6dfc7093bc1a24578cd1fa6f7a4f6590ebc64e05bb1b297d1445ccaf283aff4
+    url_hf_repo: https://huggingface.co/common-pile
+    role: rights_clear_english_prose_longform_technical_government_qa
+    priority: P0
+    license_policy: OPEN_ATTRIBUTION
+    download_mode: component_selective_snapshot
+    expected_bytes: {value: 8, unit: TB_total_collection_approx, evidence: DOCUMENTED}
+    expected_documents: {value: null, evidence: COMPONENT_DEPENDENT}
+    expected_tokens: {value: null, evidence: RECOUNT_SELECTED_COMPONENTS}
+    language_domain: [en, books, educational, academic, legal, transcripts, technical, qa]
+    sampling_target:
+      routes:
+        - {component: language.english_longform, share_of_component: 0.65}
+        - {component: language.english_dialogue, share_of_component: 0.60}
+        - {component: language.english_technical, share_of_component: 0.45}
+        - {component: language.english_government_legal_economic, share_of_component: 0.70}
+        - {component: knowledge.textbooks_longform, share_of_component: 0.70}
+        - {component: knowledge.science_explanatory, share_of_component: 0.25}
+        - {component: knowledge.cs_theory, share_of_component: 0.40}
+        - {component: knowledge.government_legal_economic, share_of_component: 0.60}
+    cross_dedup_family: open_curated_mixture
+    benchmark_exclusions: *all_eval_families
+    required_filters: [component_allowlist, per_record_license, source_boilerplate, work_level_dedup, global_exact_normalized_minhash]
+    metadata_required: *text_metadata
+    status: APPROVED
+
+  - name: wikimedia_wikipedia_wikisource_direct
+    family: wikimedia
+    version_revision: wikimedia-dump-20260801
+    url_hf_repo: https://dumps.wikimedia.org/
+    role: encyclopedic_thai_english_and_rights_checked_longform
+    priority: P0
+    license_policy: OPEN_ATTRIBUTION
+    download_mode: direct_dump_multistream
+    expected_bytes: {value: null, evidence: DYNAMIC_DUMP_RECOUNT}
+    expected_documents: {value: null, evidence: DYNAMIC_DUMP_RECOUNT}
+    expected_tokens: {value: null, evidence: RECOUNT_WITH_REFERENCE_TOKENIZER}
+    language_domain: [th, en, encyclopedic, long_form]
+    sampling_target:
+      routes:
+        - {component: language.thai_longform, share_of_component: 0.40}
+        - {component: knowledge.wikipedia_wikidata, share_of_component: 0.85}
+        - {component: knowledge.thai_knowledge, share_of_component: 0.40}
+    cross_dedup_family: wikimedia_reuse
+    benchmark_exclusions: *all_eval_families
+    required_filters: [namespace_filter, template_and_reference_cleanup, revision_pin, page_and_section_dedup, attribution_capture, benchmark_scan]
+    metadata_required: [page_id, revision_id, title, namespace, dump_date, source_url, content_license, attribution]
+    status: APPROVED
+
+  - name: wikidata_snapshot
+    family: wikimedia_wikidata_cc0
+    version_revision: wikidata-20260805-all-json
+    url_hf_repo: https://www.wikidata.org/wiki/Wikidata:Database_download
+    role: structured_factual_grounding_and_bilingual_entity_bridge
+    priority: P0
+    license_policy: OPEN_PUBLIC_DOMAIN
+    download_mode: direct_json_dump_then_deterministic_verbalization
+    expected_bytes: {value: null, evidence: DYNAMIC_DUMP}
+    expected_documents: {value: null, evidence: ENTITY_STATEMENT_DEPENDENT}
+    expected_tokens: {value: null, evidence: GENERATED_AND_RECOUNTED}
+    language_domain: [th, en, structured_knowledge]
+    sampling_target:
+      routes:
+        - {component: knowledge.wikipedia_wikidata, share_of_component: 0.15}
+        - {component: specialized.wikidata_verbalization, share_of_component: 1.00}
+    cross_dedup_family: wikimedia_reuse
+    benchmark_exclusions: *all_eval_families
+    required_filters: [truthy_or_rank_policy, qualifier_reference_retention, entity_split, template_diversity, exact_fact_traceability]
+    metadata_required: [entity_id, statement_id, property_id, qualifier_ids, reference_ids, dump_date, labels_by_language]
+    status: APPROVED
+
+  - name: project_gutenberg_and_wikisource_rights_filtered
+    family: public_domain_books_and_wikimedia_longform
+    version_revision: 3cdf6879c807f4e4e063f2ceb23bc268d8c29ab7
+    url_hf_repo: https://www.gutenberg.org/
+    role: long_form_books_and_textbooks
+    priority: P1
+    license_policy: OPEN_ATTRIBUTION
+    download_mode: catalog_then_item_level_rights_filter
+    expected_bytes: {value: null, evidence: SELECTED_WORKS_UNKNOWN}
+    expected_documents: {value: null, evidence: SELECTED_WORKS_UNKNOWN}
+    expected_tokens: {value: null, evidence: RECOUNT_AFTER_WORK_DEDUP}
+    language_domain: [en, th, books, nonfiction, historical]
+    sampling_target:
+      routes:
+        - {component: language.english_longform, share_of_component: 0.35}
+        - {component: knowledge.textbooks_longform, share_of_component: 0.30}
+    cross_dedup_family: books_work_edition
+    benchmark_exclusions: *all_eval_families
+    required_filters: [territory_and_item_rights_review, remove_gutenberg_boilerplate, work_and_edition_dedup, ocr_quality]
+    metadata_required: [work_id, edition_id, author, publication_date, rights_status, source_url]
+    status: LICENSE_REVIEW
+
+  - name: pes2o
+    family: s2orc_to_pes2o
+    version_revision: 636a503e44a3ca1b58e01fb61eab0825cd574de0
+    url_hf_repo: https://huggingface.co/datasets/allenai/peS2o
+    role: primary_field_balanced_academic
+    priority: P0
+    license_policy: OPEN_ATTRIBUTION
+    download_mode: hf_snapshot_pinned
+    expected_bytes: {value: null, evidence: UNKNOWN_PINNED_RELEASE}
+    expected_documents: {value: 40, unit: million_approx, evidence: DOCUMENTED}
+    expected_tokens: {value: null, evidence: RECOUNT_WITH_REFERENCE_TOKENIZER}
+    language_domain: [en, academic, stem]
+    sampling_target:
+      routes:
+        - {component: knowledge.academic_papers, share_of_component: 0.80}
+        - {component: knowledge.science_explanatory, share_of_component: 0.60}
+        - {component: knowledge.cs_theory, share_of_component: 0.50}
+    cross_dedup_family: scholarly_s2orc
+    benchmark_exclusions: *all_eval_families
+    required_filters: [field_balanced_sampler, strip_references_and_boilerplate, equation_ocr_quality, paper_identity_dedup, license_recheck]
+    metadata_required: [paper_id, doi_arxiv_pmc_ids, title, authors, venue, publication_timestamp, field, content_license]
+    status: APPROVED
+
+  - name: pmc_oa_cc0_ccby_residual
+    family: pmc_open_access
+    version_revision: pmc-oa-inventory-2026-08-08T01-00Z
+    url_hf_repo: https://pmc.ncbi.nlm.nih.gov/tools/openftlist/
+    role: biomedical_chemistry_unique_residual
+    priority: P1
+    license_policy: OPEN_ATTRIBUTION
+    download_mode: oa_package_selective_by_article_license
+    expected_bytes: {value: null, evidence: DYNAMIC_SELECTED_SUBSET}
+    expected_documents: {value: null, evidence: DYNAMIC_SELECTED_SUBSET}
+    expected_tokens: {value: null, evidence: RECOUNT_AFTER_PES2O_DEDUP}
+    language_domain: [en, biomedical, chemistry, academic]
+    sampling_target:
+      routes:
+        - {component: knowledge.academic_papers, share_of_component: 0.20}
+        - {component: knowledge.science_explanatory, share_of_component: 0.15}
+    cross_dedup_family: scholarly_s2orc
+    benchmark_exclusions: *all_eval_families
+    required_filters: [cc0_ccby_only_v1, dedup_against_pes2o_by_doi_pmcid_hash, strip_references_supplements_tables, field_cap_biomedicine]
+    metadata_required: [pmcid, doi, article_license, journal, publication_timestamp, source_url]
+    status: APPROVED
+
+  - name: finemath_4plus
+    family: common_crawl_finemath_quality_tiers
+    version_revision: e92b25a616738fe95dc186b64dfb19f9c8525594
+    url_hf_repo: https://huggingface.co/datasets/HuggingFaceTB/finemath
+    role: primary_natural_mathematics
+    priority: P0
+    license_policy: WEB_NO_REDISTRIBUTION
+    download_mode: hf_snapshot_or_stream_4plus_only
+    expected_bytes: {value: null, evidence: UNKNOWN_PINNED_CONFIG}
+    expected_documents: {value: 6.7, unit: million, evidence: DOCUMENTED}
+    expected_tokens: {value: 9.6, unit: billion, tokenizer: upstream, evidence: DOCUMENTED}
+    language_domain: [en, mathematics, reasoning]
+    sampling_target:
+      routes:
+        - {component: knowledge.natural_mathematics, share_of_component: 0.70}
+    cross_dedup_family: common_crawl_math
+    benchmark_exclusions: *all_eval_families
+    required_filters: [use_4plus_not_add_3plus, latex_normalization_for_dedup, solution_and_problem_fingerprints, global_exact_normalized_minhash]
+    metadata_required: *text_metadata
+    status: LICENSE_REVIEW
+
+  - name: mathpile_commercial_unique_residual
+    family: mathpile_multisource_commercial
+    version_revision: 7d97387880ffca4f70bad1b75c9a1ff87aa90104
+    url_hf_repo: https://huggingface.co/datasets/GAIR/MathPile_Commercial
+    role: secondary_math_textbook_lecture_residual
+    priority: P0
+    license_policy: OPEN_ATTRIBUTION
+    download_mode: component_selective_snapshot
+    expected_bytes: {value: null, evidence: UNKNOWN_SELECTED_COMPONENTS}
+    expected_documents: {value: null, evidence: UNKNOWN_SELECTED_COMPONENTS}
+    expected_tokens: {value: 9.2, unit: billion_approx, tokenizer: upstream, evidence: DOCUMENTED_FULL_SET}
+    language_domain: [en, mathematics, textbooks, lecture_notes, qa]
+    sampling_target:
+      routes:
+        - {component: knowledge.natural_mathematics, share_of_component: 0.30}
+    cross_dedup_family: multisource_math
+    benchmark_exclusions: *all_eval_families
+    required_filters: [per_component_license, cross_dedup_wikipedia_arxiv_stackexchange_common_crawl, rerun_2026_benchmark_registry]
+    metadata_required: *text_metadata
+    status: APPROVED
+
+  - name: mathlib4
+    family: lean_formal_math
+    version_revision: 905b95818eb32af7874a58b427f50c1711a5e96c
+    url_hf_repo: https://github.com/leanprover-community/mathlib4
+    role: small_formal_reasoning_anchor
+    priority: P0
+    license_policy: CODE_STRICT_V1
+    download_mode: git_clone_pinned_commit
+    expected_bytes: {value: null, evidence: MEASURE_AT_PIN}
+    expected_documents: {value: null, evidence: DEFINE_BY_MODULE_OR_DECLARATION}
+    expected_tokens: {value: null, evidence: RECOUNT}
+    language_domain: [lean, formal_mathematics]
+    sampling_target:
+      routes:
+        - {component: knowledge.cs_theory, share_of_component: 0.10}
+    cross_dedup_family: formal_math
+    benchmark_exclusions: *all_eval_families
+    required_filters: [lean_parse, preserve_module_dependencies, theorem_family_split, benchmark_scan]
+    metadata_required: *code_metadata
+    status: APPROVED
+
+  - name: the_stack_v2_train_smol_ids_materialized
+    family: github_software_heritage_stack_v2
+    version_revision: d54939b9c178ca392f68fae3612ab20c15c673ac
+    url_hf_repo: https://huggingface.co/datasets/bigcode/the-stack-v2-train-smol-ids
+    role: retired_optional_stack_v2_ab_probe_only
+    priority: AVOID
+    license_policy: CODE_STRICT_V1
+    download_mode: optional_metadata_probe_only_no_swh_dependency
+    expected_bytes: {value: null, evidence: UNKNOWN_AFTER_STRICT_LICENSE_MATERIALIZATION}
+    expected_documents: {value: null, evidence: UNKNOWN_AFTER_STRICT_LICENSE_MATERIALIZATION}
+    expected_tokens: {value: 525.5, unit: billion, tokenizer: StarCoder2, evidence: DOCUMENTED_FULL_TRAIN_SMOL}
+    language_domain: [code, repository, tests, docs, config_build]
+    sampling_target:
+      routes:
+        - {component: code.source, share_of_component: 1.00}
+        - {component: code.repository_context, share_of_component: 1.00}
+        - {component: code.tests, share_of_component: 1.00}
+        - {component: code.docs, share_of_component: 0.85}
+        - {component: code.config_build, share_of_component: 1.00}
+    cross_dedup_family: github_code
+    benchmark_exclusions: *all_eval_families
+    required_filters: [repo_path_file_spdx_gate, vendor_third_party_generated_minified_lockfile_binary, secrets_pii_malware, parseability, fork_tree_exact_normalized_ast_minhash]
+    metadata_required: *code_metadata
+    # The source is retired from the pilot, but AVOID is not a valid
+    # SourceManifest status. Keep the machine-readable status fail-closed and
+    # express the retirement through priority/metadata instead.
+    status: BLOCKED
+    retired_from_pilot: true
+    retirement_reason: current_code_recipe_uses_verified_project_codenet_commitpack_codesearchnet_and_approved_repository_neighborhoods
+
+  - name: codesearchnet_license_audited
+    family: github_code_text_pairs
+    version_revision: 106e827405c968597da938f6b373d30183918869
+    url_hf_repo: https://github.com/github/CodeSearchNet
+    role: code_documentation_grounding_residual
+    priority: P1
+    license_policy: CODE_STRICT_V1
+    download_mode: release_then_upstream_license_audit
+    expected_bytes: {value: null, evidence: UNKNOWN_AUDITED_SUBSET}
+    expected_documents: {value: 2, unit: million_pairs_approx, evidence: DOCUMENTED_FULL_SET}
+    expected_tokens: {value: null, evidence: RECOUNT}
+    language_domain: [python, javascript, ruby, go, java, php, documentation]
+    sampling_target:
+      routes:
+        - {component: code.docs, share_of_component: 0.15}
+    cross_dedup_family: github_code
+    benchmark_exclusions: *all_eval_families
+    required_filters: [upstream_repository_license, dedup_against_corrected_physical_plan, docstring_code_alignment, repository_split]
+    metadata_required: *code_metadata
+    status: LICENSE_REVIEW
+
+  - name: commitpack_strict_allowlist
+    family: github_git_history_commitpack
+    version_revision: 5eee2c845bf88dbffcafedb6e80d2a72a43fe575+meta:309d09e16b72f4c7056aa8ada7e2feddd6a7c180
+    url_hf_repo: https://huggingface.co/datasets/bigcode/commitpack
+    role: commits_diffs_edit_intent
+    priority: P1
+    license_policy: CODE_STRICT_V1
+    download_mode: hf_stream_with_metadata_join
+    expected_bytes: {value: 4, unit: TB_approx, evidence: DOCUMENTED_FULL_SET}
+    expected_documents: {value: null, evidence: RECOUNT_SELECTED_ALLOWLIST}
+    expected_tokens: {value: null, evidence: RECOUNT}
+    language_domain: [code, commits, diffs, repair]
+    sampling_target:
+      routes:
+        - {component: code.commits_diffs, share_of_component: 1.00}
+    cross_dedup_family: github_history
+    benchmark_exclusions: *all_eval_families
+    required_filters: [repo_path_file_spdx_gate, commit_identity_dedup, temporal_input_cutoff, benchmark_commit_issue_identity, secret_pii]
+    metadata_required: [origin_url, repository_id, parent_commit, commit_sha, author_time, committer_time, paths, before_hash, after_hash, diff, message, license_snapshot]
+    status: LICENSE_REVIEW
+
+  - name: starcoder2_extras_selected_pr_issue
+    family: github_issues_prs_starcoder2_extras
+    version_revision: 1ba0d4f31e4c3b6d8586505669841432a19b8c16
+    url_hf_repo: https://huggingface.co/datasets/bigcode/starcoder2data-extras
+    role: selected_issue_pr_review_only_no_lhq
+    priority: P1
+    license_policy: OPEN_ATTRIBUTION
+    download_mode: selected_configs_only
+    expected_bytes: {value: 151, unit: GB_full_release_approx, evidence: DOCUMENTED}
+    expected_documents: {value: 51.6, unit: million_rows_full_release_approx, evidence: DOCUMENTED}
+    expected_tokens: {value: null, evidence: SELECTED_CONFIGS_RECOUNT}
+    language_domain: [code, issues, pull_requests, review]
+    sampling_target:
+      routes:
+        - {component: code.issues_pr_review, share_of_component: 0.60}
+    cross_dedup_family: github_discussion
+    benchmark_exclusions: *all_eval_families
+    required_filters: [block_lhq_apps_codecontests, issue_prose_rights_review, temporal_leakage_cutoff, repo_issue_pr_commit_identity_dedup, pii]
+    metadata_required: [repository_id, base_commit, head_commit, issue_id, pull_request_id, timestamps, participants_anonymized, paths, review_state, source_url]
+    status: BLOCKED
+    policy_decision: REPLACE_WITH_CHANGE_COMMITPACK_PENDING_D8_RECIPE_FINALIZATION
+
+  - name: project_codenet
+    family: aizu_atcoder_codenet
+    version_revision: 69f2f118f3f8e92e1a748b6dc6e7719efbab35e1
+    url_hf_repo: https://github.com/IBM/Project_CodeNet
+    role: algorithmic_and_execution_anchor
+    priority: P0
+    license_policy: OPEN_ATTRIBUTION
+    download_mode: official_release_snapshot
+    expected_bytes: {value: 8343137473, evidence: VERIFIED_CANONICAL_ARCHIVE}
+    archive_sha256: 7e96620307f874269a62cc0225f2a5a13d2de2b3c368cf61319c87ec276620fb
+    member_manifest_sha256: c394d64f7314477e7363dacce8d55cda45374d00eb61d53517edeb10ad7d4028
+    expected_documents: {value: 13916868, evidence: DOCUMENTED_SUBMISSIONS}
+    expected_tokens: {value: null, evidence: RECOUNT}
+    language_domain: [code, algorithms, execution]
+    sampling_target:
+      routes:
+        - {component: code.algorithmic, share_of_component: 1.00}
+        - {component: code.execution, share_of_component: 0.50}
+    cross_dedup_family: codenet
+    benchmark_exclusions: *all_eval_families
+    required_filters: [problem_id_holdout_before_views, submission_hash_dedup, status_validation, language_cap, no_problem_cross_split]
+    metadata_required: [problem_id, submission_id, language, status, cpu_time, memory, code_size, problem_timestamp]
+    status: APPROVED
+    pilot_materializations:
+      - id: code_project_codenet_source_manifest
+        target_raw_bytes: 2700000000
+        selection_unit: problem_group
+        exclusion: disjoint_from_repair_project_codenet_problem_groups
+        archive_sha256: 7e96620307f874269a62cc0225f2a5a13d2de2b3c368cf61319c87ec276620fb
+        member_manifest_sha256: c394d64f7314477e7363dacce8d55cda45374d00eb61d53517edeb10ad7d4028
+        manifest_summary_sha256: daca4ecfba1579f84899358e38cd49da15a2818237a6af7671253922b2b41e2b
+        evidence: D:/PQode/M17Pilot/raw_cache/external_closure_evidence/heavy_acquisition/manifests/project_codenet_manifest_summary.json
+
+  - name: runbugrun
+    family: codenet_to_runbugrun
+    version_revision: bbac70b7ae7331d87892e861356cf133476bc938
+    url_hf_repo: https://github.com/giganticode/run_bug_run
+    role: executable_buggy_fixed_repair_anchor
+    priority: P0
+    license_policy: OPEN_ATTRIBUTION
+    download_mode: official_release_plus_execution_images
+    expected_bytes: {value: null, evidence: MEASURE_PINNED_RELEASE}
+    expected_documents: {value: 700000, unit: pairs_more_than, evidence: DOCUMENTED_CURRENT_REPOSITORY}
+    expected_tokens: {value: null, evidence: RECOUNT}
+    language_domain: [code, tests, repair, execution]
+    sampling_target:
+      routes:
+        - {component: code.repair, share_of_component: 0.60}
+        - {component: code.execution, share_of_component: 0.30}
+    cross_dedup_family: codenet
+    benchmark_exclusions: *all_eval_families
+    required_filters: [exact_v2_codenet_pair_lineage_exception, exclude_problem_text_and_unapproved_test_origins, inherit_codenet_problem_holdout, pair_identity_dedup, sandbox_replay, verifier_pass, no_problem_cross_split]
+    metadata_required: [upstream_problem_id, buggy_hash, fixed_hash, tests, execution_environment, result_before, result_after]
+    status: APPROVED
+
+  - name: swe_gym_training_partition
+    family: github_issue_patch_executable_gym
+    version_revision: b681068ca20628c6987b7416cc4cf03f06b77ba5+data:bb94ed9e39bbeb96a7fcbfb533b80f25a7fd59cb
+    url_hf_repo: https://github.com/SWE-Gym/SWE-Gym
+    role: repository_repair_midtraining
+    priority: P1
+    license_policy: CODE_STRICT_V1
+    download_mode: official_release_then_per_repository_license_gate
+    expected_bytes: {value: null, evidence: ENVIRONMENT_DEPENDENT}
+    expected_documents: {value: 2400, unit: tasks_approx, evidence: DOCUMENTED}
+    expected_tokens: {value: null, evidence: RECOUNT_PACKED_CONTEXTS}
+    language_domain: [python, issue_to_patch, tests, repository]
+    sampling_target:
+      routes:
+        - {component: code.issues_pr_review, share_of_component: 0.20}
+        - {component: code.repair, share_of_component: 0.25}
+        - {component: code.execution, share_of_component: 0.10}
+    cross_dedup_family: github_swe_tasks
+    benchmark_exclusions: *all_eval_families
+    required_filters: [exclude_problem_statement_hints_and_all_issue_pr_prose_derivatives, independently_licensed_patch_and_test_fields_only, exclude_all_swe_bench_identities, per_repo_and_nearest_path_file_license, ancestry_split, temporal_input_cutoff, deterministic_test_replay]
+    metadata_required: [repository_id, base_commit, issue_id, patch, tests, image_digest, timestamps, content_licenses]
+    status: LICENSE_REVIEW
+    policy_decision: KEEP_WITH_RESTRICTIONS_SAFE_YIELD_AND_NEAREST_PATH_AUDIT_PENDING
+
+  - name: r2e_gym_training_partition
+    family: github_repository_executable_generated_tasks
+    version_revision: 0d94c4eb9431cd195c55a7ea3abd54006c9a1735+data:8d3163011f01f9393bb3dc7700497a79a8686ae5
+    url_hf_repo: https://github.com/R2E-Gym/R2E-Gym
+    role: repository_execution_and_repair_midtraining
+    priority: P1
+    license_policy: CODE_STRICT_V1
+    download_mode: official_release_then_per_repository_license_gate
+    expected_bytes: {value: null, evidence: ENVIRONMENT_DEPENDENT}
+    expected_documents: {value: 8100, unit: problems_more_than, evidence: DOCUMENTED}
+    expected_tokens: {value: null, evidence: RECOUNT_PACKED_CONTEXTS}
+    language_domain: [python, repository, tests, execution, synthetic_tasks]
+    sampling_target:
+      routes:
+        - {component: code.issues_pr_review, share_of_component: 0.20}
+        - {component: code.repair, share_of_component: 0.15}
+        - {component: code.execution, share_of_component: 0.10}
+    cross_dedup_family: github_swe_tasks
+    benchmark_exclusions: *all_eval_families
+    required_filters: [exclude_all_swe_bench_identities, seed_repo_license, generator_provenance, verifier_pass, ancestry_split]
+    metadata_required: [repository_id, base_commit, task_id, generator, patch, tests, image_digest, content_licenses]
+    status: BLOCKED
+    policy_decision: REPLACE_WITH_SYNTHETIC_CODE_MUTATION_REPAIR_PENDING_D8_RECIPE_FINALIZATION
+
+  - name: internally_generated_verified_derivatives
+    family: pqode_derived
+    version_revision: sha256:6084e4ff88e31403a38791f3c22d0b672b48fd39dfd088568ffa62dc664045d0
+    url_hf_repo: null
+    role: wikidata_text_grounded_education_math_code_repair_execution
+    priority: P1
+    license_policy: SYNTHETIC_VERIFIED
+    download_mode: generate_locally_after_registry_and_seed_approval
+    expected_bytes: {value: null, evidence: OUTPUT_BUDGET_DRIVEN}
+    expected_documents: {value: null, evidence: OUTPUT_BUDGET_DRIVEN}
+    expected_tokens: {value: null, evidence: TARGET_5_PERCENT_OF_EXPOSURES}
+    language_domain: [th, en, knowledge, math, code, repair, execution]
+    sampling_target:
+      routes:
+        - {component: code.synthetic_verified, share_of_component: 1.00}
+        - {component: specialized.grounded_educational, share_of_component: 1.00}
+        - {component: specialized.factual_transformations, share_of_component: 1.00}
+        - {component: specialized.verified_math_reasoning, share_of_component: 1.00}
+    cross_dedup_family: synthetic_by_seed_and_prompt
+    benchmark_exclusions: *all_eval_families
+    required_filters: [registry_scan_before_seed_selection, seed_family_split, generator_revision, deterministic_or_retrieval_verifier, semantic_diversity_cap, post_generation_registry_scan]
+    metadata_required: [seed_document_ids, seed_licenses, generator_model, generator_revision, prompt_hash, verifier, verifier_revision, verification_result]
+    status: APPROVED
+
+  - name: common_corpus_reservoir
+    family: openly_licensed_multilingual_common_corpus
+    version_revision: PIN_RELEASE_AND_AUDIT_THAI_ENGLISH_COMPOSITION
+    url_hf_repo: https://huggingface.co/datasets/PleIAs/common_corpus
+    role: optional_rights_clear_unique_residual
+    priority: P2
+    license_policy: OPEN_ATTRIBUTION
+    download_mode: pilot_selected_language_source_shards
+    expected_bytes: {value: null, evidence: UNKNOWN_SELECTED}
+    expected_documents: {value: null, evidence: UNKNOWN_SELECTED}
+    expected_tokens: {value: 2, unit: trillion_approx_total, tokenizer: upstream, evidence: DOCUMENTED_APPROXIMATE}
+    language_domain: [th, en, open_licensed]
+    sampling_target: {routes: []}
+    cross_dedup_family: open_curated_mixture
+    benchmark_exclusions: *all_eval_families
+    required_filters: [thai_quality_audit, source_license, global_cross_dedup]
+    metadata_required: *text_metadata
+    status: PILOT_ONLY
+
+  - name: nemotron_cc_math_4plus_reservoir
+    family: common_crawl_nemotron_math
+    version_revision: 397a2502f2028c659ba411a6c4935b464a7f03aa
+    url_hf_repo: https://huggingface.co/datasets/nvidia/Nemotron-CC-Math-v1
+    role: optional_math_residual_after_finemath_mathpile
+    priority: P2
+    license_policy: WEB_NO_REDISTRIBUTION
+    download_mode: gated_selected_config
+    expected_bytes: {value: null, evidence: UNKNOWN_SELECTED}
+    expected_documents: {value: null, evidence: UNKNOWN_SELECTED}
+    expected_tokens: {value: 52, unit: billion_4plus, tokenizer: upstream, evidence: DOCUMENTED}
+    language_domain: [en, mathematics]
+    sampling_target: {routes: []}
+    cross_dedup_family: common_crawl_math
+    benchmark_exclusions: *all_eval_families
+    required_filters: [terms_review, dedup_against_finemath_mathpile, benchmark_scan]
+    metadata_required: *text_metadata
+    status: PILOT_ONLY
+
+  - name: openwebmath_reservoir
+    family: common_crawl_openwebmath
+    version_revision: PIN_HF_COMMIT_IF_PROMOTED
+    url_hf_repo: https://huggingface.co/datasets/open-web-math/open-web-math
+    role: optional_natural_math_residual_not_additive_with_proof_pile_2
+    priority: P2
+    license_policy: WEB_NO_REDISTRIBUTION
+    download_mode: bounded_overlap_probe_only
+    expected_bytes: {value: null, evidence: UNKNOWN_PINNED_RELEASE}
+    expected_documents: {value: 6.3, unit: million, evidence: DOCUMENTED}
+    expected_tokens: {value: 14.7, unit: billion, tokenizer: upstream, evidence: DOCUMENTED}
+    language_domain: [en, mathematics, reasoning]
+    sampling_target: {routes: []}
+    cross_dedup_family: common_crawl_math
+    benchmark_exclusions: *all_eval_families
+    required_filters: [dedup_against_finemath_mathpile, stackexchange_content_risk, math_benchmark_scan, no_proof_pile_2_owm_component]
+    metadata_required: *text_metadata
+    status: PILOT_ONLY
+
+  - name: megamath_reservoir
+    family: common_crawl_math_code_synthetic_megamath
+    version_revision: PIN_HF_COMMIT_AND_SUBSPLIT_PROVENANCE_IF_PROMOTED
+    url_hf_repo: https://huggingface.co/datasets/LLM360/MegaMath
+    role: last_resort_math_scale_with_natural_code_synthetic_separated
+    priority: P2
+    license_policy: WEB_NO_REDISTRIBUTION
+    download_mode: bounded_provenance_rich_subsplits_only
+    expected_bytes: {value: null, evidence: UNKNOWN_SELECTED_SUBSPLITS}
+    expected_documents: {value: null, evidence: UNKNOWN_SELECTED_SUBSPLITS}
+    expected_tokens: {value: 371.6, unit: billion_total_reported, tokenizer: upstream, evidence: DOCUMENTED}
+    language_domain: [en, mathematics, code, synthetic]
+    sampling_target: {routes: []}
+    cross_dedup_family: common_crawl_math
+    benchmark_exclusions: *all_eval_families
+    required_filters: [split_natural_code_synthetic, generator_and_seed_provenance, dedup_against_primary_math, benchmark_scan]
+    metadata_required: *text_metadata
+    status: PILOT_ONLY
+
+  - name: arxiv_explicit_cc_pd_residual
+    family: arxiv
+    version_revision: PIN_METADATA_AND_SOURCE_SNAPSHOT
+    url_hf_repo: https://arxiv.org/
+    role: optional_academic_residual_only
+    priority: P2
+    license_policy: OPEN_ATTRIBUTION
+    download_mode: metadata_first_explicit_license_allowlist
+    expected_bytes: {value: null, evidence: UNKNOWN_AFTER_LICENSE_AND_PES2O_DEDUP}
+    expected_documents: {value: null, evidence: UNKNOWN_AFTER_LICENSE_AND_PES2O_DEDUP}
+    expected_tokens: {value: null, evidence: RECOUNT}
+    language_domain: [en, academic, stem, math]
+    sampling_target: {routes: []}
+    cross_dedup_family: scholarly_s2orc
+    benchmark_exclusions: *all_eval_families
+    required_filters: [explicit_cc_or_public_domain_only, dedup_against_pes2o_mathpile, latex_pdf_extraction_quality]
+    metadata_required: [arxiv_id, version, explicit_license, authors, title, categories, timestamps, source_url]
+    status: LICENSE_REVIEW
+
+  - name: culturax_thai_residual
+    family: mc4_oscar_to_culturax
+    version_revision: PIN_HF_COMMIT
+    url_hf_repo: https://huggingface.co/datasets/uonlp/CulturaX
+    role: last_resort_thai_domain_time_gap_fill
+    priority: P2
+    license_policy: WEB_NO_REDISTRIBUTION
+    download_mode: selected_thai_shards_only
+    expected_bytes: {value: null, evidence: UNKNOWN_SELECTED}
+    expected_documents: {value: 20960550, evidence: DOCUMENTED_FULL_THAI}
+    expected_tokens: {value: 15.717, unit: billion, tokenizer: upstream, evidence: DOCUMENTED_FULL_THAI}
+    language_domain: [th, general_web]
+    sampling_target: {routes: []}
+    cross_dedup_family: thai_common_crawl_legacy
+    benchmark_exclusions: *all_eval_families
+    required_filters: [only_unique_after_mangosteen_hplt_fineweb2, thai_reclean, global_dedup]
+    metadata_required: *text_metadata
+    status: PILOT_ONLY
+
+  - name: openstax_current
+    family: openstax_textbooks
+    version_revision: CURRENT_EDITIONS
+    url_hf_repo: https://openstax.org/
+    role: do_not_acquire_for_commercial_training_without_separate_permission
+    priority: BLOCKED
+    license_policy: CC_BY_NC_SA_BLOCK
+    download_mode: none
+    expected_bytes: {value: null, evidence: NOT_APPLICABLE}
+    expected_documents: {value: null, evidence: NOT_APPLICABLE}
+    expected_tokens: {value: null, evidence: NOT_APPLICABLE}
+    language_domain: [en, textbooks, stem]
+    sampling_target: {routes: []}
+    cross_dedup_family: textbooks
+    benchmark_exclusions: *all_eval_families
+    required_filters: [separate_commercial_permission_required]
+    metadata_required: []
+    status: BLOCKED
+
+  - name: stackexchange_current_official_dump
+    family: stackexchange
+    version_revision: CURRENT_DOWNLOAD_FLOW_2026
+    url_hf_repo: https://archive.org/details/stackexchange
+    role: do_not_use_via_current_no_llm_training_affirmation
+    priority: BLOCKED
+    license_policy: ACCESS_TERMS_BLOCK
+    download_mode: none
+    expected_bytes: {value: null, evidence: NOT_APPLICABLE}
+    expected_documents: {value: null, evidence: NOT_APPLICABLE}
+    expected_tokens: {value: null, evidence: NOT_APPLICABLE}
+    language_domain: [en, qa, code]
+    sampling_target: {routes: []}
+    cross_dedup_family: stackexchange_reuse
+    benchmark_exclusions: *all_eval_families
+    required_filters: [separate_authorization_required]
+    metadata_required: []
+    status: BLOCKED
+
+  - name: opensubtitles_wholesale
+    family: opus_opensubtitles
+    version_revision: CURRENT
+    url_hf_repo: https://opus.nlpl.eu/
+    role: dialogue_only_after_source_rights_review_never_wholesale
+    priority: BLOCKED
+    license_policy: UNDERLYING_SUBTITLE_RIGHTS_UNRESOLVED
+    download_mode: none
+    expected_bytes: {value: null, evidence: NOT_APPLICABLE}
+    expected_documents: {value: null, evidence: NOT_APPLICABLE}
+    expected_tokens: {value: null, evidence: NOT_APPLICABLE}
+    language_domain: [th, en, dialogue]
+    sampling_target: {routes: []}
+    cross_dedup_family: subtitles
+    benchmark_exclusions: *all_eval_families
+    required_filters: [source_level_rights_and_original_language_review]
+    metadata_required: []
+    status: BLOCKED
+
+  - name: proof_pile_2_full
+    family: redpajama_arxiv_openwebmath_algebraicstack
+    version_revision: CURRENT
+    url_hf_repo: https://huggingface.co/datasets/EleutherAI/proof-pile-2
+    role: avoid_full_mix_because_openwebmath_and_arxiv_are_derivatives_overlap
+    priority: AVOID
+    license_policy: MIXED_REVIEW
+    download_mode: none
+    expected_bytes: {value: null, evidence: NOT_APPLICABLE}
+    expected_documents: {value: null, evidence: NOT_APPLICABLE}
+    expected_tokens: {value: 55, unit: billion, tokenizer: upstream, evidence: DOCUMENTED_FULL_SET}
+    language_domain: [en, math, formal]
+    sampling_target: {routes: []}
+    cross_dedup_family: multisource_math
+    benchmark_exclusions: *all_eval_families
+    required_filters: [use_only_component_if_upstream_not_acquired]
+    metadata_required: []
+    status: BLOCKED
+
+  - name: stack_v1_codeparrot_full
+    family: github_legacy_code_aggregates
+    version_revision: CURRENT
+    url_hf_repo: https://huggingface.co/datasets/bigcode/the-stack
+    role: avoid_as_training_supply_use_only_overlap_audit_reference
+    priority: AVOID
+    license_policy: CODE_STRICT_V1
+    download_mode: metadata_or_small_overlap_probe_only
+    expected_bytes: {value: null, evidence: NOT_APPLICABLE_FULL}
+    expected_documents: {value: null, evidence: NOT_APPLICABLE_FULL}
+    expected_tokens: {value: null, evidence: NOT_APPLICABLE_FULL}
+    language_domain: [code]
+    sampling_target: {routes: []}
+    cross_dedup_family: github_code
+    benchmark_exclusions: *all_eval_families
+    required_filters: [never_mix_full_with_stack_v2]
+    metadata_required: []
+    status: BLOCKED
+
+  - name: legacy_raw_web_parents
+    family: mc4_oscar_cc100_madlad_raw_common_crawl
+    version_revision: VARIOUS
+    url_hf_repo: null
+    role: do_not_download_as_default_supply
+    priority: AVOID
+    license_policy: WEB_NO_REDISTRIBUTION
+    download_mode: none
+    expected_bytes: {value: null, evidence: NOT_APPLICABLE}
+    expected_documents: {value: null, evidence: NOT_APPLICABLE}
+    expected_tokens: {value: null, evidence: NOT_APPLICABLE}
+    language_domain: [th, en, web]
+    sampling_target: {routes: []}
+    cross_dedup_family: common_crawl_legacy
+    benchmark_exclusions: *all_eval_families
+    required_filters: [only_consider_proven_unique_gap_after_modern_sources]
+    metadata_required: []
+    status: BLOCKED

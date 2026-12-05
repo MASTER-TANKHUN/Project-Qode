@@ -1,0 +1,102 @@
+{
+  "schema": "PQodeKVCacheValidationV1",
+  "device": "cuda",
+  "torch": "2.6.0+cu124",
+  "models": {
+    "c_qtok": {
+      "mixer": "mla",
+      "prompt_tokens": 512,
+      "generated_tokens": 8,
+      "prefill_parity": {
+        "argmax_equal": true,
+        "max_abs_logit_difference": 1.430511474609375e-05
+      },
+      "decode_parity": {
+        "tokens_equal": true,
+        "reference_tokens": [
+          230,
+          299,
+          938,
+          2607,
+          2266,
+          293,
+          416,
+          9952
+        ],
+        "cached_tokens": [
+          230,
+          299,
+          938,
+          2607,
+          2266,
+          293,
+          416,
+          9952
+        ]
+      },
+      "timing": {
+        "uncached_decode_seconds": 0.0733098000055179,
+        "cached_prefill_seconds": 0.07759089997853152,
+        "cached_decode_seconds": 0.11497370002325624,
+        "uncached_tokens_per_second": 109.1259285852349,
+        "cached_tokens_per_second": 69.58113027920128,
+        "decode_speedup": 0.6376223431157665
+      },
+      "cache": {
+        "total_bytes": 3228160,
+        "layers": [
+          {
+            "layer": 0,
+            "kind": "mla",
+            "stored_tokens": 520,
+            "bytes": 403520
+          },
+          {
+            "layer": 1,
+            "kind": "mla",
+            "stored_tokens": 520,
+            "bytes": 403520
+          },
+          {
+            "layer": 2,
+            "kind": "mla",
+            "stored_tokens": 520,
+            "bytes": 403520
+          },
+          {
+            "layer": 3,
+            "kind": "mla",
+            "stored_tokens": 520,
+            "bytes": 403520
+          },
+          {
+            "layer": 4,
+            "kind": "mla",
+            "stored_tokens": 520,
+            "bytes": 403520
+          },
+          {
+            "layer": 5,
+            "kind": "mla",
+            "stored_tokens": 520,
+            "bytes": 403520
+          },
+          {
+            "layer": 6,
+            "kind": "mla",
+            "stored_tokens": 520,
+            "bytes": 403520
+          },
+          {
+            "layer": 7,
+            "kind": "mla",
+            "stored_tokens": 520,
+            "bytes": 403520
+          }
+        ]
+      },
+      "checkpoint": "C:\\Users\\OS\\3D Objects\\Project Qode\\pqode\\results\\m2_2arm_40m\\runs\\c_qtok_nokd_mb4_6000_retry1\\checkpoints\\step_000006000"
+    }
+  },
+  "all_decode_tokens_equal": true
+}

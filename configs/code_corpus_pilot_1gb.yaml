@@ -1,0 +1,16 @@
+schema_version: "1.0"
+pilot_id: corrected-1gb
+raw_budget_bytes: 1000000000
+all_physical_sources_required: true
+min_bytes_per_source: 8000000
+gates:
+  license_yield_min: 0.90
+  admitted_over_raw_min: 0.18
+  generated_vendor_max: 0.015
+  exact_duplicate_max: 0.005
+  near_duplicate_max: 0.03
+  protected_eval_hits: 0
+  parse_success_min: 0.97
+  admitted_bytes_range: [176000000, 306000000]
+  live_credentials: 0
+status: NOT_RUN

@@ -1,0 +1,26 @@
+{
+  "allocation_id": "synthetic_code_mutation_repair",
+  "generator_config": {
+    "immutable_revision": "sha256:34c458abaa4afe6029b88987dc894522d31dd92373e060342c8f9402025ddba8",
+    "prompt_template_sha256": "a4717e614a6e7241a906dcbed4881a705d7d41b494b1f9d33d8eeeb0fdc83b46",
+    "rights_inheritance": "inherit exact seed file/repository license and attribution; strict resolver remains mandatory",
+    "target_raw_bytes": 100000000,
+    "verifier": "compile_and_operator_mutation_check",
+    "verifier_revision": "sha256:6084e4ff88e31403a38791f3c22d0b672b48fd39dfd088568ffa62dc664045d0"
+  },
+  "generator_revision": "sha256:6084e4ff88e31403a38791f3c22d0b672b48fd39dfd088568ffa62dc664045d0",
+  "inputs": [
+    {
+      "dataset": "pqode_approved_repo_neighborhoods_v1",
+      "revision": "sha256:36d8e21864f118d9748237ba7d0d00e616fde82fec1484eaee6d18f60b38f68d",
+      "status": "APPROVED"
+    }
+  ],
+  "locator": "configs/m17_pilot_synthetic_freeze.yaml#code_mutation_repair",
+  "manifest_kind": "generated_materialization_plan",
+  "materializer": "data_pipeline.m17_execution.materialize_generated",
+  "metadata_only": true,
+  "schema_version": "1.0",
+  "source_dataset": "internally_generated_verified_derivatives",
+  "source_revision": "sha256:34c458abaa4afe6029b88987dc894522d31dd92373e060342c8f9402025ddba8"
+}

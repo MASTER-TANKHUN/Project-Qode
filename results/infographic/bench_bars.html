@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<title>PQode Bench Bars</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4f4f2;--ink:#141414;--muted:#55554f;--line:#d9d9d4;--signal:#ff2017}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans Thai',sans-serif;width:1200px;padding:40px 40px 28px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+header .l{display:flex;align-items:center;gap:16px}
+header img{height:58px;mix-blend-mode:multiply}
+h1{font-family:'Chakra Petch',sans-serif;font-size:32px;font-weight:700}
+h1 span{color:var(--signal)}
+.sub{color:var(--muted);font-size:15px}
+.hook{text-align:right;font-family:'Chakra Petch';line-height:1.1}
+.hook b{display:block;font-size:40px;color:var(--signal)}
+.hook small{font-family:'IBM Plex Sans Thai';font-size:14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 22px}
+.t h2{font-family:'Chakra Petch';font-size:20px;font-weight:700}
+.t p{color:var(--muted);font-size:13px;height:20px}
+.plot{position:relative;height:200px;margin-top:34px;border-bottom:1px solid #bdbdb6;display:flex;align-items:flex-end;gap:12px;padding-left:30px}
+.ax{position:absolute;left:0;font:500 11px 'JetBrains Mono';color:#9a9a93;transform:translateY(50%)}
+.gl{position:absolute;left:28px;right:0;border-top:1px dashed #dcdcd6}
+.bar{position:relative;flex:1;border-radius:10px 10px 0 0}
+.bar i{position:absolute;top:-24px;left:0;right:0;text-align:center;font:500 15px 'JetBrains Mono';font-style:normal;color:var(--muted)}
+.bar.w i{color:var(--ink);font-weight:700;font-size:17px}
+.s1{background:linear-gradient(#ff2017,#ff6a61)}
+.s1.w{box-shadow:0 0 0 2px #141414 inset}
+.s2{background:linear-gradient(#3a3a37,#77776f)}
+.s3{background:linear-gradient(#c9c9c3,#e2e2dd)}
+.legend{display:flex;gap:28px;justify-content:center;margin-top:26px;font-size:15px;font-weight:500}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend em{width:26px;height:14px;border-radius:4px;display:inline-block}
+footer{margin-top:14px;color:var(--muted);font-size:12.5px;text-align:center}
+</style></head><body>
+<header><div class="l"><img src="logo-mark.png" alt="">
+<div><h1>PQode-555M <span>·</span> เทียบรุ่นเดียวกัน</h1>
+<div class="sub">เทรนเองตั้งแต่ศูนย์ · tokenizer ของตัวเอง · วัดบนเครื่องเดียวกันทุกโมเดล</div></div></div>
+<div class="hook"><b>~2,000×</b><small>ใช้ข้อมูลเทรนน้อยกว่า Qwen3 (18B vs 36T tokens)</small></div></header>
+<div class="grid" id="g"></div>
+<div class="legend"><span><em class="s1"></em>PQode-555M (SFT1)</span><span><em class="s2"></em>PQode base (ก่อน SFT)</span><span><em class="s3"></em>Qwen3-0.6B-Base</span></div>
+<footer>greedy pass@1 แบบ EvalPlus ใน Docker sandbox · ข้อเลือกตอบวัดด้วย log-likelihood · * Thai BPB วัดบนข้อความชุดของเรา (ได้เปรียบสนามเหย้า) · ตัวเลขดำหนา = ดีที่สุดในกราฟ</footer>
+<script>
+// [title, subtitle, [sft1, base, qwen] (null = not measured), axis max, lower-is-better, unit]
+const T = [
+  ["MBPP+", "Python, raw pass@1", [33.5, null, 30.7], 50, false, ""],
+  ["HumanEval+", "Python, raw pass@1", [17.7, null, 21.3], 50, false, ""],
+  ["XCOPA-th", "เหตุและผลภาษาไทย", [55.8, 58.0, 53.6], 100, false, ""],
+  ["Thai BPB ↓", "ยิ่งต่ำยิ่งดี *", [0.402, 0.390, 0.546], 0.6, true, ""],
+  ["Code BugSpot", "หาบรรทัดที่มีบั๊ก", [79.7, 78.5, 91.3], 100, false, ""],
+  ["ARC-Easy", "วิทย์ระดับประถม (EN)", [44.2, 43.2, 55.0], 100, false, ""],
+  ["PIQA", "สามัญสำนึกทางกายภาพ (EN)", [59.4, 59.0, 71.2], 100, false, ""],
+  ["Needle 16K", "หาข้อมูลในบริบท 16K tokens", [95, 90, 100], 100, false, "%"],
+];
+const g = document.getElementById("g");
+for (const [title, sub, vals, max, low, unit] of T) {
+  const real = vals.filter(v => v !== null);
+  const best = low ? Math.min(...real) : Math.max(...real);
+  const ticks = [0, max / 2, max].map(v => `<div class="gl" style="bottom:${v / max * 100}%"></div><div class="ax" style="bottom:${v / max * 100}%">${+v.toFixed(2)}</div>`).join("");
+  const bars = vals.map((v, i) => v === null ? "" :
+    `<div class="bar s${i + 1}${v === best ? " w" : ""}" style="height:${v / max * 100}%"><i>${v.toFixed(max < 1 ? 3 : unit ? 0 : 1)}${unit}</i></div>`).join("");
+  g.insertAdjacentHTML("beforeend", `<div class="t"><h2>${title}</h2><p>${sub}</p><div class="plot">${ticks}${bars}</div></div>`);
+}
+</script>
+</body></html>

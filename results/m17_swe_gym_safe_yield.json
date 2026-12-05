@@ -1,0 +1,133 @@
+{
+  "artifact": {
+    "bytes": 43644473,
+    "path": "data/train-00000-of-00001.parquet",
+    "repository": "SWE-Gym/SWE-Gym",
+    "revision": "bb94ed9e39bbeb96a7fcbfb533b80f25a7fd59cb",
+    "sha256": "60569cea74bb281f7a5579467436a2bc1932c6e0c5f2f7fa0d084392abd9ad97"
+  },
+  "candidate_field_bytes": {
+    "FAIL_TO_PASS": 2120297,
+    "PASS_TO_PASS": 171074088,
+    "patch": 11246277,
+    "test_patch": 7929533
+  },
+  "candidate_post_internal_exact_dedup_bytes": 193903899,
+  "candidate_post_internal_exact_dedup_rows": 2171,
+  "candidate_raw_training_bytes_before_dedup": 193903899,
+  "candidate_rows_after_repository_path_and_protected_gates": 2171,
+  "catalog_only_options_for_current_fully_proven_shortfall": [
+    {
+      "bytes": 100000000,
+      "source_id": "synthetic_code_mutation_repair",
+      "status": "D8_NOT_FINALIZED",
+      "tradeoff": "closest rights-clean repair/execution modality but changes real-to-synthetic mixture"
+    },
+    {
+      "bytes": 100000000,
+      "source_id": "repair_runbugrun",
+      "status": "D8_NOT_FINALIZED_AND_ADMITTED_YIELD_MUST_BE_MEASURED",
+      "tradeoff": "real executable repair but increases CodeNet lineage concentration and duplicate overlap"
+    },
+    {
+      "bytes": 100000000,
+      "source_id": "repo_tests+synthetic_code_mutation_repair",
+      "status": "D8_NOT_FINALIZED_COMPONENT_YIELDS_MUST_BE_MEASURED",
+      "tradeoff": "preserves tests and repair jointly but is not a single-source scientific replacement"
+    }
+  ],
+  "conditional_shortfall_after_internal_exact_dedup_bytes": 0,
+  "cross_source_dedup_measured": false,
+  "cross_source_dedup_reason": "real pilot peer sources are not acquired",
+  "dedup_stats": {
+    "exact_duplicates": 0,
+    "near_duplicates_measured": false,
+    "near_duplicates_reason": "estimated from deterministic 256-row M1.7 LSH sample; full pilot dedup remains mandatory",
+    "normalized_duplicates_measured": false,
+    "normalized_duplicates_reason": "full payload normalization is deferred to the real bounded-memory pilot dedup pass",
+    "seen": 2171,
+    "unique": 2171
+  },
+  "deterministic_dedup_sample": {
+    "raw_bytes": 29833357,
+    "retention_ratio": 0.7979747300982588,
+    "rows": 256,
+    "selection": "lowest_256_sha256_instance_id",
+    "stats": {
+      "cross_source_duplicates": 0,
+      "exact_duplicates": 0,
+      "identity_duplicates": 0,
+      "identity_hits": {},
+      "near": {
+        "bucket_count": 0,
+        "candidate_pairs": 10,
+        "candidate_truncated": 0,
+        "candidates_per_record": {
+          "max": 2,
+          "p50": 0,
+          "p95": 0,
+          "p99": 1
+        },
+        "eligible_population": 256,
+        "peak_bucket": 0,
+        "verified_match_rate": 0.01953125
+      },
+      "near_duplicates": 5,
+      "normalized_duplicates": 0,
+      "seen": 256,
+      "source_pair_overlaps": {
+        "swe_gym_training_partition <-> swe_gym_training_partition": 5
+      },
+      "unique": 0
+    },
+    "usable_bytes": 23806265
+  },
+  "excluded_fields": [
+    "problem_statement",
+    "hints_text",
+    "all issue/PR prose and derivatives"
+  ],
+  "excluded_issue_pr_prose_bytes": 8438951,
+  "expected_post_internal_dedup_shortfall_bytes": 0,
+  "expected_post_internal_dedup_usable_bytes": 154730411,
+  "fully_proven_admissible_training_bytes": 193903899,
+  "fully_proven_shortfall_bytes": 0,
+  "license_audit": {
+    "admitted_rows": 2171,
+    "candidate_rows_before": 2175,
+    "fail_closed_paths": 4,
+    "pass_paths": 9599,
+    "path": "D:\\PQode\\M17Pilot\\raw_cache\\external_closure_evidence\\swe_gym_license_audit\\path-license-audit.jsonl",
+    "sha256": "c78efaac5684c28f61532d6c4ac1feb287255a00d553e1fac1b23b8ca02742cc"
+  },
+  "measurement": "M17_SWE_GYM_RESTRICTED_SAFE_YIELD",
+  "nearest_path_file_license_audit_complete": true,
+  "payload_text_committed": false,
+  "rejected_rows": {
+    "repository_not_allowlisted": 257,
+    "vendor_third_party_generated_path": 6
+  },
+  "remaining_license_audit_scope": {
+    "practical_in_this_bounded_pass": true,
+    "repo_commit_pairs": 0,
+    "repo_commit_paths": 0
+  },
+  "repository_rows": {
+    "Project-MONAI/MONAI": 374,
+    "bokeh/bokeh": 26,
+    "conan-io/conan": 75,
+    "dask/dask": 145,
+    "facebookresearch/hydra": 66,
+    "getmoto/moto": 343,
+    "iterative/dvc": 225,
+    "modin-project/modin": 107,
+    "pandas-dev/pandas": 737,
+    "pydantic/pydantic": 83,
+    "python/mypy": 257
+  },
+  "schema_version": "1.0",
+  "supportability": "CONDITIONAL",
+  "supportability_reason": "exact selective authority and file-header audit leaves sufficient locally measured bytes, but exact post-cross-source overlap cannot be measured before peer pilot sources are materialized",
+  "target_raw_bytes": 100000000,
+  "total_rows": 2438
+}

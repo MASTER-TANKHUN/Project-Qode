@@ -1,0 +1,32 @@
+{
+  "dataset_scope_real": "frozen_real_2shard",
+  "dataset_scope_synthetic": "synthetic_fixture",
+  "frozen_real_2shard_evidence": {
+    "dataset_scope": "frozen_real_2shard",
+    "train_files_selected": 20000,
+    "probe_files_selected": 2000,
+    "overlap_count": 0,
+    "train_document_ids_sha256": "4ad7abe053adea19d3cdce1d86d0b1fe0d2dc7567c0e94b51392f1a53cb091d7",
+    "probe_document_ids_sha256": "5bd5ac2cb74a8551034be54373830e5337f91c94663afc2f2a8a31525db7c875",
+    "train_digest_match": true,
+    "probe_digest_match": true,
+    "fresh_tokenizer_dir": "data/processed/recon_2shard/tokenizer",
+    "fresh_tokenizer_sha256": "d0a2e606dc303b091d30959a0a443274e1f1b1d9b1663fa17a3cee318f69d26c",
+    "frozen_m15_tokenizer_sha256": "d0a2e606dc303b091d30959a0a443274e1f1b1d9b1663fa17a3cee318f69d26c",
+    "artifact_sha256_match": true
+  },
+  "synthetic_fixture_evidence": {
+    "dataset_scope": "synthetic_fixture",
+    "train_files_selected": 100,
+    "probe_files_selected": 25,
+    "overlap_count": 0,
+    "train_document_ids_sha256": "449a372e00b40370188e36468de8634a9335ad7c36b826d7b5e891afcb90814c",
+    "probe_document_ids_sha256": "66c2126677219635e2e6a5ccea43b4c82b52e2290e7bdb26b540bcc27293c5c5"
+  },
+  "resource_evidence": {
+    "bytes_read": "NOT MEASURED",
+    "bytes_written": "NOT MEASURED",
+    "note": "Native OS-level process byte counters are not available on this platform"
+  },
+  "all_gates_passed": true
+}

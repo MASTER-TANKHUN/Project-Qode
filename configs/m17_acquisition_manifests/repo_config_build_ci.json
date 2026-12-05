@@ -1,0 +1,79 @@
+{
+  "allocation_id": "repo_config_build_ci",
+  "input_identity_sha256": "7ec085aa6cd966776259cf684fdf3ee3612691aedc93400f470a3e513bb19247",
+  "inputs": [
+    {
+      "commit": "153ecc4f74035b709bb3e1eb9546f1d934865042",
+      "license_files": {
+        "LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+        "LICENSE-MIT": "b71bd43a069ca0641a9ecfe585ca7b3c53b5cc1608f8b68321168698e28b5ea1"
+      },
+      "licenses": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "repository": "rust-lang/rust"
+    },
+    {
+      "commit": "add9a5100c11e5ddb1f48196a8bd191eb9aa4fe1",
+      "license_files": {
+        "LICENSE.txt": "9480271317925265e806a9a196aaa33410a962fa9d4d1e248a4a5187bc8c9df9"
+      },
+      "licenses": [
+        "MIT"
+      ],
+      "repository": "microsoft/vscode"
+    },
+    {
+      "commit": "94c136764292cc5fac976c0de6587daaea56410f",
+      "license_files": {
+        "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "repository": "kubernetes/kubernetes"
+    },
+    {
+      "commit": "6a2f545bfd8ed31e19066a299296917e034aca58",
+      "license_files": {
+        "LICENSE.txt": "489a8e1108509ed98a37bb983e11e0f7e1d31f0bd8f99a79c8448e7ff37d07ea"
+      },
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "repository": "pallets/flask"
+    },
+    {
+      "commit": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+      "license_files": {
+        "LICENSE.md": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d"
+      },
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "repository": "encode/httpx"
+    },
+    {
+      "commit": "1f6589ec3a1ee910f9a65cc3ceac60b26677bc0e",
+      "license_files": {
+        "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "repository": "psf/requests"
+    }
+  ],
+  "locator": "configs/m17_pilot_source_provenance.yaml#approved_repository_neighborhoods_v1",
+  "manifest_kind": "composite_materialization_plan",
+  "materializer": "data_pipeline.m17_execution.materialize_composite",
+  "metadata_only": true,
+  "schema_version": "1.0",
+  "selection": {
+    "sampling_unit": "repository_group",
+    "target_raw_bytes": 200000000
+  },
+  "source_dataset": "pqode_approved_repo_neighborhoods_v1",
+  "source_revision": "sha256:36d8e21864f118d9748237ba7d0d00e616fde82fec1484eaee6d18f60b38f68d"
+}

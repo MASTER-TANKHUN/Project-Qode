@@ -1,0 +1,109 @@
+{
+  "schema_version": "m2-read-contracts-v1",
+  "status": "FROZEN",
+  "frozen_at": "2026-08-13",
+  "initial_source_count": 8,
+  "parser_version": "m2_materializer_v1",
+  "raw_policy": {
+    "mutation": "forbidden",
+    "malformed_record": "quarantine_record_and_continue",
+    "raw_hash_required": true,
+    "raw_snapshot_revision_required": true
+  },
+  "canonical_document": {
+    "required_fields": [
+      "schema_version",
+      "document_id",
+      "document_type",
+      "text",
+      "text_sha256",
+      "provenance",
+      "rights_status",
+      "train_admission"
+    ],
+    "text_encoding": "UTF-8",
+    "decode_errors": "strict; quarantine the record on decode failure",
+    "unicode_policy": "normalize NFC after decoding",
+    "newline_policy": "CRLF and CR become LF",
+    "whitespace_policy": "remove trailing spaces before LF and trim outer whitespace",
+    "markup_policy": "preserve source markup in canonical text; a plain-text view is a separate derived contract",
+    "text_sha256": "SHA-256 of canonical UTF-8 text bytes",
+    "document_id": {
+      "algorithm": "SHA-256",
+      "input_fields": ["source_id", "source_revision", "raw_record_id", "raw_sha256"],
+      "delimiter": "\\u0000",
+      "output": "first 32 lowercase hexadecimal characters"
+    },
+    "provenance_required": [
+      "source_id",
+      "source_revision",
+      "raw_path",
+      "raw_sha256",
+      "raw_record_id",
+      "source_url",
+      "materialization_method"
+    ],
+    "ordering": "source-defined order, deterministic and never randomized",
+    "record_admission": "canonical examples are smoke-test-only until rights, contamination and quality gates pass"
+  },
+  "sources": {
+    "knowledge_longform": {
+      "source_kind": "dolma_jsonl_gzip",
+      "raw_artifact": "project_gutenberg-dolma-0000.json.gz",
+      "one_document": "one JSON object per non-empty JSONL line with a non-empty text field",
+      "text_field": "text",
+      "document_type": "text",
+      "metadata_fields": ["id", "added", "source", "metadata.language", "metadata.license", "metadata.title", "metadata.url"],
+      "ignore": ["empty lines", "non-object records", "records with missing or empty text"],
+      "markup": "preserve plain text; do not HTML-strip",
+      "ordering": "raw JSONL line order",
+      "record_id": "record.id, otherwise raw line number",
+      "rights": "retain record-declared license and URL; no blanket license assumption"
+    },
+    "knowledge_pmc_oa": {
+      "source_kind": "inventory_csv_gzip",
+      "raw_artifact": "PMC-OA inventory CSV shard",
+      "one_document": "one valid inventory row; this contract materializes metadata, not article full text",
+      "text_field": "canonical JSON string of container, object_key, last_modified and md5",
+      "document_type": "metadata_record",
+      "metadata_fields": ["container", "object_key", "last_modified", "md5", "source_file_url"],
+      "ignore": ["blank rows"],
+      "malformed_row": "wrong column count or invalid CSV becomes quarantine record",
+      "markup": "not applicable; metadata is serialized JSON",
+      "ordering": "manifest file order, then row order within each CSV shard",
+      "record_id": "object_key",
+      "rights": "article-level license must be resolved before article payload admission"
+    },
+    "educational_git": {
+      "source_kind": "immutable_github_tar_gz",
+      "source_ids": [
+        "edu-open-logic-project",
+        "edu-open-data-structures",
+        "edu-active-calculus",
+        "edu-google-engineering-practices",
+        "edu-erickson-algorithms",
+        "edu-aosa"
+      ],
+      "one_document": "one allowed UTF-8 text member in the pinned Git snapshot",
+      "text_field": "decoded member bytes",
+      "document_type": "educational_source_member",
+      "allowed_extensions": [".md", ".txt", ".rst"],
+      "allowed_extensionless_names": ["README"],
+      "metadata_fields": ["repository", "revision", "member_path", "license_id", "canonical_url"],
+      "ignore": ["directories", "VCS metadata", "binary members", "images", "audio", "video", "PDF pending a PDF-specific contract", "generated build directories", "license files as training text"],
+      "markup": "preserve Markdown/RST/source markup; do not strip in canonical v1",
+      "ordering": "lexicographic normalized POSIX member path, after filtering",
+      "record_id": "normalized POSIX member path",
+      "member_selection_for_golden": "root-level README preferred; then shallowest path; then lexical path",
+      "rights": "retain repository license evidence and require third-party/content review"
+    }
+  },
+  "golden_policy": {
+    "scope": "bounded real-payload contract fixtures, not full-corpus counts",
+    "raw_hash": "full immutable raw artifact SHA-256",
+    "expected_document_count": "count after the source-specific fixture filter",
+    "canonical_document_hash": "SHA-256 of stable canonical JSON with local raw_path normalized to <M2_ROOT>",
+    "provenance_hash": "SHA-256 of stable canonical provenance JSON with local raw_path normalized to <M2_ROOT>",
+    "golden_updates": "require an explicit contract version change and review; never silently regenerate"
+  }
+}

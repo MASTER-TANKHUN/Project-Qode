@@ -1,0 +1,20 @@
+EFFECTIVE_PLAN_FROZEN              PASS  frozen 2026-08-14, 9 executed / 25 deferred
+100MB_STAGE_ADMISSIBLE             PASS  0 blockers
+REAL_100MB_STAGE                   PASS  9 allocations, 0 failed, 4,388 records
+FLOOR_EXECUTED_ALLOCATIONS         PASS  9 executed against a floor of 8
+FAMILY_COVERAGE                    PASS  4/3: jsonl, jsonl_gz, jsonl_zst, parquet
+CATEGORY_COVERAGE                  PASS  5/4: change_discussion, english, knowledge, math_stem, thai
+PHYSICAL_ACCOUNTING                PASS  per-allocation sum 41,109,680 == reported total
+NETWORK_ACCOUNTING                 PASS  each ledger's network equals what its adapter's own budget spent
+MATERIALIZATION_ACCOUNTING         PASS  41,463,977 written from 41,109,680 fetched; the difference is container re-encoding, which writes whole records rather than a truncated stream
+CEILING_COMPLIANCE                 PASS  no allocation exceeded its frozen network ceiling
+CANONICAL_CONTENT_ACCOUNTING       PASS  4,388 canonical contents admitted from 4,402 references; 14 duplicates suppressed before the budget was charged
+PROVENANCE_IDENTITY                PASS  9/9 allocations recorded a byte-range identity for every object they read
+STOP_REASONS                       PASS  thai_hplt3: allocation network ceiling spent
+DETERMINISTIC_RERUN_OR_REPLAY      PASS  fingerprint 6d20a2b7f035f8e2... reproduced across two runs under the same frozen order
+FAIL_CLOSED_CHECKS                 PASS  9 refusal modes, each with its own misbehaving fixture
+CLOSURE_ARTIFACTS_FROZEN           PASS  10/10 artifacts present
+CLOSURE_HASHES_VERIFIED            PASS  sha256 recorded for every artifact
+
+M1.7 COMPLETE: YES
+-> results\m17_closure.json

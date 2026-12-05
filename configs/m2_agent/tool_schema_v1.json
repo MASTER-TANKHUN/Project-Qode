@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pqode.local/schemas/m2/tool-schema-v1.json",
+  "spec_version": "ToolSchemaV1",
+  "description": "Tool registry for the M2 tool router (master plan R2 sec 3-6, 21). The router validates arguments against arguments_schema and normalized results against result_schema, rejects unknown tool names, and never dispatches to a host binary outside this registry.",
+
+  "invocation_classes": {
+    "model_selected": {
+      "tools": ["web_search", "web_open", "calculator", "python"],
+      "note": "Reachable from AgentProtocolV1 tool actions."
+    },
+    "interaction_primitive": {
+      "tools": ["ask_user"],
+      "note": "sec 9 — ask_user is a first-class interaction primitive, not an ordinary external tool. It is its own action type in AgentProtocolV1 and pauses the run rather than returning an observation synchronously."
+    },
+    "runtime_invoked": {
+      "tools": ["translate"],
+      "note": "sec 6.2 — TRANSLATE_IN/TRANSLATE_OUT are driven by the language router, not chosen by the model. Deliberately unreachable from next_action_hint."
+    }
+  },
+
+  "tools": {
+    "web_search": {
+      "purpose": "Find live information and locate candidate sources. sec 3.1.",
+      "arguments_schema": {
+        "type": "object",
+        "required": ["query"],
+        "properties": {
+          "query": {"type": "string", "minLength": 1},
+          "top_k": {"type": "integer", "minimum": 1, "maximum": 20, "default": 8}
+        },
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "required": ["results"],
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["source_id", "title", "domain", "snippet"],
+              "properties": {
+                "source_id": {"type": "string", "minLength": 1},
+                "title": {"type": "string"},
+                "domain": {"type": "string"},
+                "date": {"type": ["string", "null"]},
+                "snippet": {"type": "string"}
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "constraints": [
+        "MUST NOT fetch full page bodies for every result (sec 3.1).",
+        "source_id issued here is the only handle web_open accepts (sec 3.2)."
+      ]
+    },
+
+    "web_open": {
+      "purpose": "Read a source through an isolated Web Reader context and return EvidencePacketV1. sec 3.2.",
+      "arguments_schema": {
+        "type": "object",
+        "required": ["source_id", "focus"],
+        "properties": {
+          "source_id": {"type": "string", "minLength": 1},
+          "focus": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      },
+      "result_schema": {"$ref": "https://pqode.local/schemas/m2/evidence-packet-v1.json"},
+      "constraints": [
+        "MUST NOT return the full cleaned page into Main Context by default (sec 3.2).",
+        "MUST NOT return a prose summary without traceable spans (sec 3.2.2).",
+        "Raw page body is stored outside Main Context and referenced by page_digest (sec 3.2.7)."
+      ]
+    },
+
+    "calculator": {
+      "purpose": "Exact arithmetic without opening the Python sandbox. sec 4.",
+      "arguments_schema": {
+        "type": "object",
+        "required": ["expression"],
+        "properties": {"expression": {"type": "string", "minLength": 1}},
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "required": ["expression", "value"],
+        "properties": {
+          "expression": {"type": "string"},
+          "value": {"type": ["number", "string", "null"]},
+          "exact": {"type": "boolean"},
+          "error": {"type": ["string", "null"]}
+        },
+        "additionalProperties": false
+      },
+      "routing_policy": {
+        "direct_answer": "very simple and low-risk arithmetic",
+        "calculator": "precision-important arithmetic",
+        "python": "multi-step numeric, code, or data work"
+      }
+    },
+
+    "python": {
+      "purpose": "Small code execution, statistics, algorithms, parsing, transforms. sec 5.",
+      "arguments_schema": {
+        "type": "object",
+        "required": ["code"],
+        "properties": {
+          "code": {"type": "string", "minLength": 1},
+          "stdin": {"type": ["string", "null"]}
+        },
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "required": ["status", "stdout", "stderr"],
+        "properties": {
+          "status": {"enum": ["ok", "error", "timeout", "limit_exceeded"]},
+          "stdout": {"type": "string"},
+          "stderr": {"type": "string"},
+          "exit_code": {"type": ["integer", "null"]},
+          "runtime_ms": {"type": ["number", "null"]},
+          "truncated": {"type": "boolean"},
+          "error_code": {"type": ["string", "null"]}
+        },
+        "additionalProperties": false
+      },
+      "policy_ref": "python_sandbox_policy_v1.json"
+    },
+
+    "translate": {
+      "purpose": "TRANSLATE_IN / TRANSLATE_OUT for languages outside Thai / English / code. sec 6.",
+      "arguments_schema": {
+        "type": "object",
+        "required": ["text", "direction"],
+        "properties": {
+          "text": {"type": "string"},
+          "direction": {"enum": ["in", "out"]},
+          "source_language": {"type": ["string", "null"]},
+          "target_language": {"type": ["string", "null"]}
+        },
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "required": ["translation_id", "translated_text", "source_language"],
+        "properties": {
+          "translation_id": {"type": "string", "minLength": 1},
+          "translated_text": {"type": "string"},
+          "source_language": {"type": "string"},
+          "target_language": {"type": "string"},
+          "preserved_segments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["kind", "text"],
+              "properties": {
+                "kind": {"enum": ["code_block", "inline_code", "url", "file_path", "identifier", "model_name", "number", "equation", "json", "command"]},
+                "text": {"type": "string"}
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "policy_ref": "translation_policy_v1.json"
+    },
+
+    "ask_user": {
+      "purpose": "Human interrupt. sec 9-11.",
+      "arguments_schema": {"$ref": "https://pqode.local/schemas/m2/ask-schema-v1.json#/$defs/ask_request"},
+      "result_schema": {"$ref": "https://pqode.local/schemas/m2/ask-schema-v1.json#/$defs/ask_response"},
+      "constraints": [
+        "Does not time out like a tool; the user may answer much later (sec 9).",
+        "Suspends the run into WAITING_FOR_USER rather than returning inline."
+      ]
+    }
+  },
+
+  "router_obligations": [
+    "validate schemas",
+    "enforce permission",
+    "enforce limits",
+    "log activity",
+    "normalize result",
+    "reject unknown tools",
+    "prevent arbitrary host execution"
+  ]
+}

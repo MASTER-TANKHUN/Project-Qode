@@ -1,0 +1,228 @@
+{
+  "protocol": "m17-100mb-stage",
+  "stage_plan_version": "m17-effective-stage-plan-v1",
+  "note": "The frozen effective 100 MB stage plan. Nine allocations execute across five recipe categories and four reader families, against a floor of 8 / 4 / 3 declared before any of them qualified. The other twenty-five are omitted, each under a reason this gate independently computed for it. Recipe-wide 34/34 is not a requirement and never was reachable: three allocations are blocked by corpus policy or unreviewed publisher terms, and the rest lack a boundedness class, a reader, or evidence read under their own production family. Those are post-M1.7 work, recorded here rather than left silent.",
+  "minimum_executed_allocations": 8,
+  "minimum_stage_coverage": {
+    "semantic_groups": 4,
+    "distinct_reader_or_acquisition_families": 3
+  },
+  "minimum_executed_allocations_note": "Declared 2026-08-14 from the integration objective, before knowing which allocations would reach it. The count alone would be satisfiable by eight allocations of one category read through one reader -- one path proved eight times -- so the breadth requirements are part of the same declaration and not a later refinement. `semantic_groups` counts distinct values of the recipe's own frozen `category` field over the executed set; the gate reads it from configs/m17_pilot_16gb.yaml, not from this file, so a plan cannot declare its own coverage into existence.",
+  "minimum_stage_coverage_headroom": "SUPERSEDED BY MEASUREMENT, kept because it records what the floor cost. When declared, the eligibility rule tested byte-prefix decodability, which admitted exactly 9 of 34 allocations and left 8 reachable after the gated one -- the floor was satisfiable with zero slack, and any single failure would have made the stage inadmissible. The answer was not to lower the floor but to fix the rule: BoundednessV2 separated 'bounded execution' from 'prefix-readable', and B2 row-group addressing brought parquet in. The frozen plan now executes 9 across 5 categories and 4 families against 8 / 4 / 3, so every dimension has slack that was earned by a capability rather than granted by a lower bar.",
+  "accepted_deferrals": {
+    "english_gneissweb": {
+      "reason": "DEFERRED_CORPUS_POLICY",
+      "covers_gate_reasons": [
+        "BLOCKED_PENDING_REPIN"
+      ],
+      "detail": "GneissWeb is a recipe over FineWeb V1.1.0, not a released corpus; no revision of the pinned repository holds payload. Reproducing it or selecting via the released bloom filter both make the real source FineWeb plus a selection step, which is a corpus-policy decision. The allocation stays reserved in the recipe at full size.",
+      "evidence": "results/m17_source_discovery_gneissweb_hplt3.md"
+    },
+    "math_nemotron_probe": {
+      "reason": "DEFERRED_GATED_TERMS",
+      "covers_gate_reasons": [
+        "BLOCKED_GATED_PENDING_MANUAL_TERMS_REVIEW"
+      ],
+      "detail": "nvidia/Nemotron-CC-Math-v1 answered 401 at the pinned revision. A gate says access is controlled; it says nothing about whether the terms behind it suit this corpus's licensing and training policy. No credential was supplied and no terms accepted.",
+      "evidence": "results/m17_schema_evidence.md"
+    },
+    "math_mathpile_commercial": {
+      "reason": "DEFERRED_GATED_TERMS",
+      "covers_gate_reasons": [
+        "BLOCKED_GATED_PENDING_MANUAL_TERMS_REVIEW"
+      ],
+      "detail": "GAIR/MathPile_Commercial answered 401 at the pinned revision. Same reasoning as above.",
+      "evidence": "results/m17_schema_evidence.md"
+    },
+    "english_common_pile_prose": {
+      "reason": "DEFERRED_READER_UNAVAILABLE",
+      "covers_gate_reasons": [
+        "PAYLOAD_READER_NOT_IMPLEMENTED"
+      ],
+      "detail": "A composite has no reader of its own; it is read through its components, and bounded acquisition of git-repository components is not implemented. Composite resolution itself is closed -- five allocations naming six repositories resolve to six physical acquisitions -- but a 100 MB stage cannot clone rust-lang/rust, so this is out of the effective stage rather than out of the recipe.",
+      "evidence": "results/m17_acquisition_layer_gate.json"
+    },
+    "knowledge_government_legal_economic": {
+      "reason": "DEFERRED_READER_UNAVAILABLE",
+      "covers_gate_reasons": [
+        "PAYLOAD_READER_NOT_IMPLEMENTED"
+      ],
+      "detail": "A composite has no reader of its own; it is read through its components, and bounded acquisition of git-repository components is not implemented. Composite resolution itself is closed -- five allocations naming six repositories resolve to six physical acquisitions -- but a 100 MB stage cannot clone rust-lang/rust, so this is out of the effective stage rather than out of the recipe.",
+      "evidence": "results/m17_acquisition_layer_gate.json"
+    },
+    "code_additional_repo_neighborhoods": {
+      "reason": "DEFERRED_READER_UNAVAILABLE",
+      "covers_gate_reasons": [
+        "PAYLOAD_READER_NOT_IMPLEMENTED"
+      ],
+      "detail": "A composite has no reader of its own; it is read through its components, and bounded acquisition of git-repository components is not implemented. Composite resolution itself is closed -- five allocations naming six repositories resolve to six physical acquisitions -- but a 100 MB stage cannot clone rust-lang/rust, so this is out of the effective stage rather than out of the recipe.",
+      "evidence": "results/m17_acquisition_layer_gate.json"
+    },
+    "change_custom_histories": {
+      "reason": "DEFERRED_READER_UNAVAILABLE",
+      "covers_gate_reasons": [
+        "PAYLOAD_READER_NOT_IMPLEMENTED"
+      ],
+      "detail": "A composite has no reader of its own; it is read through its components, and bounded acquisition of git-repository components is not implemented. Composite resolution itself is closed -- five allocations naming six repositories resolve to six physical acquisitions -- but a 100 MB stage cannot clone rust-lang/rust, so this is out of the effective stage rather than out of the recipe.",
+      "evidence": "results/m17_acquisition_layer_gate.json"
+    },
+    "repo_tests": {
+      "reason": "DEFERRED_READER_UNAVAILABLE",
+      "covers_gate_reasons": [
+        "PAYLOAD_READER_NOT_IMPLEMENTED"
+      ],
+      "detail": "A composite has no reader of its own; it is read through its components, and bounded acquisition of git-repository components is not implemented. Composite resolution itself is closed -- five allocations naming six repositories resolve to six physical acquisitions -- but a 100 MB stage cannot clone rust-lang/rust, so this is out of the effective stage rather than out of the recipe.",
+      "evidence": "results/m17_acquisition_layer_gate.json"
+    },
+    "repo_docs": {
+      "reason": "DEFERRED_READER_UNAVAILABLE",
+      "covers_gate_reasons": [
+        "PAYLOAD_READER_NOT_IMPLEMENTED"
+      ],
+      "detail": "A composite has no reader of its own; it is read through its components, and bounded acquisition of git-repository components is not implemented. Composite resolution itself is closed -- five allocations naming six repositories resolve to six physical acquisitions -- but a 100 MB stage cannot clone rust-lang/rust, so this is out of the effective stage rather than out of the recipe.",
+      "evidence": "results/m17_acquisition_layer_gate.json"
+    },
+    "repo_config_build_ci": {
+      "reason": "DEFERRED_READER_UNAVAILABLE",
+      "covers_gate_reasons": [
+        "PAYLOAD_READER_NOT_IMPLEMENTED"
+      ],
+      "detail": "A composite has no reader of its own; it is read through its components, and bounded acquisition of git-repository components is not implemented. Composite resolution itself is closed -- five allocations naming six repositories resolve to six physical acquisitions -- but a 100 MB stage cannot clone rust-lang/rust, so this is out of the effective stage rather than out of the recipe.",
+      "evidence": "results/m17_acquisition_layer_gate.json"
+    },
+    "repair_runbugrun": {
+      "reason": "DEFERRED_READER_UNAVAILABLE",
+      "covers_gate_reasons": [
+        "PAYLOAD_READER_NOT_IMPLEMENTED"
+      ],
+      "detail": "The sql_lrz reader is committed work (decisions_taken.repair_runbugrun = IMPLEMENT_READER) and is not written yet. Separately, the artifact's LRZI header declares 2,099,563,917 decompressed bytes, so even a finished reader would put this allocation outside any plausible 100 MB stage temp envelope. Reader implemented and stage execution deferred are compatible; the decompressor is not being written to move a counter.",
+      "evidence": "results/m17_acquisition_layer_gate.json"
+    },
+    "knowledge_wikipedia_th_en": {
+      "reason": "DEFERRED_READER_UNAVAILABLE",
+      "covers_gate_reasons": [
+        "ACQUISITION_ENVELOPE_UNKNOWN"
+      ],
+      "detail": "A Wikimedia dump index pins no per-object sizes, so the transfer envelope is unknown before the fetch rather than merely large. No implemented boundedness class covers it.",
+      "evidence": "results/m17_acquisition_layer_gate.json"
+    },
+    "knowledge_wikidata": {
+      "reason": "DEFERRED_READER_UNAVAILABLE",
+      "covers_gate_reasons": [
+        "ACQUISITION_ENVELOPE_UNKNOWN"
+      ],
+      "detail": "Same as the Wikipedia dump, and its json_bz2 container has no record index: a bz2 stream is neither prefix-decodable at record granularity nor structurally addressable, so no implemented class covers it.",
+      "evidence": "results/m17_acquisition_layer_gate.json"
+    },
+    "math_mathlib4": {
+      "reason": "DEFERRED_READER_UNAVAILABLE",
+      "covers_gate_reasons": [
+        "ACQUISITION_ENVELOPE_UNKNOWN"
+      ],
+      "detail": "A git tree is not one addressable object; bounded git acquisition is not implemented.",
+      "evidence": "results/m17_acquisition_layer_gate.json"
+    },
+    "code_codesearchnet": {
+      "reason": "DEFERRED_READER_UNAVAILABLE",
+      "covers_gate_reasons": [
+        "ACQUISITION_ENVELOPE_UNKNOWN"
+      ],
+      "detail": "A git tree is not one addressable object; bounded git acquisition is not implemented.",
+      "evidence": "results/m17_acquisition_layer_gate.json"
+    },
+    "code_project_codenet_source_manifest": {
+      "reason": "DEFERRED_READER_UNAVAILABLE",
+      "covers_gate_reasons": [
+        "UNBOUNDED_FOR_STAGE"
+      ],
+      "detail": "tar_gz: a member's offset is only knowable by reading the members before it, so the archive is neither prefix-decodable nor structurally addressable. The artifact is already local, which bounds the network leg and not the temp one.",
+      "evidence": "results/m17_acquisition_layer_gate.json"
+    },
+    "repair_project_codenet": {
+      "reason": "DEFERRED_READER_UNAVAILABLE",
+      "covers_gate_reasons": [
+        "UNBOUNDED_FOR_STAGE"
+      ],
+      "detail": "Same tar_gz archive as code_project_codenet_source_manifest, read in a different role.",
+      "evidence": "results/m17_acquisition_layer_gate.json"
+    },
+    "knowledge_pmc_oa": {
+      "reason": "DEFERRED_PENDING_EVIDENCE",
+      "covers_gate_reasons": [
+        "READ_CONTRACT_NOT_FROZEN"
+      ],
+      "detail": "No schema evidence has been read under this allocation's production reader family, so its contract cannot be frozen. Freezing it from a plausible-looking schema is exactly the error peS2o recorded: correct bytes, correct object, wrong level read.",
+      "evidence": "results/m17_acquisition_layer_gate.json"
+    },
+    "change_commitpack_replacement": {
+      "reason": "DEFERRED_PENDING_EVIDENCE",
+      "covers_gate_reasons": [
+        "READ_CONTRACT_NOT_FROZEN"
+      ],
+      "detail": "No schema evidence has been read under this allocation's production reader family, so its contract cannot be frozen. Freezing it from a plausible-looking schema is exactly the error peS2o recorded: correct bytes, correct object, wrong level read.",
+      "evidence": "results/m17_acquisition_layer_gate.json"
+    },
+    "repair_swe_gym": {
+      "reason": "DEFERRED_PENDING_EVIDENCE",
+      "covers_gate_reasons": [
+        "READ_CONTRACT_NOT_FROZEN"
+      ],
+      "detail": "No schema evidence has been read under this allocation's production reader family, so its contract cannot be frozen. Freezing it from a plausible-looking schema is exactly the error peS2o recorded: correct bytes, correct object, wrong level read.",
+      "evidence": "results/m17_acquisition_layer_gate.json"
+    },
+    "synthetic_wikidata_derived": {
+      "reason": "DEFERRED_READER_UNAVAILABLE",
+      "covers_gate_reasons": [
+        "READ_CONTRACT_NOT_FROZEN"
+      ],
+      "detail": "A generated source has no input artifact and no network leg, and B4 GENERATED_BOUNDED is not implemented: nothing yet enforces a generation budget, so 'no bytes downloaded' would be standing in for an envelope. Its contract is unfrozen for the same reason -- there is no evidence to freeze it against until the generator has run under a declared budget.",
+      "evidence": "results/m17_acquisition_layer_gate.json"
+    },
+    "synthetic_grounded_bilingual": {
+      "reason": "DEFERRED_READER_UNAVAILABLE",
+      "covers_gate_reasons": [
+        "READ_CONTRACT_NOT_FROZEN"
+      ],
+      "detail": "A generated source has no input artifact and no network leg, and B4 GENERATED_BOUNDED is not implemented: nothing yet enforces a generation budget, so 'no bytes downloaded' would be standing in for an envelope. Its contract is unfrozen for the same reason -- there is no evidence to freeze it against until the generator has run under a declared budget.",
+      "evidence": "results/m17_acquisition_layer_gate.json"
+    },
+    "synthetic_verified_math": {
+      "reason": "DEFERRED_READER_UNAVAILABLE",
+      "covers_gate_reasons": [
+        "READ_CONTRACT_NOT_FROZEN"
+      ],
+      "detail": "A generated source has no input artifact and no network leg, and B4 GENERATED_BOUNDED is not implemented: nothing yet enforces a generation budget, so 'no bytes downloaded' would be standing in for an envelope. Its contract is unfrozen for the same reason -- there is no evidence to freeze it against until the generator has run under a declared budget.",
+      "evidence": "results/m17_acquisition_layer_gate.json"
+    },
+    "synthetic_code_mutation_repair": {
+      "reason": "DEFERRED_READER_UNAVAILABLE",
+      "covers_gate_reasons": [
+        "READ_CONTRACT_NOT_FROZEN"
+      ],
+      "detail": "A generated source has no input artifact and no network leg, and B4 GENERATED_BOUNDED is not implemented: nothing yet enforces a generation budget, so 'no bytes downloaded' would be standing in for an envelope. Its contract is unfrozen for the same reason -- there is no evidence to freeze it against until the generator has run under a declared budget.",
+      "evidence": "results/m17_acquisition_layer_gate.json"
+    },
+    "repair_synthetic_code_mutation_repair": {
+      "reason": "DEFERRED_READER_UNAVAILABLE",
+      "covers_gate_reasons": [
+        "READ_CONTRACT_NOT_FROZEN"
+      ],
+      "detail": "A generated source has no input artifact and no network leg, and B4 GENERATED_BOUNDED is not implemented: nothing yet enforces a generation budget, so 'no bytes downloaded' would be standing in for an envelope. Its contract is unfrozen for the same reason -- there is no evidence to freeze it against until the generator has run under a declared budget.",
+      "evidence": "results/m17_acquisition_layer_gate.json"
+    }
+  },
+  "decisions_taken": {
+    "repair_runbugrun": {
+      "decision": "IMPLEMENT_READER",
+      "reader": "sql_lrz",
+      "decided": "2026-08-14",
+      "reason": "RunBugRun is an intended high-value repair/execution source: buggy/fixed pairs with execution structure, which plain code corpora do not carry, and the source policy already places it as the primary repair source. The frozen v2 artifact is acquired and pinned locally -- runbugrun.sql.lrz, 120,501,798 bytes, sha256 c46225277296add83a862e47c0bc0fb18c5d26ef8b6980bd41e5ef737f93896c, verified on disk -- so the blocker is reader capability, which is engineering work, not a scientific or corpus-policy reason to defer.",
+      "scope": "RunBugRun v2 only; buggy_code/fixed_code traceable to the frozen CodeNet lineage; approved factual/execution metadata; tests only from origins whose authority is established. problems.text, translations and tests of other origin stay out: they are different authority questions, not the same source.",
+      "engineering_note": "The artifact's own manifest records purpose 'bounded official release artifact identity evidence; do not unpack or ingest' and metadata_only true. That was truthful when written and this decision supersedes it; the manifest must be re-pinned as an ingestible artifact rather than silently read against its own declaration.",
+      "measured_prerequisites": "No lrzip or lrunzip binary is present on this machine, so the tooling must be installed and pinned. The file's LRZI v0.6 header declares a decompressed size of 2,099,563,917 bytes (~1.96 GiB), so this allocation's boundedness is a temp-disk and streaming question, never a network one. lrzip's long-range matching means the format is not byte-prefix decodable and never will be, so implementing the reader does NOT by itself make this allocation stage-eligible: under the current rule it will still report UNBOUNDED_FOR_STAGE. Closing it needs the locally-materialized boundedness class -- deterministic early stop over a stream, under a declared temp ceiling -- as well as the reader.",
+      "if_it_fails": "If the implementation proves not bounded, reproducible or portable enough, it fails the engineering gate on measured evidence. It is not pre-deferred on the suspicion that it might."
+    }
+  },
+  "decisions_outstanding": {},
+  "effective_plan_frozen": "2026-08-14"
+}

@@ -1,0 +1,76 @@
+{
+  "allocation_id": "thai_wangchanlion_web",
+  "data_scope": {
+    "basis": "Excludes repository furniture; every data object is a .jsonl chunk.",
+    "declared": "2026-08-14",
+    "include_suffixes": [
+      ".jsonl"
+    ]
+  },
+  "file_count": 8,
+  "files": [
+    {
+      "blob_id": "318f9924bf81f2d7fb5732853d049e4ced02463e",
+      "path": ".gitattributes",
+      "sha256": null,
+      "size": 2761
+    },
+    {
+      "blob_id": "7795ccb3be3afb849ece04de1fb72e957e17110d",
+      "path": "README.md",
+      "sha256": null,
+      "size": 2673
+    },
+    {
+      "blob_id": "600566aeec239d0d9f5540a8c5228056bbfe2b52",
+      "path": "chunk_0.jsonl",
+      "sha256": "14562fb7724c9e9e3ac0ea38ce0eea545fdccc0dbe031aa0e116b6c9751f52d8",
+      "size": 48318365861
+    },
+    {
+      "blob_id": "a1e1329111e810a286276f1704a1869945130d82",
+      "path": "chunk_1.jsonl",
+      "sha256": "e22047919922d4475816fbfeca33dc84f67550e0fdd2a8df950d2527ec62b388",
+      "size": 48318373478
+    },
+    {
+      "blob_id": "1cd432879a7af5629032717a05b36cbd70947d3d",
+      "path": "chunk_2.jsonl",
+      "sha256": "b0359210ea37438eac484a5ed0400762e3a204e8e5870520f7fdfb52670dee87",
+      "size": 48318378322
+    },
+    {
+      "blob_id": "f8144528a9cccd5f0ec9d1fed5d7dab79061ec0b",
+      "path": "chunk_3.jsonl",
+      "sha256": "2f11d62138b8979511aa06b54a1d9aefef42f4e9736680a37bb353b90321117f",
+      "size": 48318374213
+    },
+    {
+      "blob_id": "e59770469f81df35c9f296ac710c70025e810eee",
+      "path": "chunk_4.jsonl",
+      "sha256": "eed83625797f145fbfcf183811d0541f48c6a213ffeb1748165a23480e2be68b",
+      "size": 48318376989
+    },
+    {
+      "blob_id": "79dff291e696d9cc085781d6351384e47b379121",
+      "path": "chunk_5.jsonl",
+      "sha256": "d6201771e327938635475662a290860f6e4ca44be3dd8015a50293994818bd78",
+      "size": 26923729643
+    }
+  ],
+  "locator": "https://huggingface.co/datasets/aisingapore/WangchanLION-Web/tree/db9f1f5914b3c84c8428942334b99099a4f685d5",
+  "manifest_kind": "hf_dataset_tree",
+  "metadata_only": true,
+  "repo_id": "aisingapore/WangchanLION-Web",
+  "revision": "db9f1f5914b3c84c8428942334b99099a4f685d5",
+  "schema_version": "1.0",
+  "selection": {
+    "rank_rule": "sha256(allocation_id\\0source_revision\\0path)",
+    "sampling_unit": "record",
+    "selection_unit": null,
+    "target_raw_bytes": 1800000000
+  },
+  "source_dataset": "wangchanlion_web",
+  "source_revision": "db9f1f5914b3c84c8428942334b99099a4f685d5",
+  "total_size": 268515603940
+}
